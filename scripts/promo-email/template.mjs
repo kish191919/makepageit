@@ -407,6 +407,8 @@ function subjectFor(t, greet) {
 
 // Returns structured content; html/text renderers below share it.
 export function compose(t) {
+  if (t.subjectStyle === "v3") return composeV3(t);
+  if (t.subjectStyle === "v2") return composeV2(t);
   const ind = INDUSTRIES[t.industry];
   if (!ind) throw new Error(`${t.id}: unknown industry "${t.industry}"`);
   const greet = t.greet ?? `${t.name} ${t.title}`;
@@ -446,6 +448,8 @@ const PORTFOLIO_MORE = "더 많은 제작 사례는 makepageit.com/ko/portfolio 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function renderHtml(c, { postalAddress } = {}) {
+  if (c.layout === "v3") return renderHtmlV3(c, { postalAddress });
+  if (c.layout === "v2") return renderHtmlV2(c, { postalAddress });
   const addr = postalAddress?.trim();
   const P = (s) => `<p style="margin:0 0 12px 0;">${s}</p>`;
   const gap = `<div style="height:14px;line-height:14px;">&nbsp;</div>`;
@@ -483,6 +487,8 @@ CloudMasterIT LLC${addr ? ` · ${esc(addr)}` : ""}
 }
 
 export function renderText(c, { postalAddress } = {}) {
+  if (c.layout === "v3") return renderTextV3(c, { postalAddress });
+  if (c.layout === "v2") return renderTextV2(c, { postalAddress });
   const addr = postalAddress?.trim();
   return [
     c.greeting, "",
@@ -499,6 +505,347 @@ export function renderText(c, { postalAddress } = {}) {
     "MAKEPAGEIT — A CLOUDMASTERIT COMPANY",
     "Danny Ki · 메이크페이지잇 · 미국 소상공인 웹사이트 제작",
     "makepageit.com · admin@makepageit.com · 205-734-9654", "",
+    "본 메일은 공개된 한인 업소록 정보를 바탕으로 보내드리는 메이크페이지잇의 서비스 안내(광고) 메일입니다. 메일 수신을 원치 않으시면 ‘수신거부’라고 회신해 주세요.",
+    `CloudMasterIT LLC${addr ? ` · ${addr}` : ""}`,
+  ].join("\n");
+}
+
+// ---------- v2 (subjectStyle "v2", 2026-11-10) ----------
+// Shorter cold email. The first line after the greeting is what we saw on
+// their site, so it shows in the inbox preview. Then one line on why it
+// matters, who we are, the offer with a hard deadline, and a one-word reply
+// ask. No big button: the goal is a reply, and a plain layout is less likely
+// to be filed under Promotions. Used from batch 2 (promo-2026-11-us-v2) on.
+const PHONE = "205-734-9654";
+// Email-domain states where "아직 홈페이지가 연결되어 있지 않다" is safe to say.
+// redirect-other / blocked / hijacked may have a site we couldn't see.
+const V2_DOMAIN_STATES = new Set(["parked", "dead-dns", "http404", "empty", "http5xx", "suspended"]);
+
+function v2Parts(t) {
+  const org = t.industry === "church" ? "교회" : "업체";
+  const nameObj = josa(t.name, "을", "를", t.batchim);
+  const book = `${t.region} 한인 업소록`;
+  const out = { org };
+  if (t.variant === "broken") {
+    if (t.hook) return { ...out, hook: t.hook };
+    const m = /^(?:업체|교회) 정보를 확인하던 중 업소록에 등록되어 있는 웹사이트 주소\((.+?)\)로 접속해보았는데, (.+)$/.exec(t.situation ?? "");
+    if (!m) throw new Error(`${t.id}: v2 can't rewrite this broken situation; set "hook".`);
+    return { ...out, hook: `${book}에 등록된 ${org} 홈페이지 주소(${m[1]})로 접속해 보니, ${m[2]}` };
+  }
+  if (t.variant === "mobile") {
+    if (!t.site) throw new Error(`${t.id}: mobile needs "site".`);
+    return { ...out, hook: t.hook ?? `${book}에서 ${nameObj} 보고 운영 중이신 홈페이지(${t.site})를 휴대폰으로 열어 보니, 화면이 휴대폰 크기에 맞춰지지 않아 글씨와 메뉴가 아주 작게 보였습니다.` };
+  }
+  if (t.variant === "sns") {
+    const m = /주소가 (.+?)(으로|로) 되어 있는/.exec(t.situation ?? "");
+    if (!m) throw new Error(`${t.id}: v2 can't find the SNS label in situation.`);
+    // "블로그(blogspot) 주소" → subject "블로그 주소로", body "블로그는"
+    const short = m[1].replace(/\s*\([^)]*\)/g, "");
+    return { ...out, snsLabel: short.replace(/\s*주소$/, ""), snsTo: short + m[2], hook: t.hook ?? `${book}을 보니 ${t.name}의 홈페이지 주소가 ${m[1]}${m[2]} 되어 있었습니다.` };
+  }
+  if (t.variant === "no-site") {
+    const d = /메일 도메인 (\S+): (\S+)/.exec(t.evidence ?? "");
+    // noDomainHook: the mail domain isn't one we could put a site on (e.g. *.onmicrosoft.com, a shared provider domain)
+    if (d && V2_DOMAIN_STATES.has(d[2]) && !t.noDomainHook && !/\.onmicrosoft\.com$/i.test(d[1])) {
+      return { ...out, domain: d[1], hook: t.hook ?? `${book}에서 ${nameObj} 보고 쓰고 계신 이메일 도메인(${d[1]})으로 접속해 보니, 아직 홈페이지가 연결되어 있지 않은 것으로 보였습니다.` };
+    }
+    return { ...out, hook: t.hook ?? `${book}에서 ${nameObj} 보았는데, 홈페이지 주소가 따로 나와 있지 않아 연락드립니다.` };
+  }
+  if (t.variant === "has-site") {
+    if (!t.site) throw new Error(`${t.id}: has-site needs "site".`);
+    return { ...out, hook: t.hook ?? `${book}에서 ${nameObj} 보고 운영 중이신 홈페이지(${t.site})를 살펴보았습니다.` };
+  }
+  throw new Error(`${t.id}: unknown variant "${t.variant}"`);
+}
+
+function v2Subject(t, greet, p) {
+  switch (t.variant) {
+    case "broken": return `${greet}, 홈페이지가 지금 제대로 열리지 않습니다`;
+    case "mobile": return `${greet}, 홈페이지가 휴대폰에서 너무 작게 보입니다`;
+    case "sns": return `${greet}, 업소록 홈페이지가 ${p.snsTo} 되어 있습니다`;
+    case "no-site": return p.domain
+      ? `${greet}, ${p.domain}에 홈페이지를 연결해 드릴까요?`
+      : `${greet}, 홈페이지를 제작비 $0에 만들어 드립니다 (12/31까지)`;
+    // Long or path-style addresses (xxx.wixsite.com/yyy) push the ask off a phone screen.
+    case "has-site": return t.site.length <= 24 && !t.site.includes("/")
+      ? `${greet}, ${t.site} 관리를 저희가 대신 맡아 드릴까요?`
+      : `${greet}, 홈페이지 관리를 저희가 대신 맡아 드릴까요?`;
+    default: throw new Error(`${t.id}: unknown variant "${t.variant}"`);
+  }
+}
+
+function v2Why(t, ind, p) {
+  const look = `요즘은 많은 ${ind.who}들이 ${ind.act}`;
+  switch (t.variant) {
+    case "broken": return `${look} 구글에서 ${ind.info} 등을 먼저 찾아봅니다. 검색해서 들어왔는데 사이트가 열리지 않으면 정보를 확인하지 못하고 다른 곳으로 가실 수 있어 알려드립니다.`;
+    case "mobile": return `${look} 휴대폰으로 ${ind.info} 등을 먼저 찾아봅니다. 글씨가 작아 확대해 가며 봐야 하면 불편해서 그냥 나가시는 경우도 있습니다.`;
+    case "sns": return `${josa(p.snsLabel, "은", "는")} ${/옐프|yelp/i.test(p.snsLabel) ? "리뷰를 모으기에는" : "소식을 전하기에는"} 좋지만, ${ind.act} 구글에서 검색하면 ${ind.info} 같은 정보가 한눈에 정리되어 보이기는 어렵습니다.`;
+    case "no-site": return `${look} 구글에서 ${ind.info} 등을 먼저 찾아봅니다. 홈페이지가 있으면 이런 정보를 한곳에 정리해 보여드릴 수 있어 ${ind.effect}에 도움이 됩니다.`;
+    case "has-site": return t.platform
+      ? `${t.platform}로 직접 운영하시면 구독료와 도메인을 따로 챙기면서 ${ind.updates} 같은 내용도 직접 고치셔야 해서 번거로우실 수 있습니다.`
+      : `홈페이지는 만든 뒤에도 ${ind.updates} 같은 내용을 제때 바꾸고 호스팅·도메인·보안 인증서를 따로 챙기는 일이 생각보다 번거롭습니다.`;
+    default: throw new Error(`${t.id}: unknown variant "${t.variant}"`);
+  }
+}
+
+function v2Offer(t, ind, p) {
+  const features = ind.feature.replace(/\s*구성$/, "");
+  const build = t.variant === "has-site"
+    ? `지금 홈페이지를 ${features}까지 갖춘 새 디자인으로 바꿔 드리고`
+    : `${t.name}에 맞춰 ${features}까지 갖춘 홈페이지를 새로 만들어 드리고`;
+  const domain = p.domain ? ` 홈페이지는 지금 쓰고 계신 도메인(${p.domain})에 그대로 연결해 드립니다.` : "";
+  return `${build}, 그 뒤 글·사진 수정과 호스팅·도메인·보안 인증서 관리까지 월 요금 하나로 맡아 드립니다. 바뀐 내용은 이메일이나 전화로 알려주시기만 하면 됩니다.${domain}`;
+}
+
+function v2Ask(t) {
+  const what = {
+    broken: "지금 사이트 상태를 어떻게 정리하면 좋을지와 새 홈페이지 구성안을",
+    mobile: "휴대폰에 맞춘 새 홈페이지 구성안을",
+    "has-site": "지금 홈페이지를 기준으로 어떻게 바꿀 수 있을지 구성안을",
+    "no-site": `${t.name}에 맞는 홈페이지 구성안을`,
+    sns: `${t.name}에 맞는 홈페이지 구성안을`,
+  }[t.variant];
+  return `관심 있으시면 “네” 한마디만 답장 주세요. ${what} 정리해서 보내드리겠습니다. 전화(${PHONE})로 편하게 연락 주셔도 됩니다.`;
+}
+
+function composeV2(t) {
+  const ind = INDUSTRIES[t.industry];
+  if (!ind) throw new Error(`${t.id}: unknown industry "${t.industry}"`);
+  const greet = t.greet ?? `${t.name} ${t.title}`;
+  const p = v2Parts(t);
+  const whose = p.org === "교회" ? "미국 한인 업체와 교회의" : "미국 한인 업체의";
+  return {
+    layout: "v2",
+    subject: v2Subject(t, greet, p),
+    greeting: `안녕하세요, ${greet}.`,
+    hook: p.hook,
+    why: v2Why(t, ind, p),
+    intro: `저는 ${whose} 홈페이지를 만들고 관리해 드리는 메이크페이지잇(makepageit.com)의 Danny Ki입니다.`,
+    offer: v2Offer(t, ind, p),
+    // Each bullet is a list of [bold?, text] segments.
+    bullets: [
+      [[true, `베이직 월 $${PROMO.basic}`], [false, " (3페이지 · 문의 폼) · "], [true, `프리미엄 월 $${PROMO.premium}`], [false, " (5페이지 · 사진 갤러리 · 예약 일정 연동) — 제작·도메인·호스팅·유지보수 모두 포함"]],
+      [[true, "12월 31일까지 신청하시면 제작비(베이직 $499 · 프리미엄 $849)를 받지 않습니다."]],
+    ],
+    ask: v2Ask(t),
+  };
+}
+
+function renderHtmlV2(c, { postalAddress } = {}) {
+  const addr = postalAddress?.trim();
+  const P = (s) => `<p style="margin:0 0 14px 0;">${s}</p>`;
+  const a = (href, label) => `<a href="${href}" style="color:${BRAND_COLOR};text-decoration:none;">${label}</a>`;
+  const intro = esc(c.intro).replace("makepageit.com", a(`${SITE_URL}/ko/`, "makepageit.com"));
+  const li = (segs) => `<li style="margin:0 0 6px 0;">${segs.map(([b, s]) => (b ? `<strong>${esc(s)}</strong>` : esc(s))).join("")}</li>`;
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif;font-size:14px;line-height:1.7;color:#1f2937;max-width:640px;">
+${P(esc(c.greeting))}
+${P(esc(c.hook))}
+${P(esc(c.why))}
+${P(`${intro} ${esc(c.offer)}`)}
+<ul style="margin:0 0 14px 0;padding-left:22px;">${c.bullets.map(li).join("")}</ul>
+${P(esc(c.ask))}
+${P(`<span style="color:#4b5563;">제작 사례 ${a(PORTFOLIO_URL, "makepageit.com/ko/portfolio")} · 요금 안내 ${a(CTA_URL, "makepageit.com/ko/pricing")}</span>`)}
+${P("감사합니다.")}
+<div style="font-size:19px;font-weight:800;letter-spacing:-0.3px;color:#111827;margin-top:18px;">MAKE<span style="color:${BRAND_COLOR};">PAGE</span>IT</div>
+<div style="font-size:11px;letter-spacing:1.5px;color:#6b7280;margin-bottom:8px;">A CLOUDMASTERIT COMPANY</div>
+<div style="border-top:2px solid ${BRAND_COLOR};max-width:420px;padding:10px 0 0 14px;">
+<div style="font-size:15px;font-weight:700;color:#111827;">Danny Ki</div>
+<div style="color:#4b5563;">메이크페이지잇 · 미국 소상공인 웹사이트 제작</div>
+<div style="margin-top:4px;">${a(`${SITE_URL}/ko/`, "makepageit.com")} · ${a("mailto:admin@makepageit.com", "admin@makepageit.com")} · ${PHONE}</div>
+</div>
+<div style="margin-top:28px;font-size:11px;line-height:1.6;color:#9ca3af;">
+본 메일은 공개된 한인 업소록 정보를 바탕으로 보내드리는 메이크페이지잇의 서비스 안내(광고) 메일입니다. 메일 수신을 원치 않으시면 ‘수신거부’라고 회신해 주세요. 바로 발송 대상에서 제외해 드리겠습니다.<br>
+CloudMasterIT LLC${addr ? ` · ${esc(addr)}` : ""}
+</div>
+</div>`;
+}
+
+function renderTextV2(c, { postalAddress } = {}) {
+  const addr = postalAddress?.trim();
+  return [
+    c.greeting, "",
+    c.hook, "",
+    c.why, "",
+    `${c.intro} ${c.offer}`, "",
+    ...c.bullets.map((segs) => `• ${segs.map(([, s]) => s).join("")}`), "",
+    c.ask, "",
+    `제작 사례 ${PORTFOLIO_URL} · 요금 안내 ${CTA_URL}`, "",
+    "감사합니다.", "",
+    "MAKEPAGEIT — A CLOUDMASTERIT COMPANY",
+    "Danny Ki · 메이크페이지잇 · 미국 소상공인 웹사이트 제작",
+    `makepageit.com · admin@makepageit.com · ${PHONE}`, "",
+    "본 메일은 공개된 한인 업소록 정보를 바탕으로 보내드리는 메이크페이지잇의 서비스 안내(광고) 메일입니다. 메일 수신을 원치 않으시면 ‘수신거부’라고 회신해 주세요.",
+    `CloudMasterIT LLC${addr ? ` · ${addr}` : ""}`,
+  ].join("\n");
+}
+
+// ---------- v3 (subjectStyle "v3", 2026-11-10) ----------
+// v2 merged with the user's rewrite: softer subjects ("…로 연락드립니다"),
+// only what we saw (no guesses about payment or expiry), "복구가 어렵거나
+// 새로 만드실 계획이 있으시면", a two-line offer with the 12/31 deadline, and
+// one "네" reply ask. No portfolio/pricing link line.
+const V3_WHO = { 고객: "고객분들", 의뢰인: "의뢰인분들", 환자: "환자분들", 학부모: "학부모님들", "학부모와 학생": "학부모님과 학생들", 분: "분들" };
+const v3Who = (ind) => V3_WHO[ind.who] ?? `${ind.who}분들`;
+
+// "…접속해보았는데, 현재 X 표시되고 있었습니다. (guess)" → "…들어가 보니, 지금 X 표시되고 있어 알려드립니다."
+function v3BrokenHook(t, book) {
+  if (t.hook3) return t.hook3;
+  const m = /^(?:업체|교회) 정보를 확인하던 중 업소록에 등록되어 있는 웹사이트 주소\((.+?)\)로 접속해보았는데, (.+)$/.exec(t.situation ?? "");
+  if (!m) throw new Error(`${t.id}: v3 can't rewrite this broken situation; set "hook3".`);
+  const [first, ...rest] = m[2].split(/(?<=습니다\.)\s*/).filter(Boolean);
+  const ends = [
+    [/상태였습니다\.$/, "상태라 알려드립니다."],
+    [/있었습니다\.$/, "있어 알려드립니다."],
+    [/열리지 않았습니다\.$/, "열리지 않고 있어 알려드립니다."],
+    [/표시되었습니다\.$/, "표시되어 알려드립니다."],
+  ];
+  const hit = ends.find(([re]) => re.test(first));
+  if (!hit) throw new Error(`${t.id}: v3 has no ending rule for "${first}"`);
+  const seen = first.replace(/^현재 /, "지금 ").replace(hit[0], hit[1]);
+  // Keep the business.site note: Google really did shut that service down.
+  const why = rest.join(" ");
+  const keep = /구글 비즈니스 프로필/.test(why) ? ` ${why}` : "";
+  return `${book}에 등록된 홈페이지(${m[1]})에 들어가 보니, ${seen}${keep}`;
+}
+
+function composeV3(t) {
+  const ind = INDUSTRIES[t.industry];
+  if (!ind) throw new Error(`${t.id}: unknown industry "${t.industry}"`);
+  const greet = t.greet ?? `${t.name} ${t.title}`;
+  const church = t.industry === "church";
+  const org = church ? "교회" : "업체";
+  const book = `${t.region} 한인 업소록`;
+  const nameObj = josa(t.name, "을", "를", t.batchim);
+  const who = v3Who(ind);
+  const p = v2Parts(t); // reuses SNS label + email-domain detection
+  const lookup = `요즘은 많은 ${who}이 ${ind.act} 구글에서 ${ind.info} 등을 먼저 찾아보셔서, 홈페이지가 있으면 ${ind.effect}에 도움이 됩니다.`;
+
+  let subject, hook, bridge, deliver;
+  switch (t.variant) {
+    case "broken":
+      subject = `${greet}, 홈페이지 접속 문제로 연락드립니다`;
+      hook = `${v3BrokenHook(t, book)} 이대로면 ${ind.info} 등을 확인하려던 ${who}이 정보를 찾지 못하실 수 있습니다.`;
+      bridge = "기존 홈페이지 복구가 어렵거나 새로 만드실 계획이 있으시면 도와드리고 싶습니다.";
+      deliver = `${org}에 맞는 홈페이지 구성안을 무료로`;
+      break;
+    case "mobile":
+      subject = `${greet}, 홈페이지가 휴대폰에서 작게 보여 연락드립니다`;
+      hook = `${book}에서 ${nameObj} 보고 홈페이지(${t.site})를 휴대폰으로 열어 보니, 화면이 휴대폰 크기에 맞춰지지 않아 글씨와 메뉴가 아주 작게 보였습니다. 많은 ${who}이 휴대폰으로 ${ind.info} 등을 찾아보시는데, 확대해 가며 봐야 하면 불편해서 그냥 나가시는 경우도 있습니다.`;
+      bridge = "휴대폰에 맞는 홈페이지로 새로 만드실 계획이 있으시면 도와드리고 싶습니다.";
+      deliver = "휴대폰에 맞춘 새 홈페이지 구성안을 무료로";
+      break;
+    case "sns":
+      subject = `${greet}, 업소록 홈페이지가 ${p.snsTo} 되어 있어 연락드립니다`;
+      hook = `${book}을 보니 ${t.name}의 홈페이지 주소가 ${p.snsTo} 되어 있었습니다. ${josa(p.snsLabel, "은", "는")} ${/옐프|yelp/i.test(p.snsLabel) ? "리뷰를 모으기에는" : "소식을 전하기에는"} 좋지만, ${ind.act} 구글에서 검색하는 ${who}께 ${ind.info} 같은 정보를 한눈에 보여드리기는 어렵습니다.`;
+      bridge = `지금 쓰시는 SNS는 그대로 두시고, 검색했을 때 정보가 바로 보이는 ${org} 홈페이지를 갖추실 생각이 있으시면 도와드리고 싶습니다.`;
+      deliver = `${org}에 맞는 홈페이지 구성안을 무료로`;
+      break;
+    case "no-site":
+      if (p.domain) {
+        subject = `${greet}, ${p.domain}에 홈페이지를 연결해 드릴까요?`;
+        hook = `${book}에서 ${nameObj} 보고 쓰고 계신 이메일 도메인(${p.domain})에 들어가 보니, 아직 홈페이지가 연결되어 있지 않은 것 같아 연락드립니다. ${lookup}`;
+        bridge = `이미 갖고 계신 도메인(${p.domain})에 새 홈페이지를 그대로 연결해 드릴 수 있습니다.`;
+      } else {
+        subject = `${greet}, 홈페이지를 제작비 $0에 만들어 드립니다 (12/31까지)`;
+        hook = `${book}에서 ${nameObj} 보았는데, 홈페이지 주소가 따로 나와 있지 않아 연락드립니다. ${lookup}`;
+        bridge = "홈페이지를 새로 만드실 계획이 있으시면 도와드리고 싶습니다.";
+      }
+      deliver = `${org}에 맞는 홈페이지 구성안을 무료로`;
+      break;
+    case "has-site": {
+      // "메뉴나 가격, 영업시간" → "메뉴·가격"
+      const short = ind.updates.split(/(?:이나|나),?\s+|,\s+/).slice(0, 2).join("·");
+      const noun = ind.label.replace(/[은는]$/, "");
+      const running = church ? "사역으로 바쁘신 가운데" : `${josa(noun, "을", "를")} 운영하시면서`;
+      subject = `${greet}, ${short} 업데이트를 저희가 대신 해 드릴까요?`;
+      hook = `${book}에서 ${nameObj} 보고 ${t.platform ? `${t.platform}로 만드신 ` : ""}홈페이지(${t.site})에 들어가 보았습니다. ${running} ${ind.updates} 같은 내용을 홈페이지에서 직접 고치시려면 번거로우실 것 같아 연락드립니다.`;
+      bridge = "바뀐 내용을 이메일이나 전화로 알려주시면 저희가 대신 반영해 드리고, 원하시면 디자인도 새로 바꿔 드립니다.";
+      deliver = "홈페이지 구성과 비용을 간단히 정리해";
+      break;
+    }
+    default: throw new Error(`${t.id}: unknown variant "${t.variant}"`);
+  }
+  // Every block is a list of lines (one sentence or clause per line) so it reads well on a phone.
+  return {
+    layout: "v3",
+    subject,
+    greeting: `안녕하세요, ${greet}.`,
+    hook: v3Lines(hook),
+    intro: v3Lines(`저는 미국 한인 ${church ? "업체와 교회의" : "업체의"} 홈페이지 제작과 관리를 돕는 메이크페이지잇(makepageit.com)의 Danny Ki입니다. ${bridge}`),
+    // The monthly fee already covers the build, so "제작비 없이" is part of the same offer, not an extra.
+    // The $120 line is there so nobody hears that price for the first time at the consultation.
+    offer: [
+      // One continuous paragraph — the user asked for no break between these two sentences.
+      [[true, `12월 31일까지 신청하시면 ${t.variant === "has-site" ? "새 홈페이지 " : ""}제작비 없이 월 $${PROMO.basic}부터`], [false, ` 이용하실 수 있고, 도메인·호스팅·유지보수까지 모두 포함입니다. 사진 갤러리, 회원 관리, 예약 일정 연동처럼 기능이 더 필요하시면 월 $${PROMO.premium} 플랜으로 만들어 드립니다.`]],
+    ],
+    portfolio: church ? V3_PORTFOLIO_CHURCH : V3_PORTFOLIO,
+    ask: v3Lines(`관심 있으시면 “네”라고만 답장 주세요. ${deliver} 보내드리겠습니다.`),
+  };
+}
+
+// One sentence per line. Break only at sentence ends, never after a comma (the user asked for that on 2026-11-10).
+function v3Lines(s) {
+  return s.split(/(?<=[다요]\.)\s+/).filter(Boolean);
+}
+
+// Live client sites (lib/data.ts portfolio, category "실제 고객사"), checked 2026-11-10.
+const V3_SITES = {
+  sbm: { name: "SBM Nationwide", desc: "미국 전역 상업 청소·인력파견 업체", url: "https://www.sbmnationwide.com/", label: "sbmnationwide.com" },
+  daniel: { name: "Daniel Math Academy", desc: "버지니아 페어팩스 수학 학원", url: "https://danielmath.com/", label: "danielmath.com" },
+  ktta: { name: "워싱턴DC 한인탁구협회", desc: "대회 일정·갤러리 한·영 이중언어 사이트", url: "https://www.kttaofdc.org/", label: "kttaofdc.org" },
+  yttm: { name: "양영자 탁구선교회", desc: "사역 소개와 기도·후원 안내를 담은 선교 단체 사이트", url: "https://www.yttmission.org/", label: "yttmission.org" },
+};
+const V3_PORTFOLIO = [V3_SITES.sbm, V3_SITES.daniel, V3_SITES.ktta];
+const V3_PORTFOLIO_CHURCH = [V3_SITES.yttm, V3_SITES.ktta, V3_SITES.daniel];
+const V3_PORTFOLIO_LEAD = "참고로 저희가 제작해 지금 운영하고 있는 고객사 홈페이지입니다.";
+
+function renderHtmlV3(c, { postalAddress } = {}) {
+  const addr = postalAddress?.trim();
+  const P = (s) => `<p style="margin:0 0 14px 0;">${s}</p>`;
+  const a = (href, label) => `<a href="${href}" style="color:${BRAND_COLOR};text-decoration:none;">${label}</a>`;
+  const segs = (list) => list.map(([b, s]) => (b ? `<strong>${esc(s)}</strong>` : esc(s))).join("");
+  // Lines inside a block are joined with <br>. Blocks get an explicit spacer as well as a margin,
+  // because some mail apps drop <p> margins and the paragraphs then run together.
+  const gap = `<div style="height:20px;line-height:20px;font-size:20px;">&nbsp;</div>`;
+  const B = (lines) => `<p style="margin:0;">${lines.join("<br>")}</p>${gap}`;
+  const site = a(`${SITE_URL}/ko/`, "makepageit.com");
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.8;color:#1f2937;max-width:640px;">
+${B([esc(c.greeting)])}
+${B(c.hook.map(esc))}
+${B(c.intro.map((s) => esc(s).replace("makepageit.com", site)))}
+${B(c.offer.map(segs))}
+<p style="margin:0;">${esc(V3_PORTFOLIO_LEAD)}</p>
+<ul style="margin:6px 0 0 0;padding-left:22px;">${c.portfolio.map((s) => `<li style="margin:0 0 4px 0;"><strong>${esc(s.name)}</strong> — ${esc(s.desc)} (${a(s.url, esc(s.label))})</li>`).join("")}</ul>${gap}
+${B(c.ask.map(esc))}
+<p style="margin:0;">감사합니다.</p>${gap}
+<div style="font-size:19px;font-weight:800;letter-spacing:-0.3px;color:#111827;margin-top:18px;">MAKE<span style="color:${BRAND_COLOR};">PAGE</span>IT</div>
+<div style="font-size:11px;letter-spacing:1.5px;color:#6b7280;margin-bottom:8px;">A CLOUDMASTERIT COMPANY</div>
+<div style="border-top:2px solid ${BRAND_COLOR};max-width:420px;padding:10px 0 0 14px;">
+<div style="font-size:15px;font-weight:700;color:#111827;">Danny Ki</div>
+<div style="color:#4b5563;">메이크페이지잇 · 미국 소상공인 웹사이트 제작</div>
+<div style="margin-top:4px;">${a(`${SITE_URL}/ko/`, "makepageit.com")} · ${a("mailto:admin@makepageit.com", "admin@makepageit.com")} · ${PHONE}</div>
+</div>
+<div style="margin-top:28px;font-size:11px;line-height:1.6;color:#9ca3af;">
+본 메일은 공개된 한인 업소록 정보를 바탕으로 보내드리는 메이크페이지잇의 서비스 안내(광고) 메일입니다. 메일 수신을 원치 않으시면 ‘수신거부’라고 회신해 주세요. 바로 발송 대상에서 제외해 드리겠습니다.<br>
+CloudMasterIT LLC${addr ? ` · ${esc(addr)}` : ""}
+</div>
+</div>`;
+}
+
+function renderTextV3(c, { postalAddress } = {}) {
+  const addr = postalAddress?.trim();
+  return [
+    c.greeting, "",
+    ...c.hook, "",
+    ...c.intro, "",
+    ...c.offer.map((segs) => segs.map(([, s]) => s).join("")), "",
+    V3_PORTFOLIO_LEAD,
+    ...c.portfolio.map((s) => `• ${s.name} — ${s.desc} (${s.label})`), "",
+    ...c.ask, "",
+    "감사합니다.", "",
+    "MAKEPAGEIT — A CLOUDMASTERIT COMPANY",
+    "Danny Ki · 메이크페이지잇 · 미국 소상공인 웹사이트 제작",
+    `makepageit.com · admin@makepageit.com · ${PHONE}`, "",
     "본 메일은 공개된 한인 업소록 정보를 바탕으로 보내드리는 메이크페이지잇의 서비스 안내(광고) 메일입니다. 메일 수신을 원치 않으시면 ‘수신거부’라고 회신해 주세요.",
     `CloudMasterIT LLC${addr ? ` · ${addr}` : ""}`,
   ].join("\n");

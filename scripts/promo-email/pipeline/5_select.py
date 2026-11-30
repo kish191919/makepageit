@@ -30,6 +30,18 @@ for p in glob.glob(f"{ROOT}/scripts/output/promo-*/schedule-log.json"):
 if os.path.exists(f"{ROOT}/scripts/output/promo-suppress.txt"):
     contacted |= {l.strip().lower() for l in open(f"{ROOT}/scripts/output/promo-suppress.txt") if l.strip()}
 
+# Same business under another address (e.g. acuone01@ vs acuone02@, a second branch):
+# match on name or phone against every earlier campaign's targets. Agents at one
+# brokerage/agency are separate people, so those industries are exempt.
+earlier_names, earlier_phones = set(), set()
+for p in glob.glob(f"{ROOT}/scripts/output/promo-*/targets.json"):
+    if os.path.abspath(p) == OUT: continue
+    for t in json.load(open(p))["targets"]:
+        earlier_names.add(t["name"])
+        ph = re.sub(r"\D", "", t.get("phone") or "")
+        if ph: earlier_phones.add(ph)
+PER_AGENT = {"realestate", "insurance", "mortgage"}
+
 os.chdir(os.path.abspath(A.work))
 C = json.load(open("classified.json"))
 R = {r["row"]: r for r in json.load(open("render_out.json"))}
@@ -40,8 +52,11 @@ def drop(c, why): excluded[why].append(f"{c['name']} ({c['email']})")
 
 # ---- manual review, 2026-11-09 — row numbers of korean-biz-us-with-email-2026-11-09.csv ----
 # (re-review the broken/mobile lists by eye whenever the checks are re-run)
-FALSE_BROKEN = {821, 1071, 2489, 2972, 3944, 4303}          # flagged but the site works
+FALSE_BROKEN = {821, 1071, 2489, 2972, 3944, 4303,          # flagged but the site works
+                4308}                                       # 2026-11-30: kimleecpas.com opens fine
 PATH_404 = {408, 1590, 2933, 3436, 3696, 4503}             # listed sub-page 404s, homepage fine
+SITE_ON_MAIL_DOMAIN = {2122, 3975}                          # 2026-11-30: no site listed, but ctillc.com (their firm) works
+NAME_FIX = {3427: "제니김보험", 1189: "노종길&주세훈보험"}      # directory names with aliases mid-name: "제니김(구)수잔강보험"
 HIJACK_EMAIL = {885, 2946}                                  # email came from the hijacked page itself
 LARGE_OR_OFFTOPIC = {1066, 3318, 2833, 2971, 2982, 3912, 686, 1132, 2156, 2180, 2303, 2840, 4528, 1408, 1331, 4087, 4566, 4881, 4882, 4895, 4903}
 RECLASS = {2081: "empty", 2907: "whois", 311: "error", 3175: "error", 2487: "error", 3016: "error", 1689: "http404",
@@ -122,7 +137,7 @@ cands = []
 for c in C:
     row = c["row"]
     if c["email"].lower() in contacted: continue                      # earlier campaign / opt-out
-    if row in FALSE_BROKEN | PATH_404: continue                     # not a fit for a specific claim; skip quietly
+    if row in FALSE_BROKEN | PATH_404 | SITE_ON_MAIL_DOMAIN: continue  # not a fit for a specific claim; skip quietly
     if row in HIJACK_EMAIL:
         CALL.append({"name": c["name"], "phone": c["phone"], "hook": f"홈페이지({c['site']})가 해외 도박 사이트로 넘어감. 업소록 이메일도 그 페이지에서 수집된 것이라 메일 대신 전화"})
         continue
@@ -131,6 +146,8 @@ for c in C:
     if c["industry"] == "restaurant" and (REST_EXCL.search(c["cat"]) or REST_EXCL.search(c["name"]) or REST_EXCL.search(c.get("eng") or "")):
         drop(c, "식당 관련 도매·장비 업체 (업종 불일치)"); continue
     if re.search(r"no-?reply|donotreply", c["email"], re.I): continue
+    if c["industry"] not in PER_AGENT and (split_name(c)[0] in earlier_names or re.sub(r"\D", "", c.get("phone") or "") in earlier_phones - {""}):
+        drop(c, "이전 캠페인과 같은 업체 (다른 이메일/지점)"); continue
 
     v, kind = c["variant"], c.get("check")
     if row in RECLASS: v, kind = "broken", RECLASS[row]
@@ -181,6 +198,7 @@ targets = []
 for t in picked:
     c, v, kind = t["c"], t["variant"], t["kind"]
     core, person = split_name(c)
+    core = NAME_FIX.get(c["row"], core)
     tg = {"id": f"u{c['row']}", "email": c["email"], "name": core, "title": c["title"], "region": c["region"],
           "industry": c["industry"], "variant": v, "phone": c["phone"], "city": c["city"]}
     if person: tg["greet"] = f"{core} {person} {c['title']}"
