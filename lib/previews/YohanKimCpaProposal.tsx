@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 // Mirrors the Claude Docs proposal (first written 2026-12-02, updated 2026-12-03 to match the mockup).
 
 const homeSections = [
-  { t: "상단 메뉴", d: "로고, 메뉴, 한국어/English 전환, 누르면 바로 걸리는 전화번호, 고객 자료 업로드 링크" },
+  { t: "상단 메뉴", d: "로고, 메뉴, 한국어/English 전환, 누르면 바로 걸리는 전화번호" },
   { t: "첫 화면", d: "화면을 꽉 채우는 회계사 업무 동영상과 한 줄 메시지, [무료 상담 예약] · [서비스 보기] 버튼" },
   { t: "신뢰 근거", d: "경력 연수, 신고 건수, 장기 고객 수, IRS 대응 건수를 큰 숫자로, 그 아래 협회 회원·IRS 자격 배지" },
   { t: "사무실 소개", d: "개업 연도(Since 2010)와 짧은 소개, 회계사 소개 페이지 연결" },
@@ -23,18 +23,13 @@ const pages = [
 ];
 
 const plans: { f: string; basic: boolean | string; premium: boolean | string }[] = [
-  { f: "지금 시안의 5개 페이지 + 고객 자료 업로드 화면", basic: true, premium: true },
+  { f: "지금 시안의 5개 페이지", basic: true, premium: true },
   { f: "상담 신청서 → 이메일로 바로 수신", basic: true, premium: true },
   { f: "휴대폰 화면 최적화, 누르면 걸리는 전화번호", basic: true, premium: true },
   { f: "구글 검색·AI 검색 기본 설정", basic: true, premium: true },
   { f: "도메인·호스팅·SSL 보안인증서", basic: true, premium: true },
   { f: "월 유지보수 (글·사진 수정, 마감일 안내 업데이트)", basic: true, premium: true },
   { f: "온라인 상담 예약 (구글 캘린더 연동)", basic: "Calendly 연결 (Calendly 로고 표시)", premium: "로고 없는 예약 화면" },
-  {
-    f: "고객 자료 받기",
-    basic: "사용 중인 파일 공유 서비스로 연결",
-    premium: "홈페이지 안에 직접 구축 (고객 로그인, 회계사 전용 자료 확인 화면)",
-  },
 ];
 
 const materials = [
@@ -95,7 +90,7 @@ export default function YohanKimCpaProposal({ token, greet }: { token: string; g
             한 번으로 연락이 닿게 합니다.
           </p>
           <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
-            LA 한인 회계사 홈페이지들을 살펴보니 대부분 회사 소개와 서비스 목록 수준이었습니다. 경력 숫자와 연표, 고객 후기, 온라인 상담 예약, 한국 관련 세무 자료, 고객 자료 업로드를
+            LA 한인 회계사 홈페이지들을 살펴보니 대부분 회사 소개와 서비스 목록 수준이었습니다. 경력 숫자와 연표, 고객 후기, 온라인 상담 예약, 한국 관련 세무 자료를
             갖추면 눈에 띄게 차별화됩니다.
           </p>
         </section>
@@ -111,7 +106,7 @@ export default function YohanKimCpaProposal({ token, greet }: { token: string; g
             ))}
           </div>
           <p className="mt-3 text-sm text-slate-500">
-            여기에 <b className="text-slate-700">고객 자료 업로드</b> 화면(보안 링크 안내, 서류 올리기, 준비 서류 목록)이 함께 들어갑니다. 어느 페이지에서든 상담 예약으로 바로 넘어갈 수 있게 연결합니다.
+            어느 페이지에서든 상담 예약으로 바로 넘어갈 수 있게 연결합니다.
           </p>
         </section>
 
@@ -134,29 +129,20 @@ export default function YohanKimCpaProposal({ token, greet }: { token: string; g
         <section>
           <H2 n={4}>플랜</H2>
           <p className="mt-4 text-[17px] leading-relaxed text-slate-700">
-            두 플랜 모두 지금 보신 시안 그대로 진행합니다. 차이는 <b className="text-[#0f2742]">고객 자료를 받는 방식</b>과 <b className="text-[#0f2742]">예약 화면</b> 두 가지입니다.
+            두 플랜 모두 지금 보신 시안 그대로 진행합니다. 차이는 <b className="text-[#0f2742]">온라인 예약 화면</b>입니다.
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="font-bold text-[#0f2742]">베이직 · 월 $70</div>
               <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-slate-700">
                 <li>
-                  · <b>고객 자료:</b> ShareFile, SmartVault, TaxDome 같은 회계 사무소용 파일 공유 서비스에 연결합니다. 고객이 올린 자료는 그 서비스에 암호화되어 보관되고, 회계사님은 새 자료
-                  알림 메일을 받고 그 서비스의 관리 화면에서 확인·다운로드하십니다.
-                </li>
-                <li>
                   · <b>상담 예약:</b> Calendly로 연결합니다. 예약 화면에 Calendly 로고가 보입니다.
                 </li>
               </ul>
-              <p className="mt-3 text-sm text-slate-500">파일 공유 서비스는 회계사님 명의로 가입하시고, 이용료는 해당 서비스에 직접 내십니다.</p>
             </div>
             <div className="rounded-xl border border-[#c8913a] bg-white p-5">
-              <div className="font-bold text-[#0f2742]">프리미엄 · 월 $120</div>
+              <div className="font-bold text-[#0f2742]">프리미엄 · 월 $90</div>
               <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-slate-700">
-                <li>
-                  · <b>고객 자료:</b> 사용 중인 파일 공유 서비스가 없으시면 홈페이지 안에 자료 보관 공간(데이터베이스)을 직접 만들어 드립니다. 고객은 로그인 후 자료를 올리고, 회계사님은
-                  전용 관리 화면에서 고객별로 확인·다운로드하시며 새 자료가 올라오면 알림 메일을 받습니다.
-                </li>
                 <li>
                   · <b>상담 예약:</b> Calendly 로고 없이 홈페이지 디자인에 맞춘 예약 화면으로 만듭니다.
                 </li>
@@ -169,7 +155,7 @@ export default function YohanKimCpaProposal({ token, greet }: { token: string; g
                 <tr>
                   <th className="px-4 py-3 font-semibold">기능</th>
                   <th className="px-3 py-3 text-center font-semibold">베이직 $70</th>
-                  <th className="px-3 py-3 text-center font-semibold">프리미엄 $120</th>
+                  <th className="px-3 py-3 text-center font-semibold">프리미엄 $90</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -203,7 +189,7 @@ export default function YohanKimCpaProposal({ token, greet }: { token: string; g
             ))}
           </ul>
           <p className="mt-4 text-[15px] text-slate-700">
-            자료를 받으면 첫 시안은 1주 안에 보여 드리고, 프리미엄 기준 3~4주(베이직은 약 2주) 안에 오픈합니다.
+            자료를 받으면 첫 시안은 1주 안에 보여 드리고, 베이직은 약 2주, 프리미엄은 약 3주 안에 오픈합니다.
           </p>
         </section>
 

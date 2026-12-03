@@ -22,6 +22,10 @@ type Lang = "ko" | "en";
 type Page = "home" | "about" | "services" | "tax" | "contact" | "upload" | "admin";
 type ReviewItem = { q: string; a: string; r: string; stars?: number; hidden?: boolean };
 
+// Client document upload is hidden for now (how files reach the CPA is not decided yet).
+// The Upload page and its copy stay in the code: set this to true to bring every link back.
+const SHOW_UPLOAD = false;
+
 const PHONE = "(213) 900-1056";
 const PHONE_HREF = "tel:+12139001056";
 const EMAIL = "yohan.kim.cpa@outlook.com";
@@ -285,7 +289,7 @@ const copy = {
       faqTitle: "자주 묻는 질문",
       faq: [
         { q: "상담 비용이 있나요?", a: "첫 상담(30분)은 무료입니다. 상황을 듣고 필요한 업무와 예상 비용을 먼저 안내해 드립니다." },
-        { q: "방문하지 않고도 진행할 수 있나요?", a: "네. 서류는 이메일이나 보안 업로드로 받고, 상담은 전화·화상으로 진행합니다. 타주에 계신 고객도 많습니다." },
+        { q: "방문하지 않고도 진행할 수 있나요?", a: "네. 서류는 방문 없이 보내 주시면 되고, 상담은 전화·화상으로 진행합니다. 타주에 계신 고객도 많습니다." },
         { q: "마감일을 넘기면 어떻게 되나요?", a: "가산세와 이자가 붙을 수 있어, 늦었더라도 빨리 상담하시는 것이 좋습니다." },
         { q: "한국에 있는 계좌도 신고해야 하나요?", a: "해외 계좌 잔액 합계가 일정 금액을 넘으면 FBAR 신고 대상이 될 수 있습니다. 상담으로 확인하세요." },
       ],
@@ -587,7 +591,7 @@ const copy = {
       faqTitle: "Frequently asked questions",
       faq: [
         { q: "Is there a consultation fee?", a: "Your first 30-minute consultation is free. We listen first, then explain the work needed and the expected fee." },
-        { q: "Can I do this without visiting?", a: "Yes. We collect documents by email or secure upload and meet by phone or video. Many clients live out of state." },
+        { q: "Can I do this without visiting?", a: "Yes. You can send documents without coming in, and we meet by phone or video. Many clients live out of state." },
         { q: "What if I miss a deadline?", a: "Penalties and interest can apply, so reach out as soon as possible." },
         { q: "Do I need to report accounts in Korea?", a: "If your foreign account balances exceed a threshold, you may need to file an FBAR. Ask us." },
       ],
@@ -726,9 +730,11 @@ export default function YohanKimCpa() {
           </div>
           <div className="flex items-center gap-5">
             <span>{c.util.hours}</span>
-            <button onClick={() => go("upload")} className="font-semibold text-white hover:underline">
-              {c.util.portal} →
-            </button>
+            {SHOW_UPLOAD && (
+              <button onClick={() => go("upload")} className="font-semibold text-white hover:underline">
+                {c.util.portal} →
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -772,9 +778,11 @@ export default function YohanKimCpa() {
                 {c.nav[p]}
               </button>
             ))}
-            <button onClick={() => go("upload")} className={`${serif} block w-full py-3 text-left text-base`} style={{ color: TAN }}>
-              {c.util.portal} →
-            </button>
+            {SHOW_UPLOAD && (
+              <button onClick={() => go("upload")} className={`${serif} block w-full py-3 text-left text-base`} style={{ color: TAN }}>
+                {c.util.portal} →
+              </button>
+            )}
           </div>
         )}
       </header>
@@ -796,7 +804,7 @@ export default function YohanKimCpa() {
       {page === "services" && <Services lang={lang} go={go} />}
       {page === "tax" && <Tax lang={lang} go={go} />}
       {page === "contact" && <Contact lang={lang} />}
-      {page === "upload" && <Upload lang={lang} go={go} />}
+      {SHOW_UPLOAD && page === "upload" && <Upload lang={lang} go={go} />}
       {page === "admin" && <Admin lang={lang} go={go} reviews={langReviews} setReviews={setLangReviews} />}
 
       <Footer lang={lang} go={go} />
@@ -1522,7 +1530,7 @@ function Tax({ lang, go }: SectionProps) {
   return (
     <>
       <PageHero title={t.title} lead={t.lead} photo={P.taxDesk} />
-      <section className="mx-auto grid max-w-6xl gap-14 px-6 py-24 lg:grid-cols-2">
+      <section className={`mx-auto grid gap-14 px-6 py-24 ${SHOW_UPLOAD ? "max-w-6xl lg:grid-cols-2" : "max-w-3xl"}`}>
         <div>
           <Eyebrow>{c.deadlines.eyebrow}</Eyebrow>
           <Title>{c.deadlines.title}</Title>
@@ -1531,6 +1539,7 @@ function Tax({ lang, go }: SectionProps) {
           </div>
           <p className="mt-4 text-sm text-slate-500">{t.note}</p>
         </div>
+        {SHOW_UPLOAD && (
         <div className="flex flex-col justify-between rounded-lg p-8 text-white sm:p-10" style={{ background: INK }}>
           <div>
             <div className="text-[11px] font-bold tracking-[0.28em]" style={{ color: "#d9bd94" }}>
@@ -1550,6 +1559,7 @@ function Tax({ lang, go }: SectionProps) {
             <Pill onClick={() => go("upload")}>{c.upload.title} →</Pill>
           </div>
         </div>
+        )}
       </section>
       <TaxResources lang={lang} />
       <section style={{ background: "#f7f4ef" }}>
@@ -2023,11 +2033,13 @@ function Footer({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
                 </button>
               </li>
             ))}
-            <li>
-              <button onClick={() => go("upload")} className="text-left hover:text-white">
-                {c.util.portal}
-              </button>
-            </li>
+            {SHOW_UPLOAD && (
+              <li>
+                <button onClick={() => go("upload")} className="text-left hover:text-white">
+                  {c.util.portal}
+                </button>
+              </li>
+            )}
           </ul>
         </div>
         <div className="col-span-2 border-t border-white/10 pt-6 md:col-span-1 md:border-0 md:pt-0">
