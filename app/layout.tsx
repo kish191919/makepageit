@@ -18,6 +18,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const dict = getDict(lang);
   const path = pathname ? stripLocale(pathname) : "/";
   const isTemplateSubpage = TEMPLATE_SUBPAGE.test(pathname ?? "");
+  const isPreview = pathname?.startsWith("/preview") ?? false;
+
+  // Private client previews: no alternates, no OG, never indexed.
+  if (isPreview) {
+    return {
+      metadataBase: new URL("https://makepageit.com"),
+      title: { default: "홈페이지 시안", template: "%s" },
+      robots: { index: false, follow: false, nocache: true },
+    };
+  }
 
   return {
     metadataBase: new URL("https://makepageit.com"),
@@ -60,6 +70,17 @@ export default function RootLayout({
   const pathname = headers().get("x-pathname");
   const lang = detectLangFromPath(pathname);
   const isAdmin = pathname?.startsWith("/admin") ?? false;
+  const isPreview = pathname?.startsWith("/preview") ?? false;
+
+  // Client previews render bare (no MAKEPAGEIT header/footer, no analytics):
+  // the mockup has its own header, and the page carries its own MAKEPAGEIT banner.
+  if (isPreview) {
+    return (
+      <html lang="ko">
+        <body className="bg-white text-ink-900 antialiased">{children}</body>
+      </html>
+    );
+  }
 
   if (isAdmin) {
     return (
