@@ -26,10 +26,10 @@ type ReviewItem = { q: string; a: string; r: string; stars?: number; hidden?: bo
 // The Upload page and its copy stay in the code: set this to true to bring every link back.
 const SHOW_UPLOAD = false;
 
-// Booking screen shown on the 상담 예약 page.
-// "calendly": what the basic plan looks like (Calendly free plan embed: Calendly branding, default blue, English UI).
-// "custom": the premium plan's booking screen in the site's own design.
-const BOOKING: "calendly" | "custom" = "calendly";
+// Online booking on the contact page. Hidden for now ("none"): the page shows only the consultation request form.
+// "calendly": a Calendly free-plan embed (Calendly branding, default blue, English UI).
+// "custom": a booking screen in the site's own design.
+const BOOKING = "none" as "none" | "calendly" | "custom";
 
 const PHONE = "(213) 900-1056";
 const PHONE_HREF = "tel:+12139001056";
@@ -70,9 +70,9 @@ const copy = {
     brand: "김요한 공인회계사",
     brandSub: "YOHAN KIM, C.P.A.",
     util: { hours: "월–금 9:00–18:00 · 시즌 중 토요일 예약 상담", portal: "고객 자료 업로드" },
-    nav: { home: "홈", about: "회계사 소개", services: "서비스", tax: "세금 정보", contact: "상담 예약" },
+    nav: { home: "홈", about: "회계사 소개", services: "서비스", tax: "세금 정보", contact: "상담 신청" },
     callCta: "전화 상담",
-    bookCta: "무료 상담 예약",
+    bookCta: "무료 상담 신청",
     seeServices: "서비스 보기",
     more: "자세히 보기",
     hero: {
@@ -239,7 +239,7 @@ const copy = {
       lead: "서비스별로 누구를 위한 것인지, 무엇을 해 드리는지, 무엇을 준비하시면 되는지 정리했습니다.",
       who: "이런 분께",
       prep: "준비 서류",
-      ask: "이 서비스 상담 예약",
+      ask: "이 서비스 상담 신청",
       details: [
         { who: "직장인, 프리랜서, 은퇴자", prep: "W-2 / 1099, 전년도 신고서, 공제 영수증" },
         { who: "개인사업자, LLC, S-Corp, 법인", prep: "손익 자료, 은행 명세서, 급여 기록" },
@@ -350,10 +350,10 @@ const copy = {
       month: (y: string, m: string) => `${y}년 ${Number(m)}월`,
     },
     contact: {
-      title: "상담 예약",
-      lead: "편하신 시간을 골라 상담을 예약하시거나, 신청서를 남겨 주세요.",
+      title: "상담 신청",
+      lead: "신청서를 남겨 주시면 회계사가 직접 연락드립니다. 첫 상담은 무료입니다.",
       bookTitle: "온라인 상담 예약",
-      bookNote: "실제 홈페이지에서는 회계사님 구글 캘린더와 연결되어 예약이 바로 잡힙니다.",
+      bookNote: "실제 홈페이지에서는 회계사님 구글·아웃룩 캘린더와 연결되어 예약이 바로 잡힙니다.",
       calendlyNote: "시안 안내: 베이직 플랜의 예약 화면(Calendly 무료)을 재현한 모습입니다. 오른쪽 위에 Calendly 표시가 붙고, 색은 Calendly 기본 파란색, 버튼과 안내 문구는 영어로 나옵니다. 상담 이름과 설명은 한국어로 적을 수 있습니다.",
       days: ["월", "화", "수", "목", "금"],
       times: ["10:00", "11:00", "13:30", "15:00", "16:30"],
@@ -373,9 +373,9 @@ const copy = {
     brand: "Yohan Kim, CPA",
     brandSub: "CERTIFIED PUBLIC ACCOUNTANT",
     util: { hours: "Mon–Fri 9:00–6:00 · Saturdays in tax season", portal: "Upload Documents" },
-    nav: { home: "Home", about: "About", services: "Services", tax: "Tax Resources", contact: "Book a Consultation" },
+    nav: { home: "Home", about: "About", services: "Services", tax: "Tax Resources", contact: "Request a Consultation" },
     callCta: "Call Us",
-    bookCta: "Schedule a Consultation",
+    bookCta: "Request a Consultation",
     seeServices: "See Services",
     more: "Learn more",
     hero: {
@@ -542,7 +542,7 @@ const copy = {
       lead: "Who each service is for, what we do, and what to bring.",
       who: "Best for",
       prep: "What to bring",
-      ask: "Book this service",
+      ask: "Ask about this service",
       details: [
         { who: "Employees, contractors, retirees", prep: "W-2 / 1099, last year's return, deduction receipts" },
         { who: "Sole proprietors, LLCs, S-Corps, corporations", prep: "P&L, bank statements, payroll records" },
@@ -653,10 +653,10 @@ const copy = {
       month: (y: string, m: string) => `${["January","February","March","April","May","June","July","August","September","October","November","December"][Number(m) - 1]} ${y}`,
     },
     contact: {
-      title: "Book a Consultation",
-      lead: "Pick a time that works for you, or send us a message.",
+      title: "Request a Consultation",
+      lead: "Send us a message and Yohan will get back to you personally. Your first consultation is free.",
       bookTitle: "Book online",
-      bookNote: "On the live site, bookings go straight into your Google Calendar.",
+      bookNote: "On the live site, bookings go straight into your Google or Outlook calendar.",
       calendlyNote: "Mockup note: this recreates the basic plan's booking screen (Calendly free plan) — Calendly branding in the corner and Calendly's default blue.",
       days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
       times: ["10:00", "11:00", "1:30", "3:00", "4:30"],
