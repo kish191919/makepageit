@@ -19,7 +19,8 @@ const serifFont = Noto_Serif_KR({ weight: ["400", "600", "700"], subsets: ["lati
 const serif = serifFont.className;
 
 type Lang = "ko" | "en";
-type Page = "home" | "about" | "services" | "tax" | "contact" | "upload";
+type Page = "home" | "about" | "services" | "tax" | "contact" | "upload" | "admin";
+type ReviewItem = { q: string; a: string; r: string; stars?: number; hidden?: boolean };
 
 const PHONE = "(213) 900-1056";
 const PHONE_HREF = "tel:+12139001056";
@@ -158,7 +159,6 @@ const copy = {
     reviews: {
       eyebrow: "CLIENT REVIEWS",
       title: "고객 후기",
-      count: "Google 리뷰 48개",
       items: [
         { q: "영어로 설명 듣기 어려웠던 세금 문제를 한국어로 차근차근 설명해 주셔서 처음으로 제 세금 보고서를 이해했습니다.", a: "박지○", r: "개인 고객 · 2025년 4월" },
         { q: "가게 장부와 급여를 맡긴 뒤로 매달 신경 쓸 일이 확 줄었습니다. 마감일도 먼저 연락 주셔서 든든합니다.", a: "이성○", r: "식당 운영 · 2025년 9월" },
@@ -314,6 +314,32 @@ const copy = {
       checklistTitle: "올해 준비하실 서류",
       checklistMore: "주제별 준비 서류 보기",
     },
+    admin: {
+      link: "관리자",
+      title: "후기 관리",
+      badge: "관리자 화면 · 시안",
+      demoNote: "시안용 관리자 화면입니다. 입력한 후기는 저장되지 않고, 새로고침하면 처음 상태로 돌아갑니다. 실제 사이트에서는 회계사님만 로그인해서 쓰실 수 있습니다.",
+      formTitle: "새 후기 추가",
+      quote: "후기 내용",
+      quotePh: "고객이 남긴 후기를 그대로 붙여 넣으세요.",
+      name: "고객 이름",
+      namePh: "예: 김민○",
+      kind: "고객 구분",
+      kindPh: "예: 개인 고객, 식당 운영",
+      date: "후기 날짜",
+      stars: "별점",
+      add: "후기 추가",
+      added: "추가했습니다. 홈과 회계사 소개 페이지의 후기 구역에 바로 보입니다.",
+      listTitle: "등록된 후기",
+      shown: "표시 중",
+      hiddenL: "숨김",
+      hide: "숨기기",
+      show: "보이기",
+      remove: "삭제",
+      view: "홈에서 확인하기",
+      empty: "등록된 후기가 없습니다.",
+      month: (y: string, m: string) => `${y}년 ${Number(m)}월`,
+    },
     contact: {
       title: "상담 예약",
       lead: "편하신 시간을 골라 상담을 예약하시거나, 신청서를 남겨 주세요.",
@@ -435,7 +461,6 @@ const copy = {
     reviews: {
       eyebrow: "CLIENT REVIEWS",
       title: "What clients say",
-      count: "48 Google reviews",
       items: [
         { q: "He explained my taxes patiently and clearly. For the first time, I actually understood my own return.", a: "J. Park", r: "Individual client · April 2025" },
         { q: "Handing over our books and payroll took a monthly headache off my plate. He reminds us before every deadline.", a: "S. Lee", r: "Restaurant owner · September 2025" },
@@ -591,6 +616,32 @@ const copy = {
       checklistTitle: "Documents to gather this year",
       checklistMore: "See checklists by topic",
     },
+    admin: {
+      link: "Admin",
+      title: "Manage Reviews",
+      badge: "Admin · Mockup",
+      demoNote: "This is a mockup of the admin screen. Reviews you add are not saved and disappear when you refresh. On the live site, only you can sign in here.",
+      formTitle: "Add a review",
+      quote: "Review",
+      quotePh: "Paste the client's review here.",
+      name: "Client name",
+      namePh: "e.g. M. Kim",
+      kind: "Client type",
+      kindPh: "e.g. Individual client, Restaurant owner",
+      date: "Review date",
+      stars: "Rating",
+      add: "Add review",
+      added: "Added. It now shows in the reviews section on Home and About.",
+      listTitle: "Reviews",
+      shown: "Shown",
+      hiddenL: "Hidden",
+      hide: "Hide",
+      show: "Show",
+      remove: "Delete",
+      view: "See it on Home",
+      empty: "No reviews yet.",
+      month: (y: string, m: string) => `${["January","February","March","April","May","June","July","August","September","October","November","December"][Number(m) - 1]} ${y}`,
+    },
     contact: {
       title: "Book a Consultation",
       lead: "Pick a time that works for you, or send us a message.",
@@ -639,6 +690,13 @@ const valueIcons = [
 export default function YohanKimCpa() {
   const [lang, setLang] = useState<Lang>("ko");
   const [page, setPage] = useState<Page>("home");
+  // Reviews live only in memory: the admin mockup edits them, nothing is saved.
+  const [reviews, setReviews] = useState<Record<Lang, ReviewItem[]>>(() => ({
+    ko: [...copy.ko.reviews.items],
+    en: [...copy.en.reviews.items],
+  }));
+  const langReviews = reviews[lang];
+  const setLangReviews = (next: ReviewItem[]) => setReviews((prev) => ({ ...prev, [lang]: next }));
   const nav = useMobileNav<HTMLDivElement>();
   const c = copy[lang];
 
@@ -721,12 +779,25 @@ export default function YohanKimCpa() {
         )}
       </header>
 
-      {page === "home" && <Home lang={lang} go={go} />}
-      {page === "about" && <About lang={lang} go={go} />}
+      {/* Mobile menu backdrop: tapping anywhere outside the open menu closes it.
+          It also swallows that tap, so nothing underneath is triggered by accident. */}
+      {nav.open && (
+        <div
+          aria-hidden
+          className="fixed inset-0 z-30 bg-black/20 lg:hidden"
+          onTouchStart={(e) => e.stopPropagation()}
+          onMouseDown={(e) => e.stopPropagation()}
+          onClick={() => nav.setOpen(false)}
+        />
+      )}
+
+      {page === "home" && <Home lang={lang} go={go} reviews={langReviews} />}
+      {page === "about" && <About lang={lang} go={go} reviews={langReviews} />}
       {page === "services" && <Services lang={lang} go={go} />}
       {page === "tax" && <Tax lang={lang} go={go} />}
       {page === "contact" && <Contact lang={lang} />}
       {page === "upload" && <Upload lang={lang} go={go} />}
+      {page === "admin" && <Admin lang={lang} go={go} reviews={langReviews} setReviews={setLangReviews} />}
 
       <Footer lang={lang} go={go} />
 
@@ -857,10 +928,11 @@ function Deadlines({ lang }: { lang: Lang }) {
   );
 }
 
-function Stars() {
+function Stars({ n = 5 }: { n?: number }) {
   return (
-    <span className="tracking-[0.15em]" style={{ color: TAN }} aria-label="5 stars">
-      ★★★★★
+    <span className="tracking-[0.15em]" style={{ color: TAN }} aria-label={`${n} stars`}>
+      {"★".repeat(n)}
+      <span className="text-slate-300">{"★".repeat(5 - n)}</span>
     </span>
   );
 }
@@ -912,11 +984,18 @@ function ClosingCta({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
           </div>
           <h2 className={`${serif} mt-4 text-[34px] font-semibold text-white sm:text-[44px]`}>{c.cta.title}</h2>
           <p className="mt-4 hidden text-lg text-slate-200 sm:block">{c.cta.body}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Pill large onClick={() => go("contact")}>
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+            <button
+              onClick={() => go("contact")}
+              className={`${serif} whitespace-nowrap rounded-full px-3 py-3.5 text-[15px] font-semibold italic text-white transition hover:opacity-90 sm:px-8 sm:text-[16px]`}
+              style={{ background: TAN }}
+            >
               {c.bookCta}
-            </Pill>
-            <a href={PHONE_HREF} className={`${serif} rounded-full border border-white/60 px-8 py-3.5 font-semibold italic text-white hover:bg-white/10`}>
+            </button>
+            <a
+              href={PHONE_HREF}
+              className={`${serif} whitespace-nowrap rounded-full border border-white/60 px-3 py-3.5 text-center text-[15px] font-semibold italic text-white hover:bg-white/10 sm:px-8 sm:text-[16px]`}
+            >
               {PHONE}
             </a>
           </div>
@@ -1121,21 +1200,20 @@ function ProcessSection({ lang }: { lang: Lang }) {
   );
 }
 
-function ReviewsSection({ lang }: { lang: Lang }) {
+function ReviewsSection({ lang, reviews }: { lang: Lang; reviews: ReviewItem[] }) {
   const c = copy[lang];
+  const shown = reviews.filter((r) => !r.hidden);
+  if (shown.length === 0) return null;
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <Eyebrow center>{c.reviews.eyebrow}</Eyebrow>
       <Title center>{c.reviews.title}</Title>
-      <div className="mt-3 text-center text-sm text-slate-500">
-        <Stars /> <span className="ml-2">5.0 · {c.reviews.count}</span>
-      </div>
       <div className="mt-10 sm:mt-12">
         <Swipe
           desk="md:grid md:grid-cols-3 md:gap-6"
-          items={c.reviews.items.map((r) => (
-          <figure key={r.a} className="flex h-full flex-col rounded-lg border border-slate-200 p-6 sm:p-8">
-            <Stars />
+          items={shown.map((r, i) => (
+          <figure key={`${r.a}-${i}`} className="flex h-full flex-col rounded-lg border border-slate-200 p-6 sm:p-8">
+            <Stars n={r.stars} />
             <blockquote className={`${serif} mt-4 flex-1 text-[16px] leading-relaxed text-slate-700`}>“{r.q}”</blockquote>
             <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
               <span className={`${serif} flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white`} style={{ background: INK }}>
@@ -1143,7 +1221,7 @@ function ReviewsSection({ lang }: { lang: Lang }) {
               </span>
               <span>
                 <span className={`${serif} block font-semibold`}>{r.a}</span>
-                <span className="block text-xs text-slate-500">{r.r} · Google</span>
+                <span className="block text-xs text-slate-500">{r.r}</span>
               </span>
             </figcaption>
           </figure>
@@ -1315,20 +1393,20 @@ function CommunitySection({ lang }: { lang: Lang }) {
 /* ---------- pages ---------- */
 
 // Home stays short: full-screen video, trust numbers, a short intro, four practice areas, reviews, closing CTA.
-function Home({ lang, go }: SectionProps) {
+function Home({ lang, go, reviews }: SectionProps & { reviews: ReviewItem[] }) {
   return (
     <>
       <VideoHero lang={lang} go={go} />
       <TrustStrip lang={lang} />
       <HomeIntro lang={lang} go={go} />
       <PracticeAreas lang={lang} go={go} />
-      <ReviewsSection lang={lang} />
+      <ReviewsSection lang={lang} reviews={reviews} />
       <ClosingCta lang={lang} go={go} />
     </>
   );
 }
 
-function About({ lang, go }: SectionProps) {
+function About({ lang, go, reviews }: SectionProps & { reviews: ReviewItem[] }) {
   const c = copy[lang];
   const a = c.about;
   return (
@@ -1367,7 +1445,7 @@ function About({ lang, go }: SectionProps) {
       <CommunitySection lang={lang} />
       <ValuesSection lang={lang} go={go} />
       <ProcessSection lang={lang} />
-      <ReviewsSection lang={lang} />
+      <ReviewsSection lang={lang} reviews={reviews} />
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <Eyebrow>OFFICE</Eyebrow>
         <Title>{a.officeTitle}</Title>
@@ -1662,6 +1740,144 @@ function Upload({ lang, go }: SectionProps) {
   );
 }
 
+// Admin mockup: shows the client how they would add, hide and delete reviews themselves.
+// State lives in the root component only; nothing is sent or stored.
+function Admin({
+  lang,
+  go,
+  reviews,
+  setReviews,
+}: SectionProps & { reviews: ReviewItem[]; setReviews: (r: ReviewItem[]) => void }) {
+  const a = copy[lang].admin;
+  const today = new Date();
+  const thisMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+  const [q, setQ] = useState("");
+  const [name, setName] = useState("");
+  const [kind, setKind] = useState("");
+  const [month, setMonth] = useState(thisMonth);
+  const [stars, setStars] = useState(5);
+  const [added, setAdded] = useState(false);
+  const input = "w-full rounded border border-slate-300 bg-white px-4 py-3 text-[15px] outline-none focus:border-[#b08d62]";
+  const label = "mb-1.5 block text-xs font-semibold text-slate-500";
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!q.trim() || !name.trim()) return;
+    const [y, m] = (month || thisMonth).split("-");
+    const r = [kind.trim(), a.month(y, m)].filter(Boolean).join(" · ");
+    setReviews([{ q: q.trim(), a: name.trim(), r, stars }, ...reviews]);
+    setQ("");
+    setName("");
+    setKind("");
+    setStars(5);
+    setAdded(true);
+  };
+
+  const update = (i: number, patch: Partial<ReviewItem> | null) =>
+    setReviews(patch === null ? reviews.filter((_, j) => j !== i) : reviews.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+
+  return (
+    <section className="bg-slate-50">
+      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span className="inline-block rounded-full px-3 py-1 text-[11px] font-bold tracking-wider text-white" style={{ background: INK }}>
+              {a.badge}
+            </span>
+            <h1 className={`${serif} mt-3 text-3xl font-semibold`}>{a.title}</h1>
+          </div>
+          <Pill outline onClick={() => go("home")}>
+            {a.view} →
+          </Pill>
+        </div>
+        <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{a.demoNote}</p>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+          <form onSubmit={submit} className="h-fit rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+            <h2 className={`${serif} text-xl font-semibold`}>{a.formTitle}</h2>
+            <div className="mt-5 space-y-4">
+              <div>
+                <label className={label} htmlFor="adm-q">{a.quote}</label>
+                <textarea id="adm-q" required rows={5} value={q} onChange={(e) => setQ(e.target.value)} placeholder={a.quotePh} className={input} />
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className={label} htmlFor="adm-name">{a.name}</label>
+                  <input id="adm-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder={a.namePh} className={input} />
+                </div>
+                <div>
+                  <label className={label} htmlFor="adm-kind">{a.kind}</label>
+                  <input id="adm-kind" value={kind} onChange={(e) => setKind(e.target.value)} placeholder={a.kindPh} className={input} />
+                </div>
+                <div>
+                  <label className={label} htmlFor="adm-date">{a.date}</label>
+                  <input id="adm-date" type="month" value={month} onChange={(e) => setMonth(e.target.value)} className={input} />
+                </div>
+                <div>
+                  <span className={label}>{a.stars}</span>
+                  <div className="flex h-[50px] items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setStars(n)}
+                        aria-label={`${n}`}
+                        className="text-2xl leading-none"
+                        style={{ color: n <= stars ? TAN : "#cbd5e1" }}
+                      >
+                        ★
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="submit" className={`${serif} mt-6 w-full rounded py-3.5 font-semibold text-white hover:opacity-90`} style={{ background: TAN }}>
+              {a.add}
+            </button>
+            {added && <p className="mt-3 text-sm text-emerald-700">{a.added}</p>}
+          </form>
+
+          <div>
+            <h2 className={`${serif} text-xl font-semibold`}>
+              {a.listTitle} <span className="text-base font-normal text-slate-400">({reviews.length})</span>
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {reviews.map((r, i) => (
+                <li key={`${r.a}-${i}`} className={`rounded-lg bg-white p-5 ring-1 ring-slate-200 ${r.hidden ? "opacity-60" : ""}`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <Stars n={r.stars} />
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${r.hidden ? "bg-slate-100 text-slate-500" : "bg-emerald-50 text-emerald-700"}`}
+                    >
+                      {r.hidden ? a.hiddenL : a.shown}
+                    </span>
+                  </div>
+                  <p className="mt-2 line-clamp-3 text-[14.5px] leading-relaxed text-slate-700">“{r.q}”</p>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <span>
+                      <span className="font-semibold text-slate-700">{r.a}</span> · {r.r}
+                    </span>
+                    <span className="flex gap-3">
+                      <button type="button" onClick={() => update(i, { hidden: !r.hidden })} className="font-semibold hover:text-slate-900">
+                        {r.hidden ? a.show : a.hide}
+                      </button>
+                      <button type="button" onClick={() => update(i, null)} className="font-semibold text-red-600 hover:text-red-800">
+                        {a.remove}
+                      </button>
+                    </span>
+                  </div>
+                </li>
+              ))}
+              {reviews.length === 0 && <li className="rounded-lg bg-white p-5 text-sm text-slate-500 ring-1 ring-slate-200">{a.empty}</li>}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact({ lang }: { lang: Lang }) {
   const c = copy[lang];
   const k = c.contact;
@@ -1833,7 +2049,12 @@ function Footer({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl space-y-1.5 px-6 py-5 text-[11px] leading-relaxed sm:space-y-2 sm:py-6 sm:text-xs">
           <p>{f.disclaimer}</p>
-          <p>{f.copy}</p>
+          <p>
+            {f.copy}
+            <button onClick={() => go("admin")} className="ml-3 underline-offset-2 hover:text-white hover:underline">
+              {c.admin.link}
+            </button>
+          </p>
         </div>
       </div>
     </footer>

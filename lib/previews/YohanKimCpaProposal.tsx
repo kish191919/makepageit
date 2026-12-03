@@ -10,7 +10,7 @@ const homeSections = [
   { t: "신뢰 근거", d: "경력 연수, 신고 건수, 장기 고객 수, IRS 대응 건수를 큰 숫자로, 그 아래 협회 회원·IRS 자격 배지" },
   { t: "사무실 소개", d: "개업 연도(Since 2010)와 짧은 소개, 회계사 소개 페이지 연결" },
   { t: "주요 업무", d: "개인 세금, 사업자 세금, 세무 감사 대응, 한국 관련 세무 4개 카드" },
-  { t: "고객 후기", d: "구글 별점과 리뷰 수, 날짜가 붙은 후기 3개" },
+  { t: "고객 후기", d: "별점과 날짜가 붙은 고객 후기 3개" },
   { t: "함께 시작하세요", d: "핵심 메시지 반복, 상담 예약 · 전화 버튼, 주소 · 연락처 · 영업시간" },
 ];
 
@@ -23,15 +23,18 @@ const pages = [
 ];
 
 const plans: { f: string; basic: boolean | string; premium: boolean | string }[] = [
-  { f: "페이지 수", basic: "3개", premium: "5개 이상" },
+  { f: "지금 시안의 5개 페이지 + 고객 자료 업로드 화면", basic: true, premium: true },
   { f: "상담 신청서 → 이메일로 바로 수신", basic: true, premium: true },
   { f: "휴대폰 화면 최적화, 누르면 걸리는 전화번호", basic: true, premium: true },
   { f: "구글 검색·AI 검색 기본 설정", basic: true, premium: true },
   { f: "도메인·호스팅·SSL 보안인증서", basic: true, premium: true },
   { f: "월 유지보수 (글·사진 수정, 마감일 안내 업데이트)", basic: true, premium: true },
-  { f: "온라인 상담 예약 (구글 캘린더 연동)", basic: false, premium: true },
-  { f: "회원 가입·로그인 (고객 자료 업로드)", basic: false, premium: true },
-  { f: "사진 갤러리", basic: false, premium: true },
+  { f: "온라인 상담 예약 (구글 캘린더 연동)", basic: "Calendly 연결 (Calendly 로고 표시)", premium: "로고 없는 예약 화면" },
+  {
+    f: "고객 자료 받기",
+    basic: "사용 중인 파일 공유 서비스로 연결",
+    premium: "홈페이지 안에 직접 구축 (고객 로그인, 회계사 전용 자료 확인 화면)",
+  },
 ];
 
 const materials = [
@@ -42,7 +45,7 @@ const materials = [
   "프로필 사진 1장과 사무실 사진 2~3장",
   "로고 (없으시면 간단한 글자 로고로 만들어 드립니다)",
   "영업시간과 주차 안내, 첫 상담 비용 정책",
-  "구글 비즈니스 프로필 링크 (리뷰를 그대로 보여 드립니다)",
+  "구글 비즈니스 프로필 링크 (있으시면)",
   "원하시는 도메인 주소 (예: yohankimcpa.com — 사용 가능 여부는 확인해 드립니다)",
 ];
 
@@ -131,9 +134,35 @@ export default function YohanKimCpaProposal({ token, greet }: { token: string; g
         <section>
           <H2 n={4}>플랜</H2>
           <p className="mt-4 text-[17px] leading-relaxed text-slate-700">
-            5개 페이지와 고객 자료 업로드, 온라인 상담 예약이 모두 들어가는 <b className="text-[#0f2742]">프리미엄(월 $120)</b>을 추천드립니다. 베이직(월 $70)으로 시작하시면 홈 · 서비스 ·
-            상담·오시는 길 3개 페이지로 줄이고, 상담은 신청서로 받습니다.
+            두 플랜 모두 지금 보신 시안 그대로 진행합니다. 차이는 <b className="text-[#0f2742]">고객 자료를 받는 방식</b>과 <b className="text-[#0f2742]">예약 화면</b> 두 가지입니다.
           </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <div className="font-bold text-[#0f2742]">베이직 · 월 $70</div>
+              <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-slate-700">
+                <li>
+                  · <b>고객 자료:</b> ShareFile, SmartVault, TaxDome 같은 회계 사무소용 파일 공유 서비스에 연결합니다. 고객이 올린 자료는 그 서비스에 암호화되어 보관되고, 회계사님은 새 자료
+                  알림 메일을 받고 그 서비스의 관리 화면에서 확인·다운로드하십니다.
+                </li>
+                <li>
+                  · <b>상담 예약:</b> Calendly로 연결합니다. 예약 화면에 Calendly 로고가 보입니다.
+                </li>
+              </ul>
+              <p className="mt-3 text-sm text-slate-500">파일 공유 서비스는 회계사님 명의로 가입하시고, 이용료는 해당 서비스에 직접 내십니다.</p>
+            </div>
+            <div className="rounded-xl border border-[#c8913a] bg-white p-5">
+              <div className="font-bold text-[#0f2742]">프리미엄 · 월 $120</div>
+              <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-slate-700">
+                <li>
+                  · <b>고객 자료:</b> 사용 중인 파일 공유 서비스가 없으시면 홈페이지 안에 자료 보관 공간(데이터베이스)을 직접 만들어 드립니다. 고객은 로그인 후 자료를 올리고, 회계사님은
+                  전용 관리 화면에서 고객별로 확인·다운로드하시며 새 자료가 올라오면 알림 메일을 받습니다.
+                </li>
+                <li>
+                  · <b>상담 예약:</b> Calendly 로고 없이 홈페이지 디자인에 맞춘 예약 화면으로 만듭니다.
+                </li>
+              </ul>
+            </div>
+          </div>
           <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
             <table className="w-full text-left text-sm sm:text-[15px]">
               <thead className="bg-slate-100 text-[#0f2742]">
