@@ -19,8 +19,7 @@ const serifFont = Noto_Serif_KR({ weight: ["400", "600", "700"], subsets: ["lati
 const serif = serifFont.className;
 
 type Lang = "ko" | "en";
-type Page = "home" | "about" | "services" | "tax" | "contact" | "upload" | "admin";
-type ReviewItem = { q: string; a: string; r: string; stars?: number; hidden?: boolean };
+type Page = "home" | "about" | "services" | "tax" | "contact" | "upload";
 
 // Client document upload is hidden for now (how files reach the CPA is not decided yet).
 // The Upload page and its copy stay in the code: set this to true to bring every link back.
@@ -78,7 +77,7 @@ const copy = {
     hero: {
       title: ["김요한 공인회계사 세무 · 회계", "Los Angeles Koreatown"],
       sub: "개인 · 소상공인 · 한인 사업자를 위한 공인회계사",
-      promise: ["담당자가 바뀌지 않습니다.", "16년 경력 공인회계사가 처음부터 끝까지 직접 맡습니다."],
+      promise: ["담당자가 바뀌지 않습니다.", "(예시) 16년 경력 공인회계사가 처음부터 끝까지 직접 맡습니다."],
       body: "LA 윌셔에서 한인 개인과 사업자의 세금을 줄이고, 장부를 바로 세우고, IRS 문제를 해결해 드립니다.",
     },
     intro: {
@@ -112,10 +111,10 @@ const copy = {
     breakdownTitle: "서비스 안내",
     homeHero: {
       eyebrow: "INTEGRITY · TRUST · PROFESSIONALISM",
-      aboutEyebrow: "ABOUT US · SINCE 2010",
+      aboutEyebrow: "(예시) ABOUT US · SINCE 2010",
       aboutTitle: "LA 코리아타운의 공인회계사, 김요한입니다",
-      aboutBody: "2010년부터 윌셔 블러바드 사무실에서 한인 개인과 사업자의 세금 신고, 회계, 세무 대응을 돕고 있습니다. 첫 상담부터 신고 마무리까지 회계사가 직접 담당하며, 한국어와 영어로 쉽게 설명드립니다.",
-      aboutBodyShort: "2010년부터 윌셔 사무실에서 한인 개인·사업자의 세금과 회계를 돕고 있습니다. 회계사가 처음부터 끝까지 직접 담당합니다.",
+      aboutBody: "(예시) 2010년부터 윌셔 블러바드 사무실에서 한인 개인과 사업자의 세금 신고, 회계, 세무 대응을 돕고 있습니다. 첫 상담부터 신고 마무리까지 회계사가 직접 담당하며, 한국어와 영어로 쉽게 설명드립니다.",
+      aboutBodyShort: "(예시) 2010년부터 윌셔 사무실에서 한인 개인·사업자의 세금과 회계를 돕고 있습니다. 회계사가 처음부터 끝까지 직접 담당합니다.",
       aboutMore: "회계사 소개",
       areasEyebrow: "PRACTICE AREAS",
       areasTitle: "주요 업무",
@@ -158,9 +157,9 @@ const copy = {
       role: "Certified Public Accountant",
       quote: "세금은 숫자보다 사람의 사정을 먼저 이해해야 풀립니다. 고객 한 분 한 분의 상황을 끝까지 직접 챙기겠습니다.",
       creds: [
-        { k: "자격", v: "California 공인회계사 (CPA, 2009) · IRS 대리권" },
-        { k: "학력", v: "회계학 학사 · 세무학 석사 (M.S. in Taxation)" },
-        { k: "경력", v: "16년+ 실무 · 미국 회계법인 세무팀 → 2010년 개업" },
+        { k: "자격", v: "(예시) California 공인회계사 (CPA, 2009) · IRS 대리권" },
+        { k: "학력", v: "(예시) 회계학 학사 · 세무학 석사 (M.S. in Taxation)" },
+        { k: "경력", v: "(예시) 16년+ 실무 · 미국 회계법인 세무팀 → 2010년 개업" },
         { k: "언어", v: "한국어 · 영어" },
       ],
       more: "약력 전체 보기",
@@ -176,7 +175,7 @@ const copy = {
     },
     trust: {
       stats: [
-        { n: "16년+", l: "공인회계사 실무 경력" },
+        { n: "16년+", l: "(예시) 공인회계사 실무 경력" },
         { n: "1,200+", l: "개인 · 사업자 세금 신고" },
         { n: "300+", l: "매년 함께하는 장기 고객" },
         { n: "150+", l: "IRS · FTB 통지서 · 감사 대응" },
@@ -186,12 +185,12 @@ const copy = {
       timelineEyebrow: "CAREER",
       timelineTitle: "걸어온 길",
       timeline: [
-        { y: "2006", t: "미국 중견 회계법인 세무팀 입사 · 개인·법인 세무 담당" },
-        { y: "2009", t: "California 공인회계사(CPA) 자격 취득" },
-        { y: "2010", t: "LA 윌셔 블러바드에 김요한 공인회계사 사무실 개업" },
-        { y: "2015", t: "장부 · 급여 관리 서비스 확대, 한인 소상공인 월 관리 시작" },
-        { y: "2020", t: "IRS · FTB 통지서와 세무 감사 대응 업무 강화" },
-        { y: "2024", t: "한국 관련 세무 (FBAR · FATCA · 한국 재산) 상담 확대" },
+        { y: "2006", t: "(예시) 미국 중견 회계법인 세무팀 입사 · 개인·법인 세무 담당" },
+        { y: "2009", t: "(예시) California 공인회계사(CPA) 자격 취득" },
+        { y: "2010", t: "(예시) LA 윌셔 블러바드에 김요한 공인회계사 사무실 개업" },
+        { y: "2015", t: "(예시) 장부 · 급여 관리 서비스 확대, 한인 소상공인 월 관리 시작" },
+        { y: "2020", t: "(예시) IRS · FTB 통지서와 세무 감사 대응 업무 강화" },
+        { y: "2024", t: "(예시) 한국 관련 세무 (FBAR · FATCA · 한국 재산) 상담 확대" },
       ],
       activitiesEyebrow: "IN THE COMMUNITY",
       activitiesTitle: "한인 사회와 함께합니다",
@@ -227,7 +226,7 @@ const copy = {
       lead: "처음 상담부터 신고 마무리까지, 회계사가 직접 담당합니다.",
       bioTitle: "인사말",
       bio: [
-        "안녕하세요, 공인회계사 김요한입니다. 미국 회계법인 세무팀에서 경력을 쌓은 뒤 2010년 LA 윌셔에 사무실을 열었고, 그동안 한인 개인과 사업자 여러분의 세금과 장부를 함께 지켜 왔습니다.",
+        "(예시) 안녕하세요, 공인회계사 김요한입니다. 미국 회계법인 세무팀에서 경력을 쌓은 뒤 2010년 LA 윌셔에 사무실을 열었고, 그동안 한인 개인과 사업자 여러분의 세금과 장부를 함께 지켜 왔습니다.",
         "영어로 된 세법과 IRS 통지서 앞에서 막막해하시는 분들을 많이 만났습니다. 그래서 어려운 내용도 한국어로 쉽게 풀어 설명드리고, 첫 상담부터 신고 마무리까지 제가 직접 맡습니다. 신고 한 번으로 끝나는 관계가 아니라, 해마다 믿고 맡기실 수 있는 회계사가 되겠습니다.",
       ],
       credTitle: "학력 · 자격 · 경력",
@@ -323,32 +322,6 @@ const copy = {
       checklistTitle: "올해 준비하실 서류",
       checklistMore: "주제별 준비 서류 보기",
     },
-    admin: {
-      link: "관리자",
-      title: "후기 관리",
-      badge: "관리자 화면 · 시안",
-      demoNote: "시안용 관리자 화면입니다. 입력한 후기는 저장되지 않고, 새로고침하면 처음 상태로 돌아갑니다. 실제 사이트에서는 회계사님만 로그인해서 쓰실 수 있습니다.",
-      formTitle: "새 후기 추가",
-      quote: "후기 내용",
-      quotePh: "고객이 남긴 후기를 그대로 붙여 넣으세요.",
-      name: "고객 이름",
-      namePh: "예: 김민○",
-      kind: "고객 구분",
-      kindPh: "예: 개인 고객, 식당 운영",
-      date: "후기 날짜",
-      stars: "별점",
-      add: "후기 추가",
-      added: "추가했습니다. 홈과 회계사 소개 페이지의 후기 구역에 바로 보입니다.",
-      listTitle: "등록된 후기",
-      shown: "표시 중",
-      hiddenL: "숨김",
-      hide: "숨기기",
-      show: "보이기",
-      remove: "삭제",
-      view: "홈에서 확인하기",
-      empty: "등록된 후기가 없습니다.",
-      month: (y: string, m: string) => `${y}년 ${Number(m)}월`,
-    },
     contact: {
       title: "상담 신청",
       lead: "신청서를 남겨 주시면 회계사가 직접 연락드립니다. 첫 상담은 무료입니다.",
@@ -381,7 +354,7 @@ const copy = {
     hero: {
       title: ["Yohan Kim CPA Tax & Accounting", "Los Angeles Koreatown"],
       sub: "For Individuals, Small Businesses & Korean-American Owners",
-      promise: ["No hand-offs.", "A CPA with 16+ years of experience handles your case, start to finish."],
+      promise: ["No hand-offs.", "(Example) A CPA with 16+ years of experience handles your case, start to finish."],
       body: "From our Wilshire office, we help Los Angeles individuals and businesses lower their taxes, keep clean books and resolve IRS issues.",
     },
     intro: {
@@ -415,10 +388,10 @@ const copy = {
     breakdownTitle: "Services Breakdown",
     homeHero: {
       eyebrow: "INTEGRITY · TRUST · PROFESSIONALISM",
-      aboutEyebrow: "ABOUT US · SINCE 2010",
+      aboutEyebrow: "(Example) ABOUT US · SINCE 2010",
       aboutTitle: "Your Koreatown CPA, Yohan Kim",
-      aboutBody: "Since 2010, from our office on Wilshire Blvd, we have helped individuals and businesses with tax filing, accounting and IRS matters. Your CPA handles your case personally, start to finish, and explains everything clearly in English or Korean.",
-      aboutBodyShort: "Since 2010 on Wilshire Blvd, helping individuals and businesses with tax and accounting, handled personally by your CPA.",
+      aboutBody: "(Example) Since 2010, from our office on Wilshire Blvd, we have helped individuals and businesses with tax filing, accounting and IRS matters. Your CPA handles your case personally, start to finish, and explains everything clearly in English or Korean.",
+      aboutBodyShort: "(Example) Since 2010 on Wilshire Blvd, helping individuals and businesses with tax and accounting, handled personally by your CPA.",
       aboutMore: "About Yohan Kim",
       areasEyebrow: "PRACTICE AREAS",
       areasTitle: "Practice areas",
@@ -461,9 +434,9 @@ const copy = {
       role: "Certified Public Accountant",
       quote: "Good tax work starts with understanding a client's situation, not just the numbers. I take care of every client personally.",
       creds: [
-        { k: "License", v: "California CPA (2009) · IRS representation rights" },
-        { k: "Education", v: "B.S. in Accounting · M.S. in Taxation" },
-        { k: "Experience", v: "16+ years · U.S. CPA firm tax practice, own practice since 2010" },
+        { k: "License", v: "(Example) California CPA (2009) · IRS representation rights" },
+        { k: "Education", v: "(Example) B.S. in Accounting · M.S. in Taxation" },
+        { k: "Experience", v: "(Example) 16+ years · U.S. CPA firm tax practice, own practice since 2010" },
         { k: "Languages", v: "English · Korean" },
       ],
       more: "Full bio",
@@ -479,7 +452,7 @@ const copy = {
     },
     trust: {
       stats: [
-        { n: "16+", l: "Years in practice" },
+        { n: "16+", l: "(Example) Years in practice" },
         { n: "1,200+", l: "Individual & business returns" },
         { n: "300+", l: "Long-term clients each year" },
         { n: "150+", l: "IRS & FTB notices and audits resolved" },
@@ -489,12 +462,12 @@ const copy = {
       timelineEyebrow: "CAREER",
       timelineTitle: "Career highlights",
       timeline: [
-        { y: "2006", t: "Joined the tax team of a mid-size U.S. CPA firm" },
-        { y: "2009", t: "Licensed as a California CPA" },
-        { y: "2010", t: "Opened Yohan Kim, CPA on Wilshire Blvd, Los Angeles" },
-        { y: "2015", t: "Expanded monthly bookkeeping and payroll for small businesses" },
-        { y: "2020", t: "Grew IRS and FTB notice and audit representation" },
-        { y: "2024", t: "Expanded Korea-related tax services (FBAR, FATCA, property in Korea)" },
+        { y: "2006", t: "(Example) Joined the tax team of a mid-size U.S. CPA firm" },
+        { y: "2009", t: "(Example) Licensed as a California CPA" },
+        { y: "2010", t: "(Example) Opened Yohan Kim, CPA on Wilshire Blvd, Los Angeles" },
+        { y: "2015", t: "(Example) Expanded monthly bookkeeping and payroll for small businesses" },
+        { y: "2020", t: "(Example) Grew IRS and FTB notice and audit representation" },
+        { y: "2024", t: "(Example) Expanded Korea-related tax services (FBAR, FATCA, property in Korea)" },
       ],
       activitiesEyebrow: "IN THE COMMUNITY",
       activitiesTitle: "Serving the Korean-American community",
@@ -530,7 +503,7 @@ const copy = {
       lead: "Your CPA handles your case personally, start to finish.",
       bioTitle: "A note from Yohan Kim",
       bio: [
-        "Hello, I'm Yohan Kim, CPA. After building my career on the tax team of a U.S. CPA firm, I opened my own office on Wilshire Blvd in 2010, and I have been looking after the taxes and books of individuals and businesses in Los Angeles ever since.",
+        "(Example) Hello, I'm Yohan Kim, CPA. After building my career on the tax team of a U.S. CPA firm, I opened my own office on Wilshire Blvd in 2010, and I have been looking after the taxes and books of individuals and businesses in Los Angeles ever since.",
         "Many clients come to me overwhelmed by tax rules and IRS letters. I explain things plainly, in English or Korean, and I handle every case personally from the first call to the final filing. My goal is to be the CPA you trust year after year, not just at tax time.",
       ],
       credTitle: "Education, license & experience",
@@ -626,32 +599,6 @@ const copy = {
       checklistTitle: "Documents to gather this year",
       checklistMore: "See checklists by topic",
     },
-    admin: {
-      link: "Admin",
-      title: "Manage Reviews",
-      badge: "Admin · Mockup",
-      demoNote: "This is a mockup of the admin screen. Reviews you add are not saved and disappear when you refresh. On the live site, only you can sign in here.",
-      formTitle: "Add a review",
-      quote: "Review",
-      quotePh: "Paste the client's review here.",
-      name: "Client name",
-      namePh: "e.g. M. Kim",
-      kind: "Client type",
-      kindPh: "e.g. Individual client, Restaurant owner",
-      date: "Review date",
-      stars: "Rating",
-      add: "Add review",
-      added: "Added. It now shows in the reviews section on Home and About.",
-      listTitle: "Reviews",
-      shown: "Shown",
-      hiddenL: "Hidden",
-      hide: "Hide",
-      show: "Show",
-      remove: "Delete",
-      view: "See it on Home",
-      empty: "No reviews yet.",
-      month: (y: string, m: string) => `${["January","February","March","April","May","June","July","August","September","October","November","December"][Number(m) - 1]} ${y}`,
-    },
     contact: {
       title: "Request a Consultation",
       lead: "Send us a message and Yohan will get back to you personally. Your first consultation is free.",
@@ -701,13 +648,6 @@ const valueIcons = [
 export default function YohanKimCpa() {
   const [lang, setLang] = useState<Lang>("ko");
   const [page, setPage] = useState<Page>("home");
-  // Reviews live only in memory: the admin mockup edits them, nothing is saved.
-  const [reviews, setReviews] = useState<Record<Lang, ReviewItem[]>>(() => ({
-    ko: [...copy.ko.reviews.items],
-    en: [...copy.en.reviews.items],
-  }));
-  const langReviews = reviews[lang];
-  const setLangReviews = (next: ReviewItem[]) => setReviews((prev) => ({ ...prev, [lang]: next }));
   const nav = useMobileNav<HTMLDivElement>();
   const c = copy[lang];
 
@@ -806,13 +746,12 @@ export default function YohanKimCpa() {
         />
       )}
 
-      {page === "home" && <Home lang={lang} go={go} reviews={langReviews} />}
-      {page === "about" && <About lang={lang} go={go} reviews={langReviews} />}
+      {page === "home" && <Home lang={lang} go={go} />}
+      {page === "about" && <About lang={lang} go={go} />}
       {page === "services" && <Services lang={lang} go={go} />}
       {page === "tax" && <Tax lang={lang} go={go} />}
       {page === "contact" && <Contact lang={lang} />}
       {SHOW_UPLOAD && page === "upload" && <Upload lang={lang} go={go} />}
-      {page === "admin" && <Admin lang={lang} go={go} reviews={langReviews} setReviews={setLangReviews} />}
 
       <Footer lang={lang} go={go} />
 
@@ -943,11 +882,10 @@ function Deadlines({ lang }: { lang: Lang }) {
   );
 }
 
-function Stars({ n = 5 }: { n?: number }) {
+function Stars() {
   return (
-    <span className="tracking-[0.15em]" style={{ color: TAN }} aria-label={`${n} stars`}>
-      {"★".repeat(n)}
-      <span className="text-slate-300">{"★".repeat(5 - n)}</span>
+    <span className="tracking-[0.15em]" style={{ color: TAN }} aria-label="5 stars">
+      ★★★★★
     </span>
   );
 }
@@ -1215,10 +1153,8 @@ function ProcessSection({ lang }: { lang: Lang }) {
   );
 }
 
-function ReviewsSection({ lang, reviews }: { lang: Lang; reviews: ReviewItem[] }) {
+function ReviewsSection({ lang }: { lang: Lang }) {
   const c = copy[lang];
-  const shown = reviews.filter((r) => !r.hidden);
-  if (shown.length === 0) return null;
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <Eyebrow center>{c.reviews.eyebrow}</Eyebrow>
@@ -1226,9 +1162,9 @@ function ReviewsSection({ lang, reviews }: { lang: Lang; reviews: ReviewItem[] }
       <div className="mt-10 sm:mt-12">
         <Swipe
           desk="md:grid md:grid-cols-3 md:gap-6"
-          items={shown.map((r, i) => (
-          <figure key={`${r.a}-${i}`} className="flex h-full flex-col rounded-lg border border-slate-200 p-6 sm:p-8">
-            <Stars n={r.stars} />
+          items={c.reviews.items.map((r) => (
+          <figure key={r.a} className="flex h-full flex-col rounded-lg border border-slate-200 p-6 sm:p-8">
+            <Stars />
             <blockquote className={`${serif} mt-4 flex-1 text-[16px] leading-relaxed text-slate-700`}>“{r.q}”</blockquote>
             <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
               <span className={`${serif} flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white`} style={{ background: INK }}>
@@ -1408,20 +1344,20 @@ function CommunitySection({ lang }: { lang: Lang }) {
 /* ---------- pages ---------- */
 
 // Home stays short: full-screen video, trust numbers, a short intro, four practice areas, reviews, closing CTA.
-function Home({ lang, go, reviews }: SectionProps & { reviews: ReviewItem[] }) {
+function Home({ lang, go }: SectionProps) {
   return (
     <>
       <VideoHero lang={lang} go={go} />
       <TrustStrip lang={lang} />
       <HomeIntro lang={lang} go={go} />
       <PracticeAreas lang={lang} go={go} />
-      <ReviewsSection lang={lang} reviews={reviews} />
+      <ReviewsSection lang={lang} />
       <ClosingCta lang={lang} go={go} />
     </>
   );
 }
 
-function About({ lang, go, reviews }: SectionProps & { reviews: ReviewItem[] }) {
+function About({ lang, go }: SectionProps) {
   const c = copy[lang];
   const a = c.about;
   return (
@@ -1460,7 +1396,7 @@ function About({ lang, go, reviews }: SectionProps & { reviews: ReviewItem[] }) 
       <CommunitySection lang={lang} />
       <ValuesSection lang={lang} go={go} />
       <ProcessSection lang={lang} />
-      <ReviewsSection lang={lang} reviews={reviews} />
+      <ReviewsSection lang={lang} />
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <Eyebrow>OFFICE</Eyebrow>
         <Title>{a.officeTitle}</Title>
@@ -1754,144 +1690,6 @@ function Upload({ lang, go }: SectionProps) {
       </section>
       <ClosingCta lang={lang} go={go} />
     </>
-  );
-}
-
-// Admin mockup: shows the client how they would add, hide and delete reviews themselves.
-// State lives in the root component only; nothing is sent or stored.
-function Admin({
-  lang,
-  go,
-  reviews,
-  setReviews,
-}: SectionProps & { reviews: ReviewItem[]; setReviews: (r: ReviewItem[]) => void }) {
-  const a = copy[lang].admin;
-  const today = new Date();
-  const thisMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
-  const [q, setQ] = useState("");
-  const [name, setName] = useState("");
-  const [kind, setKind] = useState("");
-  const [month, setMonth] = useState(thisMonth);
-  const [stars, setStars] = useState(5);
-  const [added, setAdded] = useState(false);
-  const input = "w-full rounded border border-slate-300 bg-white px-4 py-3 text-[15px] outline-none focus:border-[#b08d62]";
-  const label = "mb-1.5 block text-xs font-semibold text-slate-500";
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!q.trim() || !name.trim()) return;
-    const [y, m] = (month || thisMonth).split("-");
-    const r = [kind.trim(), a.month(y, m)].filter(Boolean).join(" · ");
-    setReviews([{ q: q.trim(), a: name.trim(), r, stars }, ...reviews]);
-    setQ("");
-    setName("");
-    setKind("");
-    setStars(5);
-    setAdded(true);
-  };
-
-  const update = (i: number, patch: Partial<ReviewItem> | null) =>
-    setReviews(patch === null ? reviews.filter((_, j) => j !== i) : reviews.map((r, j) => (j === i ? { ...r, ...patch } : r)));
-
-  return (
-    <section className="bg-slate-50">
-      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <span className="inline-block rounded-full px-3 py-1 text-[11px] font-bold tracking-wider text-white" style={{ background: INK }}>
-              {a.badge}
-            </span>
-            <h1 className={`${serif} mt-3 text-3xl font-semibold`}>{a.title}</h1>
-          </div>
-          <Pill outline onClick={() => go("home")}>
-            {a.view} →
-          </Pill>
-        </div>
-        <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{a.demoNote}</p>
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-          <form onSubmit={submit} className="h-fit rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-            <h2 className={`${serif} text-xl font-semibold`}>{a.formTitle}</h2>
-            <div className="mt-5 space-y-4">
-              <div>
-                <label className={label} htmlFor="adm-q">{a.quote}</label>
-                <textarea id="adm-q" required rows={5} value={q} onChange={(e) => setQ(e.target.value)} placeholder={a.quotePh} className={input} />
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className={label} htmlFor="adm-name">{a.name}</label>
-                  <input id="adm-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder={a.namePh} className={input} />
-                </div>
-                <div>
-                  <label className={label} htmlFor="adm-kind">{a.kind}</label>
-                  <input id="adm-kind" value={kind} onChange={(e) => setKind(e.target.value)} placeholder={a.kindPh} className={input} />
-                </div>
-                <div>
-                  <label className={label} htmlFor="adm-date">{a.date}</label>
-                  <input id="adm-date" type="month" value={month} onChange={(e) => setMonth(e.target.value)} className={input} />
-                </div>
-                <div>
-                  <span className={label}>{a.stars}</span>
-                  <div className="flex h-[50px] items-center gap-1">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setStars(n)}
-                        aria-label={`${n}`}
-                        className="text-2xl leading-none"
-                        style={{ color: n <= stars ? TAN : "#cbd5e1" }}
-                      >
-                        ★
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="submit" className={`${serif} mt-6 w-full rounded py-3.5 font-semibold text-white hover:opacity-90`} style={{ background: TAN }}>
-              {a.add}
-            </button>
-            {added && <p className="mt-3 text-sm text-emerald-700">{a.added}</p>}
-          </form>
-
-          <div>
-            <h2 className={`${serif} text-xl font-semibold`}>
-              {a.listTitle} <span className="text-base font-normal text-slate-400">({reviews.length})</span>
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {reviews.map((r, i) => (
-                <li key={`${r.a}-${i}`} className={`rounded-lg bg-white p-5 ring-1 ring-slate-200 ${r.hidden ? "opacity-60" : ""}`}>
-                  <div className="flex items-start justify-between gap-3">
-                    <Stars n={r.stars} />
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${r.hidden ? "bg-slate-100 text-slate-500" : "bg-emerald-50 text-emerald-700"}`}
-                    >
-                      {r.hidden ? a.hiddenL : a.shown}
-                    </span>
-                  </div>
-                  <p className="mt-2 line-clamp-3 text-[14.5px] leading-relaxed text-slate-700">“{r.q}”</p>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                    <span>
-                      <span className="font-semibold text-slate-700">{r.a}</span> · {r.r}
-                    </span>
-                    <span className="flex gap-3">
-                      <button type="button" onClick={() => update(i, { hidden: !r.hidden })} className="font-semibold hover:text-slate-900">
-                        {r.hidden ? a.show : a.hide}
-                      </button>
-                      <button type="button" onClick={() => update(i, null)} className="font-semibold text-red-600 hover:text-red-800">
-                        {a.remove}
-                      </button>
-                    </span>
-                  </div>
-                </li>
-              ))}
-              {reviews.length === 0 && <li className="rounded-lg bg-white p-5 text-sm text-slate-500 ring-1 ring-slate-200">{a.empty}</li>}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -2329,12 +2127,7 @@ function Footer({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl space-y-1.5 px-6 py-5 text-[11px] leading-relaxed sm:space-y-2 sm:py-6 sm:text-xs">
           <p>{f.disclaimer}</p>
-          <p>
-            {f.copy}
-            <button onClick={() => go("admin")} className="ml-3 underline-offset-2 hover:text-white hover:underline">
-              {c.admin.link}
-            </button>
-          </p>
+          <p>{f.copy}</p>
         </div>
       </div>
     </footer>
