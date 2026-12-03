@@ -176,12 +176,12 @@ const copy = {
     trust: {
       stats: [
         { n: "16년+", l: "(예시) 공인회계사 실무 경력" },
-        { n: "1,200+", l: "개인 · 사업자 세금 신고" },
-        { n: "300+", l: "매년 함께하는 장기 고객" },
-        { n: "150+", l: "IRS · FTB 통지서 · 감사 대응" },
+        { n: "1,200+", l: "(예시) 개인 · 사업자 세금 신고" },
+        { n: "300+", l: "(예시) 매년 함께하는 장기 고객" },
+        { n: "150+", l: "(예시) IRS · FTB 통지서 · 감사 대응" },
       ],
       badgesTitle: "자격 · 소속",
-      badges: ["AICPA 회원", "CalCPA 회원", "KASCPA 회원", "IRS 공인 전자신고 (e-file)", "IRS 대리권 (Circular 230)"],
+      badges: ["(예시) AICPA 회원", "(예시) CalCPA 회원", "(예시) KASCPA 회원", "(예시) IRS 공인 전자신고 (e-file)", "(예시) IRS 대리권 (Circular 230)"],
       timelineEyebrow: "CAREER",
       timelineTitle: "걸어온 길",
       timeline: [
@@ -195,9 +195,9 @@ const copy = {
       activitiesEyebrow: "IN THE COMMUNITY",
       activitiesTitle: "한인 사회와 함께합니다",
       activities: [
-        { t: "한인 신문 세무 칼럼", d: "매년 세금 보고 시즌, 한인 독자를 위한 세무 칼럼을 연재합니다." },
-        { t: "세금 세미나 강연", d: "한인 상공회의소 · 교회 · 단체에서 개인과 사업자 세금 세미나를 엽니다." },
-        { t: "무료 세무 상담의 날", d: "매년 4월 신고 마감 전, 한인 커뮤니티 무료 세무 상담에 참여합니다." },
+        { t: "(예시) 한인 신문 세무 칼럼", d: "매년 세금 보고 시즌, 한인 독자를 위한 세무 칼럼을 연재합니다." },
+        { t: "(예시) 세금 세미나 강연", d: "한인 상공회의소 · 교회 · 단체에서 개인과 사업자 세금 세미나를 엽니다." },
+        { t: "(예시) 무료 세무 상담의 날", d: "매년 4월 신고 마감 전, 한인 커뮤니티 무료 세무 상담에 참여합니다." },
       ],
       reviewsNote: "시안의 후기와 이름은 샘플입니다. 실제 고객 후기로 바꿉니다.",
     },
@@ -453,12 +453,12 @@ const copy = {
     trust: {
       stats: [
         { n: "16+", l: "(Example) Years in practice" },
-        { n: "1,200+", l: "Individual & business returns" },
-        { n: "300+", l: "Long-term clients each year" },
-        { n: "150+", l: "IRS & FTB notices and audits resolved" },
+        { n: "1,200+", l: "(Example) Individual & business returns" },
+        { n: "300+", l: "(Example) Long-term clients each year" },
+        { n: "150+", l: "(Example) IRS & FTB notices and audits resolved" },
       ],
       badgesTitle: "Licenses & memberships",
-      badges: ["AICPA Member", "CalCPA Member", "KASCPA Member", "IRS Authorized e-file Provider", "IRS Representation (Circular 230)"],
+      badges: ["(Example) AICPA Member", "(Example) CalCPA Member", "(Example) KASCPA Member", "(Example) IRS Authorized e-file Provider", "(Example) IRS Representation (Circular 230)"],
       timelineEyebrow: "CAREER",
       timelineTitle: "Career highlights",
       timeline: [
@@ -472,9 +472,9 @@ const copy = {
       activitiesEyebrow: "IN THE COMMUNITY",
       activitiesTitle: "Serving the Korean-American community",
       activities: [
-        { t: "Tax column", d: "A seasonal tax column for Korean-language newspaper readers." },
-        { t: "Tax seminars", d: "Seminars for chambers of commerce, churches and community groups." },
-        { t: "Free tax clinic", d: "Volunteering at a free community tax clinic before every April deadline." },
+        { t: "(Example) Tax column", d: "A seasonal tax column for Korean-language newspaper readers." },
+        { t: "(Example) Tax seminars", d: "Seminars for chambers of commerce, churches and community groups." },
+        { t: "(Example) Free tax clinic", d: "Volunteering at a free community tax clinic before every April deadline." },
       ],
       reviewsNote: "Reviews and names in this mockup are samples, to be replaced with real client reviews.",
     },
