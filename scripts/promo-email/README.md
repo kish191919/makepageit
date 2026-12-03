@@ -130,6 +130,7 @@ node $R/zoho-feeder.mjs status --plan=$R/plan.json            # 날짜별 진행
 node --env-file=$R/zoho.env $R/zoho-feeder.mjs run --plan=$R/plan.json --dry   # 다음에 예약할 메일만 보기
 node $R/zoho-feeder.mjs add --plan=$R/plan.json --emails=<emails.json>          # 계획에 메일 추가 (빈 날짜부터 채움)
 node $R/zoho-feeder.mjs resume --plan=$R/plan.json            # 멈춤(halt) 원인을 해결한 뒤 다시 시작
+node $R/zoho-feeder.mjs rebalance --plan=$R/plan.json --per-day=150 --dry   # 아직 예약 안 된 메일(pending·missed)을 오늘부터 하루 N통으로 다시 배분 (--dry 빼면 저장)
 launchctl bootout gui/$(id -u)/com.makepageit.promo-feeder    # 자동 실행 중지 (다시 켜기: launchctl bootstrap gui/$(id -u) <plist>)
 ```
 
@@ -148,6 +149,8 @@ launchctl bootout gui/$(id -u)/com.makepageit.promo-feeder    # 자동 실행 �
 | 11/30 (월) ~ 12/4 (금) | 10:00–12:58 | 하루 90통 |
 | 12/7 (월) ~ 12/8 (화) | 10:00–12:58 | 하루 90통 |
 | 12/9 (수) | 10:00–10:14 | 8통 |
+
+- **2026-12-03: 하루 150통으로 변경.** `rebalance` 명령을 추가했습니다. 아직 보낼편지함에 들어가지 않은 메일(pending, missed)을 오늘부터 하루 150통으로 다시 배분합니다. 이미 예약되었거나 보낸 메일은 그대로 두고, 그날의 통수에 포함합니다. 2분 간격이면 오전 10:00부터 오후 2:58까지 150통이 들어가서 오후 3시 마감에 꽉 찹니다. 그 Mac이 오전에 잠들어 있으면 뒤쪽 메일이 `missed`가 되므로, 그럴 때는 `rebalance`를 다시 실행하면 됩니다.
 
 ### 발송 후 할 일
 - **반송 메일:** 확인한 뒤 다음 발송에서 비슷한 주소를 걸러냅니다.

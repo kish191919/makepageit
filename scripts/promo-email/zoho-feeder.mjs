@@ -15,6 +15,8 @@
 //   run    --plan=<plan.json> [--dry]                           one feeding pass
 //   status --plan=<plan.json>
 //   resume --plan=<plan.json>                                   clear a halt after fixing its cause
+//   rebalance --plan=<plan.json> --per-day=150 [--interval=120] [--from=YYYY-MM-DD] [--dry]
+//          re-spread pending + missed mail from today on at a new daily count
 //
 // Slots are wall-clock in each recipient's own time zone (from `region`):
 // each day, every time zone starts at --start and goes every --interval seconds.
@@ -194,6 +196,65 @@ function cmdStatus() {
 }
 function cmdResume() { const plan = loadPlan(); delete plan.halted; savePlan(plan); console.log("halt cleared"); }
 
+// Re-spread every not-yet-scheduled mail (pending, and missed ones that never
+// reached Zoho) over the days from today on at a new --per-day, adding weekdays
+// past the plan's last day if needed. Mails already in the Outbox or sent stay
+// where they are and count toward their day. Slots that would fall before
+// "now + 10 min" or after the cutoff are not used, so today only gets what fits.
+function cmdRebalance() {
+  const plan = loadPlan();
+  const perDay = Number(args["per-day"] ?? plan.perDay);
+  const intervalSec = Number(args.interval ?? plan.intervalSec);
+  if (!(perDay > 0) || !(intervalSec >= 60)) die("--per-day must be > 0 and --interval >= 60");
+  const step = intervalSec / 60;
+  const now = Date.now();
+  const movable = plan.entries.filter((e) => e.status === "pending" || e.status === "missed")
+    .sort((a, b) => toEpoch(a.slot, a.tz) - toEpoch(b.slot, b.tz));
+  if (!movable.length) return console.log("nothing to rebalance (no pending/missed mail)");
+  const fixed = plan.entries.filter((e) => e.status === "scheduled" || e.status === "sent"); // what occupies a day
+
+  const today = String(args.from ?? toWall(now, "America/Los_Angeles").slice(0, 10));
+  const isWeekday = (d) => { const w = new Date(`${d}T12:00:00Z`).getUTCDay(); return w !== 0 && w !== 6; };
+  const days = plan.days.filter((d) => d >= today);
+  if (!days.includes(today) && isWeekday(today)) days.unshift(today);
+  const extendFrom = () => { let d = days.at(-1) ?? today; do { d = addMinutes(`${d} 12:00`, 1440).slice(0, 10); } while (!isWeekday(d)); return d; };
+
+  let queue = movable.slice();
+  const moves = []; const perDayCount = {};
+  for (let i = 0; queue.length; i++) {
+    if (i >= days.length) { if (days.length > 120) die("could not place all mail within 120 days"); days.push(extendFrom()); }
+    const day = days[i];
+    let room = perDay - fixed.filter((e) => e.day === day).length;
+    const last = {}; // tz → latest wall slot already used that day
+    for (const e of fixed) if (e.day === day) { const w = e.scheduledFor ?? e.slot; if (!last[e.tz] || w > last[e.tz]) last[e.tz] = w; }
+    const rest = [];
+    for (const e of queue) {
+      if (room <= 0) { rest.push(e); continue; }
+      let when = last[e.tz] ? addMinutes(last[e.tz], step) : `${day} ${plan.start}`;
+      const earliest = toWall(now + 10 * 60_000, e.tz);
+      if (when < earliest) when = earliest;
+      if (when.slice(0, 10) !== day || when.slice(11) > plan.cutoff) { rest.push(e); continue; }
+      last[e.tz] = when; room--;
+      moves.push([e, day, when]); perDayCount[day] = (perDayCount[day] ?? 0) + 1;
+    }
+    queue = rest;
+  }
+
+  console.log(`rebalance ${movable.length} mails at ${perDay}/day, every ${intervalSec}s, ${plan.start}–${plan.cutoff} local:`);
+  for (const d of Object.keys(perDayCount).sort()) console.log(`  ${d}: +${perDayCount[d]} (already scheduled/sent that day: ${fixed.filter((e) => e.day === d).length})`);
+  if (args.dry) return console.log("dry run — nothing saved");
+  for (const [e, day, when] of moves) {
+    if (e.status === "missed") { e.note = `${e.note ?? ""} | rebalanced from ${e.slot}`.trim(); e.status = "pending"; }
+    e.day = day; e.slot = when;
+  }
+  plan.perDay = perDay; plan.intervalSec = intervalSec;
+  plan.days = [...new Set([...plan.days, ...days])].sort();
+  plan.lastOutboxCount = 0; // let the next run look at the Outbox even if it was full
+  plan.events.push({ at: new Date().toISOString(), event: "rebalance", perDay, intervalSec, moved: moves.length });
+  savePlan(plan);
+  cmdStatus();
+}
+
 async function cmdRun() {
   const lock = planPath + ".lock";
   if (existsSync(lock) && Date.now() - statSync(lock).mtimeMs < 20 * 60_000) return log("another run is in progress — skip");
@@ -308,6 +369,6 @@ async function feed() {
   finish(`scheduled ${created.length} (${created[0]?.scheduledFor} → ${created.at(-1)?.scheduledFor}), outbox now ${outbox.length}`);
 }
 
-const commands = { build: cmdBuild, add: cmdAdd, run: cmdRun, status: cmdStatus, resume: cmdResume };
+const commands = { build: cmdBuild, add: cmdAdd, run: cmdRun, status: cmdStatus, resume: cmdResume, rebalance: cmdRebalance };
 if (!commands[cmd]) die(`Usage: zoho-feeder.mjs <${Object.keys(commands).join("|")}> --plan=<plan.json> — see the header of this file.`);
 await commands[cmd]();
