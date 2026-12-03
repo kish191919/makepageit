@@ -26,6 +26,11 @@ type ReviewItem = { q: string; a: string; r: string; stars?: number; hidden?: bo
 // The Upload page and its copy stay in the code: set this to true to bring every link back.
 const SHOW_UPLOAD = false;
 
+// Booking screen shown on the 상담 예약 page.
+// "calendly": what the basic plan looks like (Calendly free plan embed: Calendly branding, default blue, English UI).
+// "custom": the premium plan's booking screen in the site's own design.
+const BOOKING: "calendly" | "custom" = "calendly";
+
 const PHONE = "(213) 900-1056";
 const PHONE_HREF = "tel:+12139001056";
 const EMAIL = "yohan.kim.cpa@outlook.com";
@@ -349,6 +354,7 @@ const copy = {
       lead: "편하신 시간을 골라 상담을 예약하시거나, 신청서를 남겨 주세요.",
       bookTitle: "온라인 상담 예약",
       bookNote: "실제 홈페이지에서는 회계사님 구글 캘린더와 연결되어 예약이 바로 잡힙니다.",
+      calendlyNote: "시안 안내: 베이직 플랜의 예약 화면(Calendly 무료)을 재현한 모습입니다. 오른쪽 위에 Calendly 표시가 붙고, 색은 Calendly 기본 파란색, 버튼과 안내 문구는 영어로 나옵니다. 상담 이름과 설명은 한국어로 적을 수 있습니다.",
       days: ["월", "화", "수", "목", "금"],
       times: ["10:00", "11:00", "13:30", "15:00", "16:30"],
       pick: "날짜와 시간을 고르세요",
@@ -651,6 +657,7 @@ const copy = {
       lead: "Pick a time that works for you, or send us a message.",
       bookTitle: "Book online",
       bookNote: "On the live site, bookings go straight into your Google Calendar.",
+      calendlyNote: "Mockup note: this recreates the basic plan's booking screen (Calendly free plan) — Calendly branding in the corner and Calendly's default blue.",
       days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
       times: ["10:00", "11:00", "1:30", "3:00", "4:30"],
       pick: "Pick a day and time",
@@ -1888,6 +1895,255 @@ function Admin({
   );
 }
 
+// Recreates how a Calendly free-plan inline embed looks on the page (basic plan), so the client
+// can compare it with the premium booking screen. Calendly's own UI is English and uses its default
+// blue on the free plan; only the event name and description are the CPA's own text.
+const CAL_BLUE = "#006bff";
+const CAL_TIMES = ["9:00am", "10:00am", "11:00am", "1:30pm", "3:00pm", "4:30pm"];
+const CAL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const CAL_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function CalendlyMock({ lang }: { lang: Lang }) {
+  // "Today" comes from the visitor's clock, so it is set after mount (the server's date can differ).
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => {
+    const d = new Date();
+    setToday(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+  }, []);
+  const [offset, setOffset] = useState(0); // months from the current month
+  const [picked, setPicked] = useState<Date | null>(null);
+  const [time, setTime] = useState<string | null>(null);
+  const [step, setStep] = useState<"pick" | "details" | "done">("pick");
+
+  const base = today ?? new Date(2026, 11, 1);
+  const first = new Date(base.getFullYear(), base.getMonth() + offset, 1);
+  const daysInMonth = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  const cells: (Date | null)[] = [...Array(first.getDay()).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => new Date(first.getFullYear(), first.getMonth(), i + 1))];
+  const available = (d: Date) => !!today && d > today && d.getDay() !== 0 && d.getDay() !== 6;
+  const same = (a: Date | null, b: Date) => !!a && a.getTime() === b.getTime();
+  const longDate = (d: Date) => `${CAL_WEEKDAYS[d.getDay()]}, ${CAL_MONTHS[d.getMonth()]} ${d.getDate()}`;
+
+  const title = lang === "ko" ? "무료 상담 (30분)" : "Free Consultation (30 min)";
+  const desc =
+    lang === "ko"
+      ? "첫 상담은 무료입니다. 상황을 듣고 필요한 업무와 예상 비용을 안내해 드립니다. 예약 후 회계사가 직접 전화드립니다."
+      : "Your first consultation is free. We listen first, then explain the work needed and the expected fee.";
+
+  const field = "mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-3 text-[15px] outline-none focus:border-[#006bff]";
+
+  return (
+    <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-white font-sans text-[#1a1a1a] shadow-[0_1px_8px_rgba(0,0,0,.08)]" style={{ fontFamily: "Helvetica, Arial, sans-serif" }}>
+      {/* Free-plan branding ribbon */}
+      <div className="pointer-events-none absolute right-[-44px] top-[18px] z-10 w-[170px] rotate-45 py-1 text-center leading-none text-white" style={{ background: "#505960" }}>
+        <div className="text-[7px] font-bold tracking-[0.12em]">POWERED BY</div>
+        <div className="text-[12px] font-bold">Calendly</div>
+      </div>
+
+      <div className="grid md:grid-cols-[300px_1fr]">
+        {/* Event details */}
+        <div className="border-b border-slate-200 p-6 md:border-b-0 md:border-r md:p-7">
+          {step === "details" && (
+            <button
+              onClick={() => setStep("pick")}
+              aria-label="back"
+              className="mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-xl"
+              style={{ color: CAL_BLUE }}
+            >
+              ←
+            </button>
+          )}
+          <div className="text-[15px] font-semibold text-slate-500">Yohan Kim, CPA</div>
+          <div className="mt-1.5 text-[24px] font-bold leading-tight">{title}</div>
+          <div className="mt-5 space-y-3 text-[15px] font-semibold text-slate-500">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden>🕒</span> 30 min
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden>📞</span> Phone call
+            </div>
+            {picked && time && (
+              <div className="flex items-start gap-2.5">
+                <span aria-hidden>📅</span>
+                <span>
+                  {time} – {longDate(picked)}, {picked.getFullYear()}
+                </span>
+              </div>
+            )}
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden>🌐</span> Pacific Time - US &amp; Canada
+            </div>
+          </div>
+          <p className="mt-5 text-[14px] leading-relaxed text-slate-600">{desc}</p>
+          <div className="mt-8 text-[13px]" style={{ color: CAL_BLUE }}>
+            Cookie settings
+          </div>
+        </div>
+
+        {/* Right side */}
+        <div className="p-6 md:p-7">
+          {step === "pick" && (
+            <>
+              <div className="text-[20px] font-bold">Select a Date &amp; Time</div>
+              <div className="mt-5 flex flex-col gap-6 lg:flex-row">
+                <div className="flex-1">
+                  <div className="flex items-center justify-center gap-6">
+                    <button
+                      onClick={() => setOffset((o) => Math.max(0, o - 1))}
+                      disabled={offset === 0}
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-lg disabled:text-slate-300"
+                      style={offset === 0 ? undefined : { color: CAL_BLUE, background: "rgba(0,107,255,.065)" }}
+                      aria-label="previous month"
+                    >
+                      ‹
+                    </button>
+                    <div className="w-40 text-center text-[15px]">
+                      {CAL_MONTHS[first.getMonth()]} {first.getFullYear()}
+                    </div>
+                    <button
+                      onClick={() => setOffset((o) => Math.min(2, o + 1))}
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-lg"
+                      style={{ color: CAL_BLUE, background: "rgba(0,107,255,.065)" }}
+                      aria-label="next month"
+                    >
+                      ›
+                    </button>
+                  </div>
+                  <div className="mt-5 grid grid-cols-7 text-center text-[11px] font-semibold text-slate-500">
+                    {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((w) => (
+                      <div key={w}>{w}</div>
+                    ))}
+                  </div>
+                  <div className="mt-2 grid grid-cols-7 gap-y-1.5 text-center">
+                    {cells.map((d, i) =>
+                      d === null ? (
+                        <div key={`e${i}`} />
+                      ) : available(d) ? (
+                        <button
+                          key={d.getTime()}
+                          onClick={() => {
+                            setPicked(d);
+                            setTime(null);
+                          }}
+                          className="mx-auto flex h-11 w-11 items-center justify-center rounded-full text-[15px] font-bold"
+                          style={same(picked, d) ? { background: CAL_BLUE, color: "#fff" } : { color: CAL_BLUE, background: "rgba(0,107,255,.065)" }}
+                        >
+                          {d.getDate()}
+                        </button>
+                      ) : (
+                        <div key={d.getTime()} className="relative mx-auto flex h-11 w-11 items-center justify-center text-[15px] text-slate-400">
+                          {d.getDate()}
+                          {d.getTime() === today?.getTime() && <span className="absolute bottom-1.5 h-1 w-1 rounded-full bg-slate-400" />}
+                        </div>
+                      ),
+                    )}
+                  </div>
+                  <div className="mt-6 text-[14px] font-semibold">Time zone</div>
+                  <div className="mt-1 text-[14px] text-slate-600">🌐 Pacific Time - US &amp; Canada ▾</div>
+                </div>
+
+                {picked && (
+                  <div className="lg:w-[220px]">
+                    <div className="text-[15px]">{longDate(picked)}</div>
+                    <div className="mt-4 max-h-[340px] space-y-2.5 overflow-y-auto pr-1">
+                      {CAL_TIMES.map((t) =>
+                        time === t ? (
+                          <div key={t} className="grid grid-cols-2 gap-2">
+                            <div className="flex h-[52px] items-center justify-center rounded text-[15px] font-bold text-white" style={{ background: "#666a73" }}>
+                              {t}
+                            </div>
+                            <button onClick={() => setStep("details")} className="h-[52px] rounded text-[15px] font-bold text-white" style={{ background: CAL_BLUE }}>
+                              Next
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            key={t}
+                            onClick={() => setTime(t)}
+                            className="h-[52px] w-full rounded border text-[15px] font-bold hover:border-2"
+                            style={{ color: CAL_BLUE, borderColor: "rgba(0,107,255,.5)" }}
+                          >
+                            {t}
+                          </button>
+                        ),
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+
+          {step === "details" && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setStep("done");
+              }}
+              className="max-w-md"
+            >
+              <div className="text-[20px] font-bold">Enter Details</div>
+              <label className="mt-6 block text-[14px] font-bold">
+                Name *
+                <input className={field} required />
+              </label>
+              <label className="mt-5 block text-[14px] font-bold">
+                Email *
+                <input className={field} type="email" required />
+              </label>
+              <div className="mt-3">
+                <span className="rounded-full border px-4 py-1.5 text-[13px] font-semibold" style={{ color: CAL_BLUE, borderColor: CAL_BLUE }}>
+                  Add Guests
+                </span>
+              </div>
+              <label className="mt-5 block text-[14px] font-bold">
+                Please share anything that will help prepare for our meeting.
+                <textarea className={`${field} h-24`} />
+              </label>
+              <p className="mt-5 text-[12px] leading-relaxed text-slate-500">
+                By proceeding, you confirm that you have read and agree to Calendly&apos;s Terms of Use and Privacy Notice.
+              </p>
+              <button type="submit" className="mt-5 rounded-full px-6 py-3 text-[15px] font-bold text-white" style={{ background: CAL_BLUE }}>
+                Schedule Event
+              </button>
+            </form>
+          )}
+
+          {step === "done" && picked && time && (
+            <div className="py-6 text-center">
+              <div className="text-[20px] font-bold">
+                <span className="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full text-[15px] text-white" style={{ background: "#038164" }}>
+                  ✓
+                </span>
+                You are scheduled
+              </div>
+              <p className="mt-2 text-[15px] text-slate-600">A calendar invitation has been sent to your email address.</p>
+              <div className="mx-auto mt-6 max-w-sm rounded-lg border border-slate-200 p-5 text-left text-[15px]">
+                <div className="font-bold">{title}</div>
+                <div className="mt-2 text-slate-600">
+                  {time}, {longDate(picked)}, {picked.getFullYear()}
+                </div>
+                <div className="mt-1 text-slate-600">Pacific Time - US &amp; Canada</div>
+              </div>
+              <p className="mt-5 text-[13px] text-slate-400">{lang === "ko" ? "(시안이라 실제 예약은 되지 않습니다)" : "(Mockup — no booking is made.)"}</p>
+              <button
+                onClick={() => {
+                  setStep("pick");
+                  setPicked(null);
+                  setTime(null);
+                }}
+                className="mt-3 text-[14px] font-semibold"
+                style={{ color: CAL_BLUE }}
+              >
+                {lang === "ko" ? "처음으로" : "Start over"}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Contact({ lang }: { lang: Lang }) {
   const c = copy[lang];
   const k = c.contact;
@@ -1929,7 +2185,18 @@ function Contact({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-6 py-20 lg:grid-cols-2">
+      {BOOKING === "calendly" && (
+        <section className="mx-auto max-w-6xl px-6 pt-20">
+          <h2 className={`${serif} text-2xl font-semibold`}>{k.bookTitle}</h2>
+          <div className="mt-6">
+            <CalendlyMock lang={lang} />
+          </div>
+          <p className="mt-3 text-sm text-slate-500">{k.calendlyNote}</p>
+        </section>
+      )}
+
+      <section className={`mx-auto grid gap-8 px-6 py-20 ${BOOKING === "custom" ? "max-w-6xl lg:grid-cols-2" : "max-w-3xl"}`}>
+        {BOOKING === "custom" && (
         <div className="rounded-lg border border-slate-200 p-8">
           <h2 className={`${serif} text-2xl font-semibold`}>{k.bookTitle}</h2>
           <p className="mt-2 text-sm text-slate-500">{k.bookNote}</p>
@@ -1959,6 +2226,7 @@ function Contact({ lang }: { lang: Lang }) {
           </div>
           <p className="mt-5 text-sm font-medium">{day !== null && time ? k.picked(k.days[day], time) : k.pick}</p>
         </div>
+        )}
 
         <form onSubmit={onSubmit} className="rounded-lg p-8" style={{ background: SKY }}>
           <h2 className={`${serif} text-2xl font-semibold`}>{k.formTitle}</h2>
