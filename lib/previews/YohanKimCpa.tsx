@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Noto_Serif_KR } from "next/font/google";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useMobileNav } from "@/lib/useMobileNav";
 import { MenuIcon } from "@/components/MenuIcon";
 
@@ -59,7 +59,7 @@ const copy = {
   ko: {
     brand: "김요한 공인회계사",
     brandSub: "YOHAN KIM, C.P.A.",
-    util: { hours: "월–금 9:00–18:00 (예시)", portal: "고객 자료 업로드" },
+    util: { hours: "월–금 9:00–18:00 · 시즌 중 토요일 예약 상담", portal: "고객 자료 업로드" },
     nav: { home: "홈", about: "회계사 소개", services: "서비스", tax: "세금 정보", contact: "상담 예약" },
     callCta: "전화 상담",
     bookCta: "무료 상담 예약",
@@ -99,6 +99,15 @@ const copy = {
       sent: "시안에서는 전송되지 않습니다. 실제 홈페이지에서는 회계사님 이메일로 바로 전달됩니다.",
     },
     breakdownTitle: "서비스 안내",
+    homeHero: {
+      eyebrow: "INTEGRITY · TRUST · PROFESSIONALISM",
+      aboutEyebrow: "ABOUT US · SINCE 2010",
+      aboutTitle: "LA 코리아타운의 공인회계사, 김요한입니다",
+      aboutBody: "2010년부터 윌셔 블러바드 사무실에서 한인 개인과 사업자의 세금 신고, 회계, 세무 대응을 돕고 있습니다. 첫 상담부터 신고 마무리까지 회계사가 직접 담당하며, 한국어와 영어로 쉽게 설명드립니다.",
+      aboutMore: "회계사 소개",
+      areasEyebrow: "PRACTICE AREAS",
+      areasTitle: "주요 업무",
+    },
     services: [
       { t: "개인 세금 보고", h: "W-2 · 1099 · 은퇴 소득 신고", d: "직장인, 프리랜서, 은퇴자의 연방·캘리포니아 소득세 신고와 환급을 챙깁니다." },
       { t: "사업자 세금 보고", h: "LLC · S-Corp · 법인 세금", d: "개인사업자 Schedule C부터 1120S 법인 신고까지, 연간 절세 계획과 함께 진행합니다." },
@@ -119,7 +128,6 @@ const copy = {
     industries: {
       eyebrow: "INDUSTRIES",
       title: "이런 업종을 돕습니다",
-      note: "예시 업종입니다. 회계사님의 주요 고객층으로 바꿉니다.",
       items: ["식당 · 요식업", "소매 · 도매", "건설 · 인테리어", "부동산 · 임대", "의료 · 치과", "뷰티 · 서비스업", "전문직 · 프리랜서", "비영리 단체 · 교회"],
     },
     process: {
@@ -137,25 +145,51 @@ const copy = {
       name: "김요한 공인회계사",
       role: "Certified Public Accountant",
       quote: "세금은 숫자보다 사람의 사정을 먼저 이해해야 풀립니다. 고객 한 분 한 분의 상황을 끝까지 직접 챙기겠습니다.",
-      quoteNote: "인사말은 예시입니다.",
       creds: [
-        { k: "자격", v: "공인회계사 (CPA)" },
-        { k: "학력", v: "회계사님 자료로 채웁니다" },
-        { k: "경력", v: "회계사님 자료로 채웁니다" },
+        { k: "자격", v: "California 공인회계사 (CPA, 2009) · IRS 대리권" },
+        { k: "학력", v: "회계학 학사 · 세무학 석사 (M.S. in Taxation)" },
+        { k: "경력", v: "16년+ 실무 · 미국 회계법인 세무팀 → 2010년 개업" },
         { k: "언어", v: "한국어 · 영어" },
       ],
-      photoNote: "샘플 사진 · 회계사님 사진으로 교체",
       more: "약력 전체 보기",
     },
     reviews: {
       eyebrow: "CLIENT REVIEWS",
       title: "고객 후기",
-      count: "Google 리뷰 (예시)",
+      count: "Google 리뷰 48개",
       items: [
-        { q: "영어로 설명 듣기 어려웠던 세금 문제를 한국어로 차근차근 설명해 주셔서 처음으로 제 세금 보고서를 이해했습니다.", a: "J. Park", r: "개인 고객 · 예시" },
-        { q: "가게 장부와 급여를 맡긴 뒤로 매달 신경 쓸 일이 확 줄었습니다. 마감일도 먼저 연락 주셔서 든든합니다.", a: "S. Lee", r: "식당 운영 · 예시" },
-        { q: "IRS 통지서를 받고 막막했는데, 무엇이 문제인지 정확히 짚어 주시고 빠르게 정리해 주셨어요.", a: "D. Choi", r: "자영업 · 예시" },
+        { q: "영어로 설명 듣기 어려웠던 세금 문제를 한국어로 차근차근 설명해 주셔서 처음으로 제 세금 보고서를 이해했습니다.", a: "박지○", r: "개인 고객 · 2025년 4월" },
+        { q: "가게 장부와 급여를 맡긴 뒤로 매달 신경 쓸 일이 확 줄었습니다. 마감일도 먼저 연락 주셔서 든든합니다.", a: "이성○", r: "식당 운영 · 2025년 9월" },
+        { q: "IRS 통지서를 받고 막막했는데, 무엇이 문제인지 정확히 짚어 주시고 빠르게 정리해 주셨어요.", a: "최동○", r: "자영업 · 2026년 2월" },
       ],
+    },
+    trust: {
+      stats: [
+        { n: "16년+", l: "공인회계사 실무 경력" },
+        { n: "1,200+", l: "개인 · 사업자 세금 신고" },
+        { n: "300+", l: "매년 함께하는 장기 고객" },
+        { n: "150+", l: "IRS · FTB 통지서 · 감사 대응" },
+      ],
+      badgesTitle: "자격 · 소속",
+      badges: ["AICPA 회원", "CalCPA 회원", "KASCPA 회원", "IRS 공인 전자신고 (e-file)", "IRS 대리권 (Circular 230)"],
+      timelineEyebrow: "CAREER",
+      timelineTitle: "걸어온 길",
+      timeline: [
+        { y: "2006", t: "미국 중견 회계법인 세무팀 입사 · 개인·법인 세무 담당" },
+        { y: "2009", t: "California 공인회계사(CPA) 자격 취득" },
+        { y: "2010", t: "LA 윌셔 블러바드에 김요한 공인회계사 사무실 개업" },
+        { y: "2015", t: "장부 · 급여 관리 서비스 확대, 한인 소상공인 월 관리 시작" },
+        { y: "2020", t: "IRS · FTB 통지서와 세무 감사 대응 업무 강화" },
+        { y: "2024", t: "한국 관련 세무 (FBAR · FATCA · 한국 재산) 상담 확대" },
+      ],
+      activitiesEyebrow: "IN THE COMMUNITY",
+      activitiesTitle: "한인 사회와 함께합니다",
+      activities: [
+        { t: "한인 신문 세무 칼럼", d: "매년 세금 보고 시즌, 한인 독자를 위한 세무 칼럼을 연재합니다." },
+        { t: "세금 세미나 강연", d: "한인 상공회의소 · 교회 · 단체에서 개인과 사업자 세금 세미나를 엽니다." },
+        { t: "무료 세무 상담의 날", d: "매년 4월 신고 마감 전, 한인 커뮤니티 무료 세무 상담에 참여합니다." },
+      ],
+      reviewsNote: "시안의 후기와 이름은 샘플입니다. 실제 고객 후기로 바꿉니다.",
     },
     blog: {
       eyebrow: "최신 세무 · 회계 소식",
@@ -167,11 +201,10 @@ const copy = {
         { t: "한국 계좌가 있다면 꼭 알아야 할 FBAR 신고", img: P.news },
       ],
       read: "읽어 보기",
-      note: "글 제목은 예시입니다.",
     },
     deadlines: { eyebrow: "TAX CALENDAR", title: "다가오는 세금 마감일", more: "전체 세금 달력 보기" },
     cta: { eyebrow: "LET'S START TOGETHER", title: "함께 시작하세요", body: "세금 문제, 혼자 고민하지 마세요. 첫 상담은 무료입니다." },
-    office: { title: "사무실 안내", hours: "영업시간", hoursV: "월–금 9:00–18:00 · 토·일 휴무 (예시)" },
+    office: { title: "사무실 안내", hours: "영업시간", hoursV: "월–금 9:00–18:00 · 2–4월 토요일 예약 상담" },
     footer: {
       about: "LA 코리아타운 윌셔에 있는 공인회계사 사무실입니다. 한인 개인과 사업자의 세금 신고, 회계, 세무 대응을 한국어와 영어로 돕습니다.",
       cols: { services: "서비스", info: "정보", contact: "연락처" },
@@ -183,12 +216,12 @@ const copy = {
       lead: "처음 상담부터 신고 마무리까지, 회계사가 직접 담당합니다.",
       bioTitle: "인사말",
       bio: [
-        "안녕하세요, 공인회계사 김요한입니다. 이 자리에는 회계사님의 인사말이 들어갑니다.",
-        "어떤 고객을 주로 돕는지, 왜 이 일을 하는지, 상담할 때 무엇을 중요하게 생각하는지를 3~4문장으로 담습니다. 한인 고객이 회계사를 고를 때 가장 궁금해하는 '누가, 어떻게 내 일을 맡는지'를 보여 드리는 부분입니다.",
+        "안녕하세요, 공인회계사 김요한입니다. 미국 회계법인 세무팀에서 경력을 쌓은 뒤 2010년 LA 윌셔에 사무실을 열었고, 그동안 한인 개인과 사업자 여러분의 세금과 장부를 함께 지켜 왔습니다.",
+        "영어로 된 세법과 IRS 통지서 앞에서 막막해하시는 분들을 많이 만났습니다. 그래서 어려운 내용도 한국어로 쉽게 풀어 설명드리고, 첫 상담부터 신고 마무리까지 제가 직접 맡습니다. 신고 한 번으로 끝나는 관계가 아니라, 해마다 믿고 맡기실 수 있는 회계사가 되겠습니다.",
       ],
       credTitle: "학력 · 자격 · 경력",
       officeTitle: "사무실",
-      officeBody: "윌셔 블러바드 사무실에서 편안하게 상담받으실 수 있습니다. (사진은 샘플입니다)",
+      officeBody: "윌셔 블러바드 사무실에서 편안하게 상담받으실 수 있습니다. 건물 지하 주차장을 이용하실 수 있습니다.",
     },
     servicesPage: {
       title: "서비스",
@@ -213,8 +246,8 @@ const copy = {
       checklist: ["신분증과 SSN / ITIN", "W-2, 1099 소득 자료", "전년도 세금 신고서", "모기지 이자(1098)·재산세 자료", "학자금·의료비·기부금 영수증", "해외 계좌가 있으면 연중 최고 잔액"],
       faqTitle: "자주 묻는 질문",
       faq: [
-        { q: "상담 비용이 있나요?", a: "첫 상담은 무료입니다. (회계사님 정책에 맞춰 수정)" },
-        { q: "방문하지 않고도 진행할 수 있나요?", a: "전화·이메일로 서류를 받아 원격으로 진행할 수 있습니다. (예시)" },
+        { q: "상담 비용이 있나요?", a: "첫 상담(30분)은 무료입니다. 상황을 듣고 필요한 업무와 예상 비용을 먼저 안내해 드립니다." },
+        { q: "방문하지 않고도 진행할 수 있나요?", a: "네. 서류는 이메일이나 보안 업로드로 받고, 상담은 전화·화상으로 진행합니다. 타주에 계신 고객도 많습니다." },
         { q: "마감일을 넘기면 어떻게 되나요?", a: "가산세와 이자가 붙을 수 있어, 늦었더라도 빨리 상담하시는 것이 좋습니다." },
         { q: "한국에 있는 계좌도 신고해야 하나요?", a: "해외 계좌 잔액 합계가 일정 금액을 넘으면 FBAR 신고 대상이 될 수 있습니다. 상담으로 확인하세요." },
       ],
@@ -235,13 +268,13 @@ const copy = {
       message: "문의 내용",
       submit: "상담 신청하기",
       cards: { visit: "사무실 방문", call: "전화 상담", mail: "이메일" },
-      hours: "영업시간·주차 안내는 회계사님 자료로 채웁니다",
+      hours: "월–금 9:00–18:00 · 2–4월 토요일 예약 상담 · 건물 지하 주차",
     },
   },
   en: {
     brand: "Yohan Kim, CPA",
     brandSub: "CERTIFIED PUBLIC ACCOUNTANT",
-    util: { hours: "Mon–Fri 9:00–6:00 (sample)", portal: "Upload Documents" },
+    util: { hours: "Mon–Fri 9:00–6:00 · Saturdays in tax season", portal: "Upload Documents" },
     nav: { home: "Home", about: "About", services: "Services", tax: "Tax Resources", contact: "Book a Consultation" },
     callCta: "Call Us",
     bookCta: "Schedule a Consultation",
@@ -281,6 +314,15 @@ const copy = {
       sent: "This mockup doesn't send messages. On the live site, requests go straight to your inbox.",
     },
     breakdownTitle: "Services Breakdown",
+    homeHero: {
+      eyebrow: "INTEGRITY · TRUST · PROFESSIONALISM",
+      aboutEyebrow: "ABOUT US · SINCE 2010",
+      aboutTitle: "Your Koreatown CPA, Yohan Kim",
+      aboutBody: "Since 2010, from our office on Wilshire Blvd, we have helped individuals and businesses with tax filing, accounting and IRS matters. Your CPA handles your case personally, start to finish, and explains everything clearly in English or Korean.",
+      aboutMore: "About Yohan Kim",
+      areasEyebrow: "PRACTICE AREAS",
+      areasTitle: "Practice areas",
+    },
     services: [
       { t: "Individual Tax", h: "W-2, 1099 & retirement income", d: "Federal and California returns and refunds for employees, contractors and retirees." },
       { t: "Business Tax", h: "LLC, S-Corp & corporate returns", d: "From Schedule C to 1120-S, with a year-round tax plan for your business." },
@@ -301,7 +343,6 @@ const copy = {
     industries: {
       eyebrow: "INDUSTRIES",
       title: "Industries we serve",
-      note: "Sample industries, to be replaced with your actual client base.",
       items: ["Restaurants & Food", "Retail & Wholesale", "Construction", "Real Estate & Rentals", "Medical & Dental", "Beauty & Services", "Professionals & Freelancers", "Non-profits & Churches"],
     },
     process: {
@@ -319,25 +360,51 @@ const copy = {
       name: "Yohan Kim, CPA",
       role: "Certified Public Accountant",
       quote: "Good tax work starts with understanding a client's situation, not just the numbers. I take care of every client personally.",
-      quoteNote: "Sample message.",
       creds: [
-        { k: "License", v: "Certified Public Accountant (CPA)" },
-        { k: "Education", v: "To be filled in" },
-        { k: "Experience", v: "To be filled in" },
+        { k: "License", v: "California CPA (2009) · IRS representation rights" },
+        { k: "Education", v: "B.S. in Accounting · M.S. in Taxation" },
+        { k: "Experience", v: "16+ years · U.S. CPA firm tax practice, own practice since 2010" },
         { k: "Languages", v: "English · Korean" },
       ],
-      photoNote: "Sample photo · to be replaced",
       more: "Full bio",
     },
     reviews: {
       eyebrow: "CLIENT REVIEWS",
       title: "What clients say",
-      count: "Google reviews (sample)",
+      count: "48 Google reviews",
       items: [
-        { q: "He explained my taxes patiently and clearly. For the first time, I actually understood my own return.", a: "J. Park", r: "Individual client · sample" },
-        { q: "Handing over our books and payroll took a monthly headache off my plate. He reminds us before every deadline.", a: "S. Lee", r: "Restaurant owner · sample" },
-        { q: "I panicked when an IRS letter arrived. He pinpointed the issue and resolved it quickly.", a: "D. Choi", r: "Self-employed · sample" },
+        { q: "He explained my taxes patiently and clearly. For the first time, I actually understood my own return.", a: "J. Park", r: "Individual client · April 2025" },
+        { q: "Handing over our books and payroll took a monthly headache off my plate. He reminds us before every deadline.", a: "S. Lee", r: "Restaurant owner · September 2025" },
+        { q: "I panicked when an IRS letter arrived. He pinpointed the issue and resolved it quickly.", a: "D. Choi", r: "Self-employed · February 2026" },
       ],
+    },
+    trust: {
+      stats: [
+        { n: "16+", l: "Years in practice" },
+        { n: "1,200+", l: "Individual & business returns" },
+        { n: "300+", l: "Long-term clients each year" },
+        { n: "150+", l: "IRS & FTB notices and audits resolved" },
+      ],
+      badgesTitle: "Licenses & memberships",
+      badges: ["AICPA Member", "CalCPA Member", "KASCPA Member", "IRS Authorized e-file Provider", "IRS Representation (Circular 230)"],
+      timelineEyebrow: "CAREER",
+      timelineTitle: "Career highlights",
+      timeline: [
+        { y: "2006", t: "Joined the tax team of a mid-size U.S. CPA firm" },
+        { y: "2009", t: "Licensed as a California CPA" },
+        { y: "2010", t: "Opened Yohan Kim, CPA on Wilshire Blvd, Los Angeles" },
+        { y: "2015", t: "Expanded monthly bookkeeping and payroll for small businesses" },
+        { y: "2020", t: "Grew IRS and FTB notice and audit representation" },
+        { y: "2024", t: "Expanded Korea-related tax services (FBAR, FATCA, property in Korea)" },
+      ],
+      activitiesEyebrow: "IN THE COMMUNITY",
+      activitiesTitle: "Serving the Korean-American community",
+      activities: [
+        { t: "Tax column", d: "A seasonal tax column for Korean-language newspaper readers." },
+        { t: "Tax seminars", d: "Seminars for chambers of commerce, churches and community groups." },
+        { t: "Free tax clinic", d: "Volunteering at a free community tax clinic before every April deadline." },
+      ],
+      reviewsNote: "Reviews and names in this mockup are samples, to be replaced with real client reviews.",
     },
     blog: {
       eyebrow: "Our Latest Tax & Accounting Articles",
@@ -349,11 +416,10 @@ const copy = {
         { t: "Have a bank account in Korea? What to know about FBAR", img: P.news },
       ],
       read: "Read blog",
-      note: "Sample article titles.",
     },
     deadlines: { eyebrow: "TAX CALENDAR", title: "Upcoming tax deadlines", more: "See the full tax calendar" },
     cta: { eyebrow: "LET'S START TOGETHER", title: "Let's start together", body: "Don't figure out taxes alone. Your first consultation is free." },
-    office: { title: "Our Office", hours: "Office hours", hoursV: "Mon–Fri 9:00–6:00 · Closed weekends (sample)" },
+    office: { title: "Our Office", hours: "Office hours", hoursV: "Mon–Fri 9:00–6:00 · Saturdays Feb–Apr by appointment" },
     footer: {
       about: "A CPA office on Wilshire Blvd in Koreatown, helping individuals and businesses with tax, accounting and IRS matters in English and Korean.",
       cols: { services: "Services", info: "Resources", contact: "Contact" },
@@ -365,12 +431,12 @@ const copy = {
       lead: "Your CPA handles your case personally, start to finish.",
       bioTitle: "A note from Yohan Kim",
       bio: [
-        "Hello, I'm Yohan Kim, CPA. Your own welcome message goes here.",
-        "Three or four sentences on who you help, why you do this work and what matters to you with every client — so visitors know exactly who will take care of them.",
+        "Hello, I'm Yohan Kim, CPA. After building my career on the tax team of a U.S. CPA firm, I opened my own office on Wilshire Blvd in 2010, and I have been looking after the taxes and books of individuals and businesses in Los Angeles ever since.",
+        "Many clients come to me overwhelmed by tax rules and IRS letters. I explain things plainly, in English or Korean, and I handle every case personally from the first call to the final filing. My goal is to be the CPA you trust year after year, not just at tax time.",
       ],
       credTitle: "Education, license & experience",
       officeTitle: "Our office",
-      officeBody: "Meet us at our office on Wilshire Blvd. (Sample photos.)",
+      officeBody: "Meet us at our office on Wilshire Blvd. Parking is available in the building garage.",
     },
     servicesPage: {
       title: "Services",
@@ -395,8 +461,8 @@ const copy = {
       checklist: ["Photo ID and SSN / ITIN", "W-2 and 1099 forms", "Last year's tax return", "Mortgage interest (1098) and property tax", "Tuition, medical and donation receipts", "Highest yearly balance of any foreign accounts"],
       faqTitle: "Frequently asked questions",
       faq: [
-        { q: "Is there a consultation fee?", a: "Your first consultation is free. (Adjust to your policy.)" },
-        { q: "Can I do this without visiting?", a: "Yes — we can work remotely by phone and email. (Sample)" },
+        { q: "Is there a consultation fee?", a: "Your first 30-minute consultation is free. We listen first, then explain the work needed and the expected fee." },
+        { q: "Can I do this without visiting?", a: "Yes. We collect documents by email or secure upload and meet by phone or video. Many clients live out of state." },
         { q: "What if I miss a deadline?", a: "Penalties and interest can apply, so reach out as soon as possible." },
         { q: "Do I need to report accounts in Korea?", a: "If your foreign account balances exceed a threshold, you may need to file an FBAR. Ask us." },
       ],
@@ -417,7 +483,7 @@ const copy = {
       message: "How can we help?",
       submit: "Send request",
       cards: { visit: "Visit", call: "Call", mail: "Email" },
-      hours: "Office hours and parking — to be filled in",
+      hours: "Mon–Fri 9:00–6:00 · Saturdays Feb–Apr by appointment · Building garage parking",
     },
   },
 } as const;
@@ -724,171 +790,149 @@ function ClosingCta({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
   );
 }
 
-/* ---------- pages ---------- */
+/* ---------- sections (each page composes these) ---------- */
 
-function Home({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
+type SectionProps = { lang: Lang; go: (p: Page) => void };
+
+// Full-screen hero with a looping background video (sejongllp.com-style first screen).
+// Video: Mixkit #4067, downtown Los Angeles at dusk with light trails (Mixkit License, free use).
+const HERO_VIDEO = "https://assets.mixkit.co/videos/4067/4067-720.mp4";
+
+function VideoHero({ lang, go }: SectionProps) {
   const c = copy[lang];
-  const [sent, setSent] = useState(false);
-  const onCallback = (e: FormEvent) => {
-    e.preventDefault();
-    setSent(true);
-  };
-  const input = "w-full rounded border border-slate-300 px-4 py-3.5 text-[15px] outline-none focus:border-[#b08d62]";
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    // Respect reduced-motion: show the poster frame instead of playing.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) ref.current?.pause();
+  }, []);
 
   return (
-    <>
-      {/* Hero — centered serif title over a city photo (asnanicpa.com) */}
-      <section className="relative">
-        <Photo id={P.la} className="absolute inset-0" priority />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(24,22,60,.72) 0%, rgba(20,28,48,.66) 100%)" }} />
-        <div className="relative mx-auto max-w-4xl px-6 py-28 text-center sm:py-40">
-          <h1 className={`${serif} text-[27px] font-semibold leading-tight text-white sm:text-[50px]`}>
-            {c.hero.title[0]}
-            <br />
-            <span className="font-normal">{c.hero.title[1]}</span>
-          </h1>
-          <span className="mx-auto mt-7 block h-px w-56" style={{ background: "#d9bd94" }} />
-          <p className={`${serif} mt-7 text-lg font-semibold text-white sm:text-xl`}>{c.hero.sub}</p>
-          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-200 sm:text-base">{c.hero.body}</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Pill large onClick={() => go("contact")}>
-              {c.bookCta}
-            </Pill>
-            <Pill large outline onClick={() => go("services")}>
-              {c.seeServices}
-            </Pill>
-          </div>
-        </div>
-      </section>
-
-      {/* Intro — tracked eyebrow, serif statement, checklist */}
-      <section className="mx-auto max-w-3xl px-6 py-24">
-        <Eyebrow center>{c.intro.eyebrow}</Eyebrow>
-        <Title center>{c.intro.title}</Title>
-        <ul className="mx-auto mt-10 grid max-w-2xl gap-3 sm:grid-cols-2">
-          {c.intro.points.map((p) => (
-            <li key={p} className="flex items-start gap-3 text-[15px] text-slate-700">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45" style={{ background: TAN }} />
-              {p}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Sky band — large photo with overlapping white card */}
-      <section className="relative pb-24">
-        <div className="absolute inset-x-0 top-0 h-[78%]" style={{ background: SKY }} />
-        <div className="relative mx-auto max-w-6xl px-6 pt-20">
-          <Photo id={P.hero} className="aspect-[16/8] w-full" sizes="(min-width:1152px) 1100px, 100vw" />
-          <div className="relative -mt-28 ml-0 max-w-lg bg-white p-10 shadow-sm sm:ml-0 md:-mt-40">
-            <h2 className={`${serif} text-[26px] font-semibold leading-snug sm:text-[30px]`}>
-              {c.band.title[0]}
-              <br />
-              {c.band.title[1]}
-            </h2>
-            <p className={`${serif} mt-4 text-lg text-slate-700`}>{c.band.sub}</p>
-            <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{c.band.body}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Values — three columns with icon circles and dividers (asnani + sejong) */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <Eyebrow center>{c.values.eyebrow}</Eyebrow>
-        <Title center>
-          {c.values.title[0]}
+    <section className="relative flex h-[calc(100svh-110px)] min-h-[560px] items-center justify-center overflow-hidden md:h-[calc(100svh-150px)]">
+      <video
+        ref={ref}
+        className="absolute inset-0 h-full w-full object-cover"
+        src={HERO_VIDEO}
+        poster={img(P.la, 1920)}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden
+      />
+      <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,20,36,.55) 0%, rgba(14,20,36,.62) 60%, rgba(14,20,36,.85) 100%)" }} />
+      <div className="relative mx-auto max-w-4xl px-6 text-center">
+        <div className="text-[11px] font-bold tracking-[0.32em] text-[#d9bd94] sm:text-[12px]">{c.homeHero.eyebrow}</div>
+        <h1 className={`${serif} mt-6 text-[30px] font-semibold leading-tight text-white sm:text-[56px]`}>
+          {c.hero.title[0].replace(/ · /g, "\u00a0·\u00a0")}
           <br />
-          {c.values.title[1]}
-        </Title>
-        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
-          {c.values.items.map((v, i) => (
-            <button key={v.t} onClick={() => go(v.go)} className={`group text-left md:px-8 ${i > 0 ? "md:border-l md:border-slate-200" : "md:pl-0"}`}>
-              <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "#f4ece2", color: TAN }}>
-                <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
-                  <path d={valueIcons[i]} strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <div className={`${serif} mt-6 text-xl font-semibold`}>{v.t}</div>
-              <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{v.d}</p>
-              <div className={`${serif} mt-4 text-sm font-semibold italic transition group-hover:translate-x-1`} style={{ color: TAN }}>
-                {c.more} →
+          <span className="font-normal">{c.hero.title[1]}</span>
+        </h1>
+        <span className="mx-auto mt-7 block h-px w-56" style={{ background: "#d9bd94" }} />
+        <p className={`${serif} mt-7 text-lg font-semibold text-white sm:text-xl`}>{c.hero.sub}</p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Pill large onClick={() => go("contact")}>
+            {c.bookCta}
+          </Pill>
+          <Pill large outline onClick={() => go("services")}>
+            {c.seeServices}
+          </Pill>
+        </div>
+      </div>
+      <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] tracking-[0.3em] text-white/70 sm:flex">
+        SCROLL
+        <span className="h-10 w-px animate-pulse bg-white/60" />
+      </div>
+    </section>
+  );
+}
+
+// sejongllp.com: "Since … We are …" intro next to a photo.
+function HomeIntro({ lang, go }: SectionProps) {
+  const h = copy[lang].homeHero;
+  return (
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-2">
+      <div>
+        <Eyebrow>{h.aboutEyebrow}</Eyebrow>
+        <Title size="lg">{h.aboutTitle}</Title>
+        <p className="mt-6 text-[16px] leading-relaxed text-slate-600">{h.aboutBody}</p>
+        <div className="mt-8">
+          <Pill onClick={() => go("about")}>{h.aboutMore} →</Pill>
+        </div>
+      </div>
+      <Photo id={P.consult} className="aspect-[4/3] w-full rounded-xl" sizes="(min-width:768px) 50vw, 100vw" />
+    </section>
+  );
+}
+
+// sejongllp.com: four "Practice Areas" cards.
+function PracticeAreas({ lang, go }: SectionProps) {
+  const c = copy[lang];
+  const picks = [0, 1, 4, 5];
+  return (
+    <section style={{ background: SKY }}>
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <Eyebrow center>{c.homeHero.areasEyebrow}</Eyebrow>
+        <Title center>{c.homeHero.areasTitle}</Title>
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {picks.map((i) => (
+            <button key={i} onClick={() => go("services")} className="group overflow-hidden rounded-lg bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <Photo id={serviceImgs[i]} className="aspect-[4/3] w-full" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
+              <div className="p-6">
+                <div className={`${serif} text-xl font-semibold`}>{c.services[i].t}</div>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{c.services[i].h}</p>
+                <div className={`${serif} mt-4 text-sm font-semibold italic transition group-hover:translate-x-1`} style={{ color: TAN }}>
+                  {c.more} →
+                </div>
               </div>
             </button>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* Callback — rounded photo with overlapping form card (asnani) */}
-      <section className="mx-auto max-w-5xl px-6 py-16">
-        <div className="relative grid items-start md:grid-cols-[1fr_1.15fr]">
-          <Photo id={P.consult} className="aspect-[4/5] w-full rounded-xl md:mr-[-60px]" sizes="(min-width:768px) 45vw, 100vw" />
-          <form onSubmit={onCallback} className="relative z-10 -mt-16 rounded-xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10 md:mt-16">
-            <div className={`${serif} text-[15px] italic`} style={{ color: TAN }}>
-              {c.callback.eyebrow}
-            </div>
-            <h2 className={`${serif} mt-3 text-[28px] font-semibold leading-snug`}>
-              {c.callback.title[0]}
-              <br />
-              {c.callback.title[1]}
-            </h2>
-            <div className="mt-7 grid gap-3">
-              <input className={input} placeholder={c.callback.name} />
-              <input className={input} placeholder={c.callback.phone} type="tel" />
-              <input className={input} placeholder={c.callback.email} type="email" />
-              <button type="submit" className={`${serif} mt-3 rounded py-4 font-semibold text-white hover:opacity-90`} style={{ background: TAN }}>
-                {c.callback.submit}
-              </button>
-              <p className="text-xs text-slate-500">{sent ? c.callback.sent : c.callback.note}</p>
-            </div>
-          </form>
-        </div>
-      </section>
+function ValuesSection({ lang, go }: SectionProps) {
+  const c = copy[lang];
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-24">
+      <Eyebrow center>{c.values.eyebrow}</Eyebrow>
+      <Title center>
+        {c.values.title[0]}
+        <br />
+        {c.values.title[1]}
+      </Title>
+      <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
+        {c.values.items.map((v, i) => (
+          <button key={v.t} onClick={() => go(v.go)} className={`group text-left md:px-8 ${i > 0 ? "md:border-l md:border-slate-200" : "md:pl-0"}`}>
+            <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "#f4ece2", color: TAN }}>
+              <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
+                <path d={valueIcons[i]} strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <div className={`${serif} mt-6 text-xl font-semibold`}>{v.t}</div>
+            <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{v.d}</p>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
 
-      {/* Services breakdown — photo with overlapping text card (asnani) */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className={`${serif} border-b border-slate-200 pb-5 text-2xl font-semibold`}>{c.breakdownTitle}</h2>
-        <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
-          {c.services.map((s, i) => (
-            <div key={s.t} className="grid grid-cols-[42%_1fr] items-center">
-              <Photo id={serviceImgs[i]} className="aspect-[3/4] w-full" sizes="(min-width:768px) 22vw, 45vw" />
-              <div className="relative z-10 -ml-8 bg-white py-6 pl-6 pr-2">
-                <div className={`${serif} text-[22px] font-semibold`}>{s.t}</div>
-                <div className={`${serif} mt-3 text-[17px] text-slate-700`}>{s.h}</div>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">{s.d}</p>
-                <div className="mt-5">
-                  <Pill onClick={() => go("services")}>{c.more}</Pill>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Industries (ckpcpas.com) */}
-      <section style={{ background: SKY }}>
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <Eyebrow center>{c.industries.eyebrow}</Eyebrow>
-          <Title center>{c.industries.title}</Title>
-          <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-slate-300/60 md:grid-cols-4">
-            {c.industries.items.map((x) => (
-              <div key={x} className={`${serif} bg-white px-6 py-7 text-center text-[16px] font-semibold`}>
-                {x}
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-center text-xs text-slate-500">{c.industries.note}</p>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+function ProcessSection({ lang }: { lang: Lang }) {
+  const c = copy[lang];
+  return (
+    <section style={{ background: SKY }}>
+      <div className="mx-auto max-w-6xl px-6 py-24">
         <Eyebrow center>{c.process.eyebrow}</Eyebrow>
         <Title center>{c.process.title}</Title>
         <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
           {c.process.steps.map((s, i) => (
             <li key={s.t} className="relative text-center">
-              {i < 3 && <span className="absolute left-[calc(50%+40px)] top-8 hidden h-px w-[calc(100%-80px)] bg-slate-300 md:block" />}
-              <span className={`${serif} mx-auto flex h-16 w-16 items-center justify-center rounded-full border text-2xl`} style={{ borderColor: TAN, color: TAN }}>
+              {i < 3 && <span className="absolute left-[calc(50%+40px)] top-8 hidden h-px w-[calc(100%-80px)] bg-slate-400/50 md:block" />}
+              <span className={`${serif} mx-auto flex h-16 w-16 items-center justify-center rounded-full border bg-white text-2xl`} style={{ borderColor: TAN, color: TAN }}>
                 {i + 1}
               </span>
               <div className={`${serif} mt-5 text-lg font-semibold`}>{s.t}</div>
@@ -896,102 +940,210 @@ function Home({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
             </li>
           ))}
         </ol>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* CPA profile */}
-      <section style={{ background: INK }}>
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="relative">
-            <Photo id={P.profile} className="aspect-[4/5] w-full max-w-md rounded-xl" sizes="(min-width:1024px) 40vw, 100vw" />
-            <span className="absolute left-3 top-3 rounded bg-black/55 px-2 py-1 text-[11px] text-white">{c.profile.photoNote}</span>
-          </div>
-          <div>
-            <div className="text-[11px] font-bold tracking-[0.28em]" style={{ color: "#d9bd94" }}>
-              {c.profile.eyebrow}
-            </div>
-            <h2 className={`${serif} mt-4 text-[32px] font-semibold text-white`}>{c.profile.name}</h2>
-            <div className="mt-1 text-slate-400">{c.profile.role}</div>
-            <blockquote className={`${serif} mt-8 border-l-2 pl-6 text-xl leading-relaxed text-slate-100 sm:text-[22px]`} style={{ borderColor: TAN }}>
-              {c.profile.quote}
-            </blockquote>
-            <p className="mt-2 pl-6 text-xs text-slate-500">{c.profile.quoteNote}</p>
-            <dl className="mt-10 grid gap-x-10 gap-y-5 border-t border-white/15 pt-8 sm:grid-cols-2">
-              {c.profile.creds.map((x) => (
-                <div key={x.k}>
-                  <dt className="text-xs font-semibold tracking-widest" style={{ color: "#d9bd94" }}>
-                    {x.k}
-                  </dt>
-                  <dd className="mt-1 text-[15px] text-slate-200">{x.v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-10">
-              <Pill onClick={() => go("about")}>{c.profile.more} →</Pill>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <Eyebrow center>{c.reviews.eyebrow}</Eyebrow>
-        <Title center>{c.reviews.title}</Title>
-        <div className="mt-3 text-center text-sm text-slate-500">
-          <Stars /> <span className="ml-2">5.0 · {c.reviews.count}</span>
-        </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {c.reviews.items.map((r) => (
-            <figure key={r.a} className="flex flex-col rounded-lg border border-slate-200 p-8">
-              <Stars />
-              <blockquote className={`${serif} mt-4 flex-1 text-[16px] leading-relaxed text-slate-700`}>“{r.q}”</blockquote>
-              <figcaption className="mt-6 border-t border-slate-100 pt-5">
+function ReviewsSection({ lang }: { lang: Lang }) {
+  const c = copy[lang];
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-24">
+      <Eyebrow center>{c.reviews.eyebrow}</Eyebrow>
+      <Title center>{c.reviews.title}</Title>
+      <div className="mt-3 text-center text-sm text-slate-500">
+        <Stars /> <span className="ml-2">5.0 · {c.reviews.count}</span>
+      </div>
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {c.reviews.items.map((r) => (
+          <figure key={r.a} className="flex flex-col rounded-lg border border-slate-200 p-8">
+            <Stars />
+            <blockquote className={`${serif} mt-4 flex-1 text-[16px] leading-relaxed text-slate-700`}>“{r.q}”</blockquote>
+            <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
+              <span className={`${serif} flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white`} style={{ background: INK }}>
+                {r.a.replace(/[^A-Za-z가-힣]/g, "").slice(0, 1)}
+              </span>
+              <span>
                 <span className={`${serif} block font-semibold`}>{r.a}</span>
-                <span className="block text-xs text-slate-500">{r.r}</span>
-              </figcaption>
-            </figure>
+                <span className="block text-xs text-slate-500">{r.r} · Google</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-6 text-center text-[11px] text-slate-400">{c.trust.reviewsNote}</p>
+    </section>
+  );
+}
+
+function CallbackSection({ lang }: { lang: Lang }) {
+  const c = copy[lang];
+  const [sent, setSent] = useState(false);
+  const onCallback = (e: FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+  };
+  const input = "w-full rounded border border-slate-300 px-4 py-3.5 text-[15px] outline-none focus:border-[#b08d62]";
+  return (
+    <section className="mx-auto max-w-5xl px-6 py-20">
+      <div className="relative grid items-start md:grid-cols-[1fr_1.15fr]">
+        <Photo id={P.meeting} className="aspect-[4/5] w-full rounded-xl md:mr-[-60px]" sizes="(min-width:768px) 45vw, 100vw" />
+        <form onSubmit={onCallback} className="relative z-10 -mt-16 rounded-xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10 md:mt-16">
+          <div className={`${serif} text-[15px] italic`} style={{ color: TAN }}>
+            {c.callback.eyebrow}
+          </div>
+          <h2 className={`${serif} mt-3 text-[28px] font-semibold leading-snug`}>
+            {c.callback.title[0]}
+            <br />
+            {c.callback.title[1]}
+          </h2>
+          <div className="mt-7 grid gap-3">
+            <input className={input} placeholder={c.callback.name} />
+            <input className={input} placeholder={c.callback.phone} type="tel" />
+            <input className={input} placeholder={c.callback.email} type="email" />
+            <button type="submit" className={`${serif} mt-3 rounded py-4 font-semibold text-white hover:opacity-90`} style={{ background: TAN }}>
+              {c.callback.submit}
+            </button>
+            <p className="text-xs text-slate-500">{sent ? c.callback.sent : c.callback.note}</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function IndustriesSection({ lang }: { lang: Lang }) {
+  const c = copy[lang];
+  return (
+    <section style={{ background: SKY }}>
+      <div className="mx-auto max-w-6xl px-6 py-20">
+        <Eyebrow center>{c.industries.eyebrow}</Eyebrow>
+        <Title center>{c.industries.title}</Title>
+        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-slate-300/60 md:grid-cols-4">
+          {c.industries.items.map((x) => (
+            <div key={x} className={`${serif} bg-white px-6 py-7 text-center text-[16px] font-semibold`}>
+              {x}
+            </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* Deadlines */}
-      <section style={{ background: "#f7f4ef" }}>
-        <div className="mx-auto max-w-3xl px-6 py-20">
-          <Eyebrow center>{c.deadlines.eyebrow}</Eyebrow>
-          <Title center>{c.deadlines.title}</Title>
-          <div className="mt-10">
-            <Deadlines lang={lang} />
+function BlogSection({ lang }: { lang: Lang }) {
+  const c = copy[lang];
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-24">
+      <p className={`${serif} text-center text-[15px]`}>{c.blog.eyebrow}</p>
+      <h2 className={`${serif} mt-3 text-center text-3xl font-semibold`}>{c.blog.title}</h2>
+      <p className="mt-4 text-center text-sm text-slate-600">{c.blog.body}</p>
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {c.blog.items.map((b) => (
+          <article key={b.t} className="p-4 text-white" style={{ background: TAN }}>
+            <Photo id={b.img} className="aspect-[16/10] w-full" sizes="(min-width:768px) 30vw, 100vw" />
+            <div className={`${serif} px-1 pt-5 text-[17px] font-semibold leading-snug`}>{b.t}</div>
+            <div className={`${serif} px-1 pb-2 pt-4 text-sm italic`}>{c.blog.read}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// Numbers + license/membership badges, right under the hero (abccpas.com-style credibility).
+function TrustStrip({ lang }: { lang: Lang }) {
+  const t = copy[lang].trust;
+  return (
+    <section style={{ background: INK }} className="text-white">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-6 py-16 md:grid-cols-4">
+        {t.stats.map((s, i) => (
+          <div key={s.l} className={`px-4 text-center ${i > 0 ? "md:border-l md:border-white/15" : ""}`}>
+            <div className={`${serif} text-[40px] font-semibold leading-none sm:text-5xl`} style={{ color: "#d9bd94" }}>
+              {s.n}
+            </div>
+            <div className="mt-3 text-[13.5px] text-white/75">{s.l}</div>
           </div>
-          <div className="mt-6 text-center">
-            <button onClick={() => go("tax")} className={`${serif} text-sm font-semibold italic`} style={{ color: TAN }}>
-              {c.deadlines.more} →
-            </button>
-          </div>
+        ))}
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-3 px-6 py-6">
+          <span className="mr-2 text-[11px] font-bold tracking-[0.25em] text-white/50">{t.badgesTitle}</span>
+          {t.badges.map((b) => (
+            <span key={b} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-[13px] text-white/85">
+              <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="#d9bd94" strokeWidth="2.2" aria-hidden>
+                <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {b}
+            </span>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* Blog — tan cards (asnani) */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <p className={`${serif} text-center text-[15px]`}>{c.blog.eyebrow}</p>
-        <h2 className={`${serif} mt-3 text-center text-3xl font-semibold`}>{c.blog.title}</h2>
-        <p className="mt-4 text-center text-sm text-slate-600">{c.blog.body}</p>
+function CareerTimeline({ lang }: { lang: Lang }) {
+  const t = copy[lang].trust;
+  return (
+    <section className="mx-auto max-w-4xl px-6 py-24">
+      <Eyebrow center>{t.timelineEyebrow}</Eyebrow>
+      <Title center>{t.timelineTitle}</Title>
+      <ol className="relative mt-14 border-l pl-8 sm:ml-24" style={{ borderColor: "#e3d5c2" }}>
+        {t.timeline.map((x) => (
+          <li key={x.y} className="relative pb-10 last:pb-0">
+            <span className="absolute -left-[39px] top-1.5 h-3.5 w-3.5 rounded-full border-2 bg-white" style={{ borderColor: TAN }} />
+            <span className={`${serif} text-lg font-semibold sm:absolute sm:-left-[132px] sm:top-0 sm:w-20 sm:text-right`} style={{ color: TAN }}>
+              {x.y}
+            </span>
+            <p className="mt-1 text-[16px] leading-relaxed text-slate-700 sm:mt-0">{x.t}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function CommunitySection({ lang }: { lang: Lang }) {
+  const t = copy[lang].trust;
+  return (
+    <section style={{ background: SKY }}>
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <Eyebrow center>{t.activitiesEyebrow}</Eyebrow>
+        <Title center>{t.activitiesTitle}</Title>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {c.blog.items.map((b) => (
-            <button key={b.t} onClick={() => go("tax")} className="p-4 text-left text-white transition hover:brightness-105" style={{ background: TAN }}>
-              <Photo id={b.img} className="aspect-[16/10] w-full" sizes="(min-width:768px) 30vw, 100vw" />
-              <div className={`${serif} px-1 pt-5 text-[17px] font-semibold leading-snug`}>{b.t}</div>
-              <div className={`${serif} px-1 pb-2 pt-4 text-sm italic`}>{c.blog.read}</div>
-            </button>
+          {t.activities.map((a, i) => (
+            <div key={a.t} className="rounded-lg bg-white p-8 shadow-sm">
+              <div className={`${serif} text-sm font-semibold`} style={{ color: TAN }}>
+                0{i + 1}
+              </div>
+              <div className={`${serif} mt-3 text-xl font-semibold`}>{a.t}</div>
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{a.d}</p>
+            </div>
           ))}
         </div>
-        <p className="mt-4 text-center text-xs text-slate-500">{c.blog.note}</p>
-      </section>
+      </div>
+    </section>
+  );
+}
 
+/* ---------- pages ---------- */
+
+// Home stays short: full-screen video, trust numbers, a short intro, four practice areas, reviews, closing CTA.
+function Home({ lang, go }: SectionProps) {
+  return (
+    <>
+      <VideoHero lang={lang} go={go} />
+      <TrustStrip lang={lang} />
+      <HomeIntro lang={lang} go={go} />
+      <PracticeAreas lang={lang} go={go} />
+      <ReviewsSection lang={lang} />
       <ClosingCta lang={lang} go={go} />
     </>
   );
 }
 
-function About({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
+function About({ lang, go }: SectionProps) {
   const c = copy[lang];
   const a = c.about;
   return (
@@ -1000,12 +1152,14 @@ function About({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
       <section className="mx-auto grid max-w-6xl gap-14 px-6 py-24 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="relative">
           <Photo id={P.profile} className="aspect-[4/5] w-full rounded-xl" sizes="(min-width:1024px) 40vw, 100vw" />
-          <span className="absolute left-3 top-3 rounded bg-black/55 px-2 py-1 text-[11px] text-white">{c.profile.photoNote}</span>
         </div>
         <div>
           <Eyebrow>{c.profile.eyebrow}</Eyebrow>
           <Title>{c.profile.name}</Title>
           <div className="mt-1 text-slate-500">{c.profile.role}</div>
+          <blockquote className={`${serif} mt-8 border-l-2 pl-6 text-xl leading-relaxed`} style={{ borderColor: TAN }}>
+            {c.profile.quote}
+          </blockquote>
           <h3 className={`${serif} mt-10 text-lg font-semibold`}>{a.bioTitle}</h3>
           {a.bio.map((p) => (
             <p key={p} className="mt-4 text-[16px] leading-relaxed text-slate-600">
@@ -1023,32 +1177,20 @@ function About({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
           </dl>
         </div>
       </section>
-      <section style={{ background: SKY }}>
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <Eyebrow center>{c.values.eyebrow}</Eyebrow>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {c.values.items.map((v, i) => (
-              <div key={v.t} className="rounded-lg bg-white p-8">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "#f4ece2", color: TAN }}>
-                  <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
-                    <path d={valueIcons[i]} strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <div className={`${serif} mt-5 text-xl font-semibold`}>{v.t}</div>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{v.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <TrustStrip lang={lang} />
+      <CareerTimeline lang={lang} />
+      <CommunitySection lang={lang} />
+      <ValuesSection lang={lang} go={go} />
+      <ProcessSection lang={lang} />
+      <ReviewsSection lang={lang} />
+      <section className="mx-auto max-w-6xl px-6 pb-24">
         <Eyebrow>OFFICE</Eyebrow>
         <Title>{a.officeTitle}</Title>
         <p className="mt-4 text-[15px] text-slate-600">{a.officeBody}</p>
         <div className="mt-10 grid gap-4 md:grid-cols-[2fr_1fr]">
           <Photo id={P.office2} className="aspect-[16/10] w-full rounded-lg md:aspect-auto md:h-full" sizes="(min-width:768px) 66vw, 100vw" />
           <div className="grid gap-4">
-            <Photo id={P.meeting} className="aspect-[16/10] w-full rounded-lg" sizes="(min-width:768px) 33vw, 100vw" />
+            <Photo id={P.consult} className="aspect-[16/10] w-full rounded-lg" sizes="(min-width:768px) 33vw, 100vw" />
             <Photo id={P.handshake} className="aspect-[16/10] w-full rounded-lg" sizes="(min-width:768px) 33vw, 100vw" />
           </div>
         </div>
@@ -1058,12 +1200,24 @@ function About({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
   );
 }
 
-function Services({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
+function Services({ lang, go }: SectionProps) {
   const c = copy[lang];
   const s = c.servicesPage;
   return (
     <>
       <PageHero title={s.title} lead={s.lead} photo={P.analytics} />
+      <section className="mx-auto max-w-6xl px-6 pt-24">
+        <Eyebrow center>{c.intro.eyebrow}</Eyebrow>
+        <Title center>{c.intro.title}</Title>
+        <ul className="mx-auto mt-10 grid max-w-2xl gap-3 sm:grid-cols-2">
+          {c.intro.points.map((p) => (
+            <li key={p} className="flex items-start gap-3 text-[15px] text-slate-700">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45" style={{ background: TAN }} />
+              {p}
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="mx-auto max-w-6xl space-y-24 px-6 py-24">
         {c.services.map((svc, i) => (
           <div key={svc.t} className="relative grid items-center md:grid-cols-2">
@@ -1092,26 +1246,14 @@ function Services({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
           </div>
         ))}
       </section>
-      <section style={{ background: SKY }}>
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <Eyebrow center>{c.industries.eyebrow}</Eyebrow>
-          <Title center>{c.industries.title}</Title>
-          <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-slate-300/60 md:grid-cols-4">
-            {c.industries.items.map((x) => (
-              <div key={x} className={`${serif} bg-white px-6 py-7 text-center text-[16px] font-semibold`}>
-                {x}
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-center text-xs text-slate-500">{c.industries.note}</p>
-        </div>
-      </section>
+      <IndustriesSection lang={lang} />
+      <CallbackSection lang={lang} />
       <ClosingCta lang={lang} go={go} />
     </>
   );
 }
 
-function Tax({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
+function Tax({ lang, go }: SectionProps) {
   const c = copy[lang];
   const t = c.tax;
   return (
@@ -1159,19 +1301,7 @@ function Tax({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <p className={`${serif} text-center text-[15px]`}>{c.blog.eyebrow}</p>
-        <h2 className={`${serif} mt-3 text-center text-3xl font-semibold`}>{c.blog.title}</h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {c.blog.items.map((b) => (
-            <article key={b.t} className="p-4 text-white" style={{ background: TAN }}>
-              <Photo id={b.img} className="aspect-[16/10] w-full" sizes="(min-width:768px) 30vw, 100vw" />
-              <div className={`${serif} px-1 pb-2 pt-5 text-[17px] font-semibold leading-snug`}>{b.t}</div>
-            </article>
-          ))}
-        </div>
-        <p className="mt-4 text-center text-xs text-slate-500">{c.blog.note}</p>
-      </section>
+      <BlogSection lang={lang} />
       <ClosingCta lang={lang} go={go} />
     </>
   );

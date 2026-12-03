@@ -78,7 +78,7 @@ export default function YohanKimCpaProposal({ token, greet }: { token: string; g
           >
             홈페이지 시안 보기 →
           </Link>
-          <p className="mt-3 text-sm text-slate-400">시안의 사진·후기·경력은 예시이며, 회계사님 자료로 바꿔 드립니다.</p>
+          <p className="mt-3 text-sm text-slate-400">시안의 사진·경력·수치·후기는 예시이며, 회계사님 자료로 바꿔 드립니다.</p>
         </div>
       </section>
 
