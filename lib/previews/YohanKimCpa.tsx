@@ -19,7 +19,7 @@ const serifFont = Noto_Serif_KR({ weight: ["400", "600", "700"], subsets: ["lati
 const serif = serifFont.className;
 
 type Lang = "ko" | "en";
-type Page = "home" | "about" | "services" | "tax" | "contact";
+type Page = "home" | "about" | "services" | "tax" | "contact" | "upload";
 
 const PHONE = "(213) 900-1056";
 const PHONE_HREF = "tel:+12139001056";
@@ -68,6 +68,7 @@ const copy = {
     hero: {
       title: ["김요한 공인회계사 세무 · 회계", "Los Angeles Koreatown"],
       sub: "개인 · 소상공인 · 한인 사업자를 위한 공인회계사",
+      promise: ["담당자가 바뀌지 않습니다.", "16년 경력 공인회계사가 처음부터 끝까지 직접 맡습니다."],
       body: "LA 윌셔에서 한인 개인과 사업자의 세금을 줄이고, 장부를 바로 세우고, IRS 문제를 해결해 드립니다.",
     },
     intro: {
@@ -104,6 +105,7 @@ const copy = {
       aboutEyebrow: "ABOUT US · SINCE 2010",
       aboutTitle: "LA 코리아타운의 공인회계사, 김요한입니다",
       aboutBody: "2010년부터 윌셔 블러바드 사무실에서 한인 개인과 사업자의 세금 신고, 회계, 세무 대응을 돕고 있습니다. 첫 상담부터 신고 마무리까지 회계사가 직접 담당하며, 한국어와 영어로 쉽게 설명드립니다.",
+      aboutBodyShort: "2010년부터 윌셔 사무실에서 한인 개인·사업자의 세금과 회계를 돕고 있습니다. 회계사가 처음부터 끝까지 직접 담당합니다.",
       aboutMore: "회계사 소개",
       areasEyebrow: "PRACTICE AREAS",
       areasTitle: "주요 업무",
@@ -203,7 +205,7 @@ const copy = {
       read: "읽어 보기",
     },
     deadlines: { eyebrow: "TAX CALENDAR", title: "다가오는 세금 마감일", more: "전체 세금 달력 보기" },
-    cta: { eyebrow: "LET'S START TOGETHER", title: "함께 시작하세요", body: "세금 문제, 혼자 고민하지 마세요. 첫 상담은 무료입니다." },
+    cta: { eyebrow: "LET'S START TOGETHER", title: "함께 시작하세요", body: "담당자가 바뀌지 않습니다. 첫 상담부터 신고까지 김요한 회계사가 직접 맡습니다. 첫 상담은 무료입니다." },
     office: { title: "사무실 안내", hours: "영업시간", hoursV: "월–금 9:00–18:00 · 2–4월 토요일 예약 상담" },
     footer: {
       about: "LA 코리아타운 윌셔에 있는 공인회계사 사무실입니다. 한인 개인과 사업자의 세금 신고, 회계, 세무 대응을 한국어와 영어로 돕습니다.",
@@ -240,10 +242,46 @@ const copy = {
     },
     tax: {
       title: "세금 정보",
-      lead: "2027년 신고 시즌 주요 마감일과 준비 서류, 자주 묻는 질문입니다.",
+      lead: "개인 · 사업자 · 한국 관련 세무 자료와 2027년 마감일, 자주 묻는 질문입니다.",
       note: "일반적인 연방 마감일 기준입니다. 개인 상황에 따라 달라질 수 있으니 상담으로 확인하세요.",
       checklistTitle: "개인 세금 보고 준비 서류",
       checklist: ["신분증과 SSN / ITIN", "W-2, 1099 소득 자료", "전년도 세금 신고서", "모기지 이자(1098)·재산세 자료", "학자금·의료비·기부금 영수증", "해외 계좌가 있으면 연중 최고 잔액"],
+      resEyebrow: "TAX RESOURCES",
+      resTitle: "주제별 세무 자료",
+      checklistLabel: "준비 서류",
+      guideLabel: "꼭 알아 둘 내용",
+      cats: [
+        {
+          k: "개인 세금",
+          intro: "직장인 · 프리랜서 · 은퇴자의 연방 · 캘리포니아 소득세",
+          checklist: ["신분증과 SSN / ITIN", "W-2, 1099 소득 자료", "전년도 세금 신고서", "모기지 이자(1098) · 재산세 자료", "학자금 · 의료비 · 기부금 영수증", "자녀 · 부양가족 정보"],
+          guides: [
+            { t: "환급을 늘리는 공제 항목 정리", d: "표준공제와 항목별 공제, 자녀 세액공제, 은퇴 계좌 납입 공제를 비교합니다." },
+            { t: "1099 프리랜서의 예정세금", d: "분기마다 내야 하는 예정세금과 가산세를 피하는 방법입니다." },
+            { t: "캘리포니아 주 세금에서 놓치기 쉬운 것", d: "임차인 공제, 주 정부 자녀 공제 등 연방과 다른 항목들입니다." },
+          ],
+        },
+        {
+          k: "사업자 세금",
+          intro: "개인사업자 · LLC · S-Corp · 법인의 세금과 장부",
+          checklist: ["연간 손익 자료 또는 장부", "사업용 은행 · 카드 명세서", "급여 기록과 940 · 941 신고서", "1099 지급 내역", "차량 · 장비 구입 자료", "판매세 신고 내역"],
+          guides: [
+            { t: "LLC와 S-Corp, 무엇이 유리할까", d: "순이익 규모에 따라 달라지는 자영업세 절감 효과를 계산해 봅니다." },
+            { t: "S-Corp 대표 급여는 얼마가 적정한가", d: "IRS가 보는 '적정 급여' 기준과 실무에서 정하는 방법입니다." },
+            { t: "1월 말까지 끝내야 할 1099 발급", d: "외주 · 임대료 지급분 1099-NEC · MISC 발급 대상과 마감입니다." },
+          ],
+        },
+        {
+          k: "한국 관련 세무",
+          intro: "한국에 계좌 · 소득 · 재산이 있는 분을 위한 미국 세무",
+          checklist: ["한국 계좌별 연중 최고 잔액", "한국 소득 (근로 · 임대 · 이자) 자료", "한국 부동산 보유 · 매각 자료", "한국에서 낸 세금 납부 증명", "한국 보험 · 연금 상품 자료", "증여 · 상속 관련 서류"],
+          guides: [
+            { t: "FBAR 신고, 누가 해야 하나", d: "해외 계좌 잔액 합계가 연중 한 번이라도 $10,000을 넘으면 신고 대상입니다." },
+            { t: "FATCA (Form 8938)와 FBAR의 차이", d: "기준 금액과 신고 방법이 달라 두 가지를 모두 해야 할 수 있습니다." },
+            { t: "한국 부동산을 팔거나 물려받을 때", d: "미국 양도소득세, 외국납부세액공제, Form 3520 신고를 확인합니다." },
+          ],
+        },
+      ],
       faqTitle: "자주 묻는 질문",
       faq: [
         { q: "상담 비용이 있나요?", a: "첫 상담(30분)은 무료입니다. 상황을 듣고 필요한 업무와 예상 비용을 먼저 안내해 드립니다." },
@@ -251,6 +289,30 @@ const copy = {
         { q: "마감일을 넘기면 어떻게 되나요?", a: "가산세와 이자가 붙을 수 있어, 늦었더라도 빨리 상담하시는 것이 좋습니다." },
         { q: "한국에 있는 계좌도 신고해야 하나요?", a: "해외 계좌 잔액 합계가 일정 금액을 넘으면 FBAR 신고 대상이 될 수 있습니다. 상담으로 확인하세요." },
       ],
+    },
+    upload: {
+      title: "고객 자료 업로드",
+      lead: "세금 서류는 이메일 대신 암호화된 보안 링크로 보내 주세요.",
+      stepsTitle: "자료 보내는 방법",
+      steps: [
+        { t: "보안 링크 받기", d: "상담 후 고객님 전용 업로드 링크를 문자나 이메일로 보내 드립니다." },
+        { t: "서류 올리기", d: "휴대폰으로 찍은 사진이나 PDF를 연도와 종류를 골라 올리시면 됩니다." },
+        { t: "접수 확인", d: "회계사가 직접 확인하고, 빠진 서류가 있으면 1영업일 안에 연락드립니다." },
+      ],
+      boxTitle: "서류 올리기",
+      name: "성함",
+      year: "세금 연도",
+      years: ["2026년 (2027년 신고)", "2025년", "2024년 이전"],
+      kind: "서류 종류",
+      kinds: ["W-2 · 1099 소득 자료", "공제 영수증", "사업 장부 · 은행 명세서", "IRS · FTB 통지서", "한국 계좌 · 소득 자료", "기타"],
+      drop: "여기에 파일을 끌어다 놓거나 눌러서 선택하세요",
+      dropSub: "PDF · JPG · PNG · 엑셀, 파일당 최대 50MB",
+      submit: "업로드",
+      sent: "시안이라 실제로 올라가지는 않습니다. 실제 홈페이지에서는 암호화된 보안 파일 공유 서비스로 연결됩니다.",
+      securityTitle: "고객 정보 보호",
+      security: ["전송과 보관 모두 암호화됩니다", "SSN이 적힌 서류는 일반 이메일로 보내지 마세요", "신고가 끝난 서류는 보관 기간 후 안전하게 폐기합니다"],
+      checklistTitle: "올해 준비하실 서류",
+      checklistMore: "주제별 준비 서류 보기",
     },
     contact: {
       title: "상담 예약",
@@ -283,6 +345,7 @@ const copy = {
     hero: {
       title: ["Yohan Kim CPA Tax & Accounting", "Los Angeles Koreatown"],
       sub: "For Individuals, Small Businesses & Korean-American Owners",
+      promise: ["No hand-offs.", "A CPA with 16+ years of experience handles your case, start to finish."],
       body: "From our Wilshire office, we help Los Angeles individuals and businesses lower their taxes, keep clean books and resolve IRS issues.",
     },
     intro: {
@@ -319,6 +382,7 @@ const copy = {
       aboutEyebrow: "ABOUT US · SINCE 2010",
       aboutTitle: "Your Koreatown CPA, Yohan Kim",
       aboutBody: "Since 2010, from our office on Wilshire Blvd, we have helped individuals and businesses with tax filing, accounting and IRS matters. Your CPA handles your case personally, start to finish, and explains everything clearly in English or Korean.",
+      aboutBodyShort: "Since 2010 on Wilshire Blvd, helping individuals and businesses with tax and accounting, handled personally by your CPA.",
       aboutMore: "About Yohan Kim",
       areasEyebrow: "PRACTICE AREAS",
       areasTitle: "Practice areas",
@@ -418,7 +482,7 @@ const copy = {
       read: "Read blog",
     },
     deadlines: { eyebrow: "TAX CALENDAR", title: "Upcoming tax deadlines", more: "See the full tax calendar" },
-    cta: { eyebrow: "LET'S START TOGETHER", title: "Let's start together", body: "Don't figure out taxes alone. Your first consultation is free." },
+    cta: { eyebrow: "LET'S START TOGETHER", title: "Let's start together", body: "No hand-offs — Yohan Kim handles your case personally, from the first call to the final filing. Your first consultation is free." },
     office: { title: "Our Office", hours: "Office hours", hoursV: "Mon–Fri 9:00–6:00 · Saturdays Feb–Apr by appointment" },
     footer: {
       about: "A CPA office on Wilshire Blvd in Koreatown, helping individuals and businesses with tax, accounting and IRS matters in English and Korean.",
@@ -455,10 +519,46 @@ const copy = {
     },
     tax: {
       title: "Tax Resources",
-      lead: "Key 2027 deadlines, a document checklist and answers to common questions.",
+      lead: "Individual, business and Korea-related tax resources, 2027 deadlines and common questions.",
       note: "General federal deadlines. Your situation may differ — please confirm with us.",
       checklistTitle: "Individual return checklist",
       checklist: ["Photo ID and SSN / ITIN", "W-2 and 1099 forms", "Last year's tax return", "Mortgage interest (1098) and property tax", "Tuition, medical and donation receipts", "Highest yearly balance of any foreign accounts"],
+      resEyebrow: "TAX RESOURCES",
+      resTitle: "Resources by topic",
+      checklistLabel: "What to bring",
+      guideLabel: "Good to know",
+      cats: [
+        {
+          k: "Individual",
+          intro: "Federal and California income tax for employees, contractors and retirees",
+          checklist: ["Photo ID and SSN / ITIN", "W-2 and 1099 forms", "Last year's tax return", "Mortgage interest (1098) and property tax", "Tuition, medical and donation receipts", "Children and dependents' details"],
+          guides: [
+            { t: "Deductions that increase your refund", d: "Standard vs. itemized, child tax credit and retirement contributions compared." },
+            { t: "Estimated taxes for 1099 earners", d: "Quarterly payments and how to avoid underpayment penalties." },
+            { t: "California items people often miss", d: "Renter's credit, state child credits and other differences from federal." },
+          ],
+        },
+        {
+          k: "Business",
+          intro: "Tax and books for sole proprietors, LLCs, S-Corps and corporations",
+          checklist: ["Annual P&L or books", "Business bank and card statements", "Payroll records and 940/941 filings", "1099 payments made", "Vehicle and equipment purchases", "Sales tax filings"],
+          guides: [
+            { t: "LLC or S-Corp: which saves more?", d: "How self-employment tax savings change with your net profit." },
+            { t: "What's a reasonable S-Corp salary?", d: "How the IRS looks at owner pay, and how to set it in practice." },
+            { t: "1099s due by January 31", d: "Who needs a 1099-NEC or MISC for contractor and rent payments." },
+          ],
+        },
+        {
+          k: "Korea-Related",
+          intro: "U.S. tax for accounts, income or property in Korea",
+          checklist: ["Highest yearly balance of each Korean account", "Korean income (wages, rent, interest)", "Korean property ownership or sale records", "Proof of taxes paid in Korea", "Korean insurance and pension products", "Gift or inheritance documents"],
+          guides: [
+            { t: "Who has to file an FBAR?", d: "Anyone whose foreign accounts total more than $10,000 at any point in the year." },
+            { t: "FATCA (Form 8938) vs. FBAR", d: "Different thresholds and filing methods; you may need both." },
+            { t: "Selling or inheriting property in Korea", d: "U.S. capital gains, foreign tax credit and Form 3520 reporting." },
+          ],
+        },
+      ],
       faqTitle: "Frequently asked questions",
       faq: [
         { q: "Is there a consultation fee?", a: "Your first 30-minute consultation is free. We listen first, then explain the work needed and the expected fee." },
@@ -466,6 +566,30 @@ const copy = {
         { q: "What if I miss a deadline?", a: "Penalties and interest can apply, so reach out as soon as possible." },
         { q: "Do I need to report accounts in Korea?", a: "If your foreign account balances exceed a threshold, you may need to file an FBAR. Ask us." },
       ],
+    },
+    upload: {
+      title: "Upload Documents",
+      lead: "Please send tax documents through an encrypted, secure link, not regular email.",
+      stepsTitle: "How to send your documents",
+      steps: [
+        { t: "Get your secure link", d: "After your consultation, we text or email you a private upload link." },
+        { t: "Upload", d: "Upload phone photos or PDFs and tag them by tax year and type." },
+        { t: "We confirm", d: "Your CPA reviews them and contacts you within one business day if anything is missing." },
+      ],
+      boxTitle: "Upload files",
+      name: "Your name",
+      year: "Tax year",
+      years: ["2026 (filed in 2027)", "2025", "2024 or earlier"],
+      kind: "Document type",
+      kinds: ["W-2 / 1099 income", "Deduction receipts", "Business books / bank statements", "IRS / FTB notice", "Korean accounts / income", "Other"],
+      drop: "Drag files here or click to choose",
+      dropSub: "PDF, JPG, PNG, Excel · up to 50MB each",
+      submit: "Upload",
+      sent: "This mockup doesn't upload files. The live site connects to an encrypted file-sharing service.",
+      securityTitle: "How we protect your data",
+      security: ["Encrypted in transit and at rest", "Please don't email documents showing your SSN", "Documents are securely destroyed after the retention period"],
+      checklistTitle: "Documents to gather this year",
+      checklistMore: "See checklists by topic",
     },
     contact: {
       title: "Book a Consultation",
@@ -524,10 +648,10 @@ export default function YohanKimCpa() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const pages: Page[] = ["home", "about", "services", "tax", "contact"];
+  const pages = ["home", "about", "services", "tax", "contact"] as const;
 
   return (
-    <div className="min-h-screen break-keep bg-white pb-16 font-sans sm:pb-0" style={{ color: INK }}>
+    <div className="min-h-screen break-keep bg-white font-sans" style={{ color: INK }}>
       {/* Utility bar */}
       <div className="hidden text-[13px] text-slate-300 md:block" style={{ background: INK }}>
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
@@ -544,7 +668,7 @@ export default function YohanKimCpa() {
           </div>
           <div className="flex items-center gap-5">
             <span>{c.util.hours}</span>
-            <button onClick={() => go("contact")} className="font-semibold text-white hover:underline">
+            <button onClick={() => go("upload")} className="font-semibold text-white hover:underline">
               {c.util.portal} →
             </button>
           </div>
@@ -590,6 +714,9 @@ export default function YohanKimCpa() {
                 {c.nav[p]}
               </button>
             ))}
+            <button onClick={() => go("upload")} className={`${serif} block w-full py-3 text-left text-base`} style={{ color: TAN }}>
+              {c.util.portal} →
+            </button>
           </div>
         )}
       </header>
@@ -599,11 +726,12 @@ export default function YohanKimCpa() {
       {page === "services" && <Services lang={lang} go={go} />}
       {page === "tax" && <Tax lang={lang} go={go} />}
       {page === "contact" && <Contact lang={lang} />}
+      {page === "upload" && <Upload lang={lang} go={go} />}
 
       <Footer lang={lang} go={go} />
 
       {/* Mobile sticky action bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-slate-200 bg-white sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
         <a href={PHONE_HREF} className="py-3.5 text-center text-[15px] font-semibold">
           {c.callCta}
         </a>
@@ -737,6 +865,39 @@ function Stars() {
   );
 }
 
+// Mobile: one horizontal, snap-scrolling row with dots. md and up: the grid given in `desk`.
+function Swipe({ items, desk }: { items: ReactNode[]; desk: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [idx, setIdx] = useState(0);
+  const onScroll = () => {
+    const el = ref.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    setIdx(atEnd ? items.length - 1 : Math.round(el.scrollLeft / (first.offsetWidth + 16)));
+  };
+  return (
+    <>
+      <div
+        ref={ref}
+        onScroll={onScroll}
+        className={`-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden ${desk}`}
+      >
+        {items.map((it, i) => (
+          <div key={i} className="w-[84%] shrink-0 snap-start md:w-auto">
+            {it}
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 flex justify-center gap-1.5 md:hidden" aria-hidden>
+        {items.map((_, i) => (
+          <span key={i} className="h-1.5 rounded-full transition-all" style={{ width: i === idx ? 18 : 6, background: i === idx ? TAN : "#cbd5e1" }} />
+        ))}
+      </div>
+    </>
+  );
+}
+
 // ckpcpas.com-style closing call to action, plus a sejongllp.com-style office block.
 function ClosingCta({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
   const c = copy[lang];
@@ -744,13 +905,13 @@ function ClosingCta({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
     <section className="relative">
       <Photo id={P.hollywood} className="absolute inset-0" />
       <div className="absolute inset-0" style={{ background: "rgba(20,28,48,.78)" }} />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-[1.3fr_1fr]">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <div className="text-[11px] font-bold tracking-[0.28em]" style={{ color: "#d9bd94" }}>
             {c.cta.eyebrow}
           </div>
           <h2 className={`${serif} mt-4 text-[34px] font-semibold text-white sm:text-[44px]`}>{c.cta.title}</h2>
-          <p className="mt-4 text-lg text-slate-200">{c.cta.body}</p>
+          <p className="mt-4 hidden text-lg text-slate-200 sm:block">{c.cta.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Pill large onClick={() => go("contact")}>
               {c.bookCta}
@@ -760,7 +921,7 @@ function ClosingCta({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
             </a>
           </div>
         </div>
-        <div className="rounded-lg bg-white/95 p-8">
+        <div className="hidden rounded-lg bg-white/95 p-8 sm:block">
           <div className={`${serif} text-xl font-semibold`}>{c.office.title}</div>
           <dl className="mt-5 space-y-4 text-[15px]">
             <div>
@@ -795,8 +956,9 @@ function ClosingCta({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
 type SectionProps = { lang: Lang; go: (p: Page) => void };
 
 // Full-screen hero with a looping background video (sejongllp.com-style first screen).
-// Video: Mixkit #4067, downtown Los Angeles at dusk with light trails (Mixkit License, free use).
-const HERO_VIDEO = "https://assets.mixkit.co/videos/4067/4067-720.mp4";
+// Video: Mixkit #47416, accountant in a suit working with a calculator and financial charts (Mixkit License, free use).
+const HERO_VIDEO = "https://assets.mixkit.co/videos/47416/47416-720.mp4";
+const HERO_POSTER = "https://assets.mixkit.co/videos/47416/47416-thumb-720-0.jpg";
 
 function VideoHero({ lang, go }: SectionProps) {
   const c = copy[lang];
@@ -813,7 +975,7 @@ function VideoHero({ lang, go }: SectionProps) {
         ref={ref}
         className="absolute inset-0 h-full w-full object-cover"
         src={HERO_VIDEO}
-        poster={img(P.la, 1920)}
+        poster={HERO_POSTER}
         autoPlay
         muted
         loop
@@ -830,7 +992,11 @@ function VideoHero({ lang, go }: SectionProps) {
           <span className="font-normal">{c.hero.title[1]}</span>
         </h1>
         <span className="mx-auto mt-7 block h-px w-56" style={{ background: "#d9bd94" }} />
-        <p className={`${serif} mt-7 text-lg font-semibold text-white sm:text-xl`}>{c.hero.sub}</p>
+        <p className={`${serif} mt-7 text-lg font-semibold text-white sm:text-xl`}>
+          {c.hero.promise[0]}
+          <br className="sm:hidden" /> {c.hero.promise[1]}
+        </p>
+        <p className="mt-3 hidden text-sm tracking-wide text-white/70 sm:block">{c.hero.sub}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Pill large onClick={() => go("contact")}>
             {c.bookCta}
@@ -852,11 +1018,12 @@ function VideoHero({ lang, go }: SectionProps) {
 function HomeIntro({ lang, go }: SectionProps) {
   const h = copy[lang].homeHero;
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-2">
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 sm:py-24 md:grid-cols-2 md:gap-12">
       <div>
         <Eyebrow>{h.aboutEyebrow}</Eyebrow>
         <Title size="lg">{h.aboutTitle}</Title>
-        <p className="mt-6 text-[16px] leading-relaxed text-slate-600">{h.aboutBody}</p>
+        <p className="mt-5 text-[15px] leading-relaxed text-slate-600 sm:hidden">{h.aboutBodyShort}</p>
+        <p className="mt-6 hidden text-[16px] leading-relaxed text-slate-600 sm:block">{h.aboutBody}</p>
         <div className="mt-8">
           <Pill onClick={() => go("about")}>{h.aboutMore} →</Pill>
         </div>
@@ -872,12 +1039,14 @@ function PracticeAreas({ lang, go }: SectionProps) {
   const picks = [0, 1, 4, 5];
   return (
     <section style={{ background: SKY }}>
-      <div className="mx-auto max-w-6xl px-6 py-24">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <Eyebrow center>{c.homeHero.areasEyebrow}</Eyebrow>
         <Title center>{c.homeHero.areasTitle}</Title>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {picks.map((i) => (
-            <button key={i} onClick={() => go("services")} className="group overflow-hidden rounded-lg bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+        <div className="mt-10 sm:mt-14">
+          <Swipe
+            desk="md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-4"
+            items={picks.map((i) => (
+            <button key={i} onClick={() => go("services")} className="group h-full w-full overflow-hidden rounded-lg bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
               <Photo id={serviceImgs[i]} className="aspect-[4/3] w-full" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
               <div className="p-6">
                 <div className={`${serif} text-xl font-semibold`}>{c.services[i].t}</div>
@@ -887,7 +1056,8 @@ function PracticeAreas({ lang, go }: SectionProps) {
                 </div>
               </div>
             </button>
-          ))}
+            ))}
+          />
         </div>
       </div>
     </section>
@@ -904,9 +1074,11 @@ function ValuesSection({ lang, go }: SectionProps) {
         <br />
         {c.values.title[1]}
       </Title>
-      <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
-        {c.values.items.map((v, i) => (
-          <button key={v.t} onClick={() => go(v.go)} className={`group text-left md:px-8 ${i > 0 ? "md:border-l md:border-slate-200" : "md:pl-0"}`}>
+      <div className="mt-10 sm:mt-14">
+        <Swipe
+          desk="md:grid md:grid-cols-3 md:gap-0"
+          items={c.values.items.map((v, i) => (
+          <button key={v.t} onClick={() => go(v.go)} className={`group h-full w-full rounded-lg border border-slate-200 p-6 text-left md:rounded-none md:border-0 md:border-slate-200 md:p-0 md:px-8 ${i > 0 ? "md:border-l" : "md:pl-0"}`}>
             <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "#f4ece2", color: TAN }}>
               <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
                 <path d={valueIcons[i]} strokeLinecap="round" strokeLinejoin="round" />
@@ -915,7 +1087,8 @@ function ValuesSection({ lang, go }: SectionProps) {
             <div className={`${serif} mt-6 text-xl font-semibold`}>{v.t}</div>
             <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{v.d}</p>
           </button>
-        ))}
+          ))}
+        />
       </div>
     </section>
   );
@@ -928,18 +1101,21 @@ function ProcessSection({ lang }: { lang: Lang }) {
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Eyebrow center>{c.process.eyebrow}</Eyebrow>
         <Title center>{c.process.title}</Title>
-        <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-          {c.process.steps.map((s, i) => (
-            <li key={s.t} className="relative text-center">
+        <div className="mt-10 sm:mt-14">
+          <Swipe
+            desk="md:grid md:grid-cols-4 md:gap-6"
+            items={c.process.steps.map((s, i) => (
+            <div key={s.t} className="relative h-full rounded-lg bg-white/70 p-6 text-center md:bg-transparent md:p-0">
               {i < 3 && <span className="absolute left-[calc(50%+40px)] top-8 hidden h-px w-[calc(100%-80px)] bg-slate-400/50 md:block" />}
               <span className={`${serif} mx-auto flex h-16 w-16 items-center justify-center rounded-full border bg-white text-2xl`} style={{ borderColor: TAN, color: TAN }}>
                 {i + 1}
               </span>
               <div className={`${serif} mt-5 text-lg font-semibold`}>{s.t}</div>
               <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{s.d}</p>
-            </li>
-          ))}
-        </ol>
+            </div>
+            ))}
+          />
+        </div>
       </div>
     </section>
   );
@@ -948,15 +1124,17 @@ function ProcessSection({ lang }: { lang: Lang }) {
 function ReviewsSection({ lang }: { lang: Lang }) {
   const c = copy[lang];
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24">
+    <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <Eyebrow center>{c.reviews.eyebrow}</Eyebrow>
       <Title center>{c.reviews.title}</Title>
       <div className="mt-3 text-center text-sm text-slate-500">
         <Stars /> <span className="ml-2">5.0 · {c.reviews.count}</span>
       </div>
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {c.reviews.items.map((r) => (
-          <figure key={r.a} className="flex flex-col rounded-lg border border-slate-200 p-8">
+      <div className="mt-10 sm:mt-12">
+        <Swipe
+          desk="md:grid md:grid-cols-3 md:gap-6"
+          items={c.reviews.items.map((r) => (
+          <figure key={r.a} className="flex h-full flex-col rounded-lg border border-slate-200 p-6 sm:p-8">
             <Stars />
             <blockquote className={`${serif} mt-4 flex-1 text-[16px] leading-relaxed text-slate-700`}>“{r.q}”</blockquote>
             <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
@@ -969,7 +1147,8 @@ function ReviewsSection({ lang }: { lang: Lang }) {
               </span>
             </figcaption>
           </figure>
-        ))}
+          ))}
+        />
       </div>
       <p className="mt-6 text-center text-[11px] text-slate-400">{c.trust.reviewsNote}</p>
     </section>
@@ -1037,15 +1216,18 @@ function BlogSection({ lang }: { lang: Lang }) {
     <section className="mx-auto max-w-6xl px-6 py-24">
       <p className={`${serif} text-center text-[15px]`}>{c.blog.eyebrow}</p>
       <h2 className={`${serif} mt-3 text-center text-3xl font-semibold`}>{c.blog.title}</h2>
-      <p className="mt-4 text-center text-sm text-slate-600">{c.blog.body}</p>
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {c.blog.items.map((b) => (
-          <article key={b.t} className="p-4 text-white" style={{ background: TAN }}>
+      <p className="mt-4 hidden text-center text-sm text-slate-600 sm:block">{c.blog.body}</p>
+      <div className="mt-10 sm:mt-12">
+        <Swipe
+          desk="md:grid md:grid-cols-3 md:gap-6"
+          items={c.blog.items.map((b) => (
+          <article key={b.t} className="h-full p-4 text-white" style={{ background: TAN }}>
             <Photo id={b.img} className="aspect-[16/10] w-full" sizes="(min-width:768px) 30vw, 100vw" />
             <div className={`${serif} px-1 pt-5 text-[17px] font-semibold leading-snug`}>{b.t}</div>
             <div className={`${serif} px-1 pb-2 pt-4 text-sm italic`}>{c.blog.read}</div>
           </article>
-        ))}
+          ))}
+        />
       </div>
     </section>
   );
@@ -1056,7 +1238,7 @@ function TrustStrip({ lang }: { lang: Lang }) {
   const t = copy[lang].trust;
   return (
     <section style={{ background: INK }} className="text-white">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-6 py-16 md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-6 py-12 sm:gap-y-10 sm:py-16 md:grid-cols-4">
         {t.stats.map((s, i) => (
           <div key={s.l} className={`px-4 text-center ${i > 0 ? "md:border-l md:border-white/15" : ""}`}>
             <div className={`${serif} text-[40px] font-semibold leading-none sm:text-5xl`} style={{ color: "#d9bd94" }}>
@@ -1067,10 +1249,10 @@ function TrustStrip({ lang }: { lang: Lang }) {
         ))}
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-3 px-6 py-6">
-          <span className="mr-2 text-[11px] font-bold tracking-[0.25em] text-white/50">{t.badgesTitle}</span>
+        <div className="mx-auto flex max-w-6xl items-center gap-x-3 gap-y-3 overflow-x-auto px-6 py-5 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:py-6 [&::-webkit-scrollbar]:hidden">
+          <span className="mr-2 hidden text-[11px] font-bold tracking-[0.25em] text-white/50 sm:inline">{t.badgesTitle}</span>
           {t.badges.map((b) => (
-            <span key={b} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-[13px] text-white/85">
+            <span key={b} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/20 px-4 py-1.5 text-[13px] text-white/85">
               <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="#d9bd94" strokeWidth="2.2" aria-hidden>
                 <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -1111,16 +1293,19 @@ function CommunitySection({ lang }: { lang: Lang }) {
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Eyebrow center>{t.activitiesEyebrow}</Eyebrow>
         <Title center>{t.activitiesTitle}</Title>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {t.activities.map((a, i) => (
-            <div key={a.t} className="rounded-lg bg-white p-8 shadow-sm">
+        <div className="mt-10 sm:mt-12">
+          <Swipe
+            desk="md:grid md:grid-cols-3 md:gap-6"
+            items={t.activities.map((a, i) => (
+            <div key={a.t} className="h-full rounded-lg bg-white p-6 shadow-sm sm:p-8">
               <div className={`${serif} text-sm font-semibold`} style={{ color: TAN }}>
                 0{i + 1}
               </div>
               <div className={`${serif} mt-3 text-xl font-semibold`}>{a.t}</div>
               <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{a.d}</p>
             </div>
-          ))}
+            ))}
+          />
         </div>
       </div>
     </section>
@@ -1210,8 +1395,8 @@ function Services({ lang, go }: SectionProps) {
         <Eyebrow center>{c.intro.eyebrow}</Eyebrow>
         <Title center>{c.intro.title}</Title>
         <ul className="mx-auto mt-10 grid max-w-2xl gap-3 sm:grid-cols-2">
-          {c.intro.points.map((p) => (
-            <li key={p} className="flex items-start gap-3 text-[15px] text-slate-700">
+          {c.intro.points.map((p, i) => (
+            <li key={p} className={`${i > 3 ? "hidden sm:flex" : "flex"} items-start gap-3 text-[15px] text-slate-700`}>
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45" style={{ background: TAN }} />
               {p}
             </li>
@@ -1268,20 +1453,27 @@ function Tax({ lang, go }: SectionProps) {
           </div>
           <p className="mt-4 text-sm text-slate-500">{t.note}</p>
         </div>
-        <div className="rounded-lg p-8 sm:p-10" style={{ background: SKY }}>
-          <h2 className={`${serif} text-2xl font-semibold`}>{t.checklistTitle}</h2>
-          <ul className="mt-6 space-y-3.5">
-            {t.checklist.map((x) => (
-              <li key={x} className="flex items-start gap-3 text-[15px] text-slate-700">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] text-white" style={{ background: TAN }}>
-                  ✓
-                </span>
-                {x}
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-col justify-between rounded-lg p-8 text-white sm:p-10" style={{ background: INK }}>
+          <div>
+            <div className="text-[11px] font-bold tracking-[0.28em]" style={{ color: "#d9bd94" }}>
+              SECURE UPLOAD
+            </div>
+            <h2 className={`${serif} mt-4 text-2xl font-semibold`}>{c.upload.title}</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/75">{c.upload.lead}</p>
+            <ul className="mt-6 hidden space-y-2.5 text-[14.5px] text-white/80 sm:block">
+              {c.upload.steps.map((s, i) => (
+                <li key={s.t}>
+                  {i + 1}. {s.t} — {s.d}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-8">
+            <Pill onClick={() => go("upload")}>{c.upload.title} →</Pill>
+          </div>
         </div>
       </section>
+      <TaxResources lang={lang} />
       <section style={{ background: "#f7f4ef" }}>
         <div className="mx-auto max-w-3xl px-6 py-24">
           <Eyebrow center>FAQ</Eyebrow>
@@ -1302,6 +1494,169 @@ function Tax({ lang, go }: SectionProps) {
         </div>
       </section>
       <BlogSection lang={lang} />
+      <ClosingCta lang={lang} go={go} />
+    </>
+  );
+}
+
+function Checklist({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-6 space-y-3.5">
+      {items.map((x) => (
+        <li key={x} className="flex items-start gap-3 text-[15px] text-slate-700">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] text-white" style={{ background: TAN }}>
+            ✓
+          </span>
+          {x}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ckpcpas.com-style resources split by topic, with a dedicated Korea-related tab.
+function TaxResources({ lang }: { lang: Lang }) {
+  const t = copy[lang].tax;
+  const [tab, setTab] = useState(0);
+  const cat = t.cats[tab];
+  return (
+    <section className="border-t border-slate-200">
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <Eyebrow center>{t.resEyebrow}</Eyebrow>
+        <Title center>{t.resTitle}</Title>
+        <div className="mt-10 flex flex-wrap justify-center gap-2">
+          {t.cats.map((x, i) => (
+            <button
+              key={x.k}
+              onClick={() => setTab(i)}
+              className={`${serif} rounded-full border px-6 py-2.5 text-[15px] font-semibold transition`}
+              style={i === tab ? { background: INK, borderColor: INK, color: "#fff" } : { borderColor: "#cbd5e1", color: INK }}
+            >
+              {x.k}
+            </button>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-[15px] text-slate-600">{cat.intro}</p>
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <div className="rounded-lg p-8" style={{ background: SKY }}>
+            <h3 className={`${serif} text-xl font-semibold`}>{t.checklistLabel}</h3>
+            <Checklist items={cat.checklist} />
+          </div>
+          <div>
+            <h3 className={`${serif} text-xl font-semibold`}>{t.guideLabel}</h3>
+            <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
+              {cat.guides.map((g) => (
+                <div key={g.t} className="group flex items-start justify-between gap-6 py-5">
+                  <div>
+                    <div className={`${serif} text-[17px] font-semibold`}>{g.t}</div>
+                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-slate-600">{g.d}</p>
+                  </div>
+                  <span className="mt-1 text-lg transition group-hover:translate-x-1" style={{ color: TAN }}>
+                    →
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Upload({ lang, go }: SectionProps) {
+  const c = copy[lang];
+  const u = c.upload;
+  const [sent, setSent] = useState(false);
+  const input = "w-full rounded border border-slate-300 bg-white px-4 py-3 text-[15px] outline-none focus:border-[#b08d62]";
+  return (
+    <>
+      <PageHero title={u.title} lead={u.lead} photo={P.signing} />
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <Eyebrow center>SECURE UPLOAD</Eyebrow>
+        <Title center>{u.stepsTitle}</Title>
+        <div className="mt-10 sm:mt-12">
+          <Swipe
+            desk="md:grid md:grid-cols-3 md:gap-8"
+            items={u.steps.map((s, i) => (
+            <div key={s.t} className="h-full rounded-lg border border-slate-200 p-6 sm:p-8">
+              <span className={`${serif} flex h-12 w-12 items-center justify-center rounded-full border text-xl`} style={{ borderColor: TAN, color: TAN }}>
+                {i + 1}
+              </span>
+              <div className={`${serif} mt-5 text-lg font-semibold`}>{s.t}</div>
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{s.d}</p>
+            </div>
+            ))}
+          />
+        </div>
+      </section>
+      <section style={{ background: SKY }}>
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1.3fr_1fr]">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSent(true);
+            }}
+            className="rounded-xl bg-white p-8 shadow-sm sm:p-10"
+          >
+            <h2 className={`${serif} text-2xl font-semibold`}>{u.boxTitle}</h2>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <input className={input} placeholder={u.name} />
+              <select className={input} aria-label={u.year} defaultValue="">
+                <option value="" disabled>
+                  {u.year}
+                </option>
+                {u.years.map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+              <select className={input} aria-label={u.kind} defaultValue="">
+                <option value="" disabled>
+                  {u.kind}
+                </option>
+                {u.kinds.map((k) => (
+                  <option key={k}>{k}</option>
+                ))}
+              </select>
+            </div>
+            <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 px-6 py-12 text-center hover:border-[#b08d62]">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke={TAN} strokeWidth="1.5" aria-hidden>
+                <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className={`${serif} mt-4 text-[16px] font-semibold`}>{u.drop}</span>
+              <span className="mt-1 text-xs text-slate-500">{u.dropSub}</span>
+              <input type="file" multiple className="hidden" />
+            </label>
+            <button type="submit" className={`${serif} mt-5 w-full rounded py-4 font-semibold text-white hover:opacity-90`} style={{ background: TAN }}>
+              {u.submit}
+            </button>
+            {sent && <p className="mt-3 text-xs text-slate-500">{u.sent}</p>}
+          </form>
+          <div className="space-y-6">
+            <div className="rounded-xl p-8 text-white" style={{ background: INK }}>
+              <div className="flex items-center gap-3">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9bd94" strokeWidth="1.6" aria-hidden>
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V8a4 4 0 118 0v3" />
+                </svg>
+                <h3 className={`${serif} text-lg font-semibold`}>{u.securityTitle}</h3>
+              </div>
+              <ul className="mt-4 space-y-2.5 text-[14.5px] text-white/80">
+                {u.security.map((x) => (
+                  <li key={x}>· {x}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl bg-white p-8">
+              <h3 className={`${serif} text-lg font-semibold`}>{u.checklistTitle}</h3>
+              <Checklist items={c.tax.checklist} />
+              <button onClick={() => go("tax")} className={`${serif} mt-6 text-sm font-semibold italic`} style={{ color: TAN }}>
+                {u.checklistMore} →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
       <ClosingCta lang={lang} go={go} />
     </>
   );
@@ -1414,25 +1769,28 @@ function Contact({ lang }: { lang: Lang }) {
 function Footer({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
   const c = copy[lang];
   const f = c.footer;
+  const head = `${serif} text-[14px] font-semibold text-white sm:text-[15px]`;
+  const list = "mt-3 space-y-2 text-[13px] sm:mt-5 sm:space-y-2.5 sm:text-sm";
   return (
-    <footer style={{ background: INK }} className="text-slate-400">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
-        <div>
+    // Mobile: bottom padding equals the fixed call/book bar, so no white gap shows under the footer.
+    <footer style={{ background: INK }} className="pb-[calc(52px+env(safe-area-inset-bottom))] text-slate-400 sm:pb-0">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-6 py-10 sm:py-16 md:gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-3">
             <Logo light />
             <span>
-              <span className={`${serif} block text-[18px] font-semibold text-white`}>{c.brand}</span>
+              <span className={`${serif} block text-[17px] font-semibold text-white sm:text-[18px]`}>{c.brand}</span>
               <span className="block text-[10px] font-semibold tracking-[0.24em]">{c.brandSub}</span>
             </span>
           </div>
-          <p className="mt-6 text-sm leading-relaxed">{f.about}</p>
+          <p className="mt-6 hidden text-sm leading-relaxed sm:block">{f.about}</p>
         </div>
         <div>
-          <div className={`${serif} text-[15px] font-semibold text-white`}>{f.cols.services}</div>
-          <ul className="mt-5 space-y-2.5 text-sm">
+          <div className={head}>{f.cols.services}</div>
+          <ul className={list}>
             {c.services.map((s) => (
               <li key={s.t}>
-                <button onClick={() => go("services")} className="hover:text-white">
+                <button onClick={() => go("services")} className="text-left hover:text-white">
                   {s.t}
                 </button>
               </li>
@@ -1440,28 +1798,31 @@ function Footer({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
           </ul>
         </div>
         <div>
-          <div className={`${serif} text-[15px] font-semibold text-white`}>{f.cols.info}</div>
-          <ul className="mt-5 space-y-2.5 text-sm">
+          <div className={head}>{f.cols.info}</div>
+          <ul className={list}>
             {(["about", "tax", "contact"] as const).map((p) => (
               <li key={p}>
-                <button onClick={() => go(p)} className="hover:text-white">
+                <button onClick={() => go(p)} className="text-left hover:text-white">
                   {c.nav[p]}
                 </button>
               </li>
             ))}
+            <li>
+              <button onClick={() => go("upload")} className="text-left hover:text-white">
+                {c.util.portal}
+              </button>
+            </li>
           </ul>
         </div>
-        <div>
-          <div className={`${serif} text-[15px] font-semibold text-white`}>{f.cols.contact}</div>
-          <ul className="mt-5 space-y-2.5 text-sm">
+        <div className="col-span-2 border-t border-white/10 pt-6 md:col-span-1 md:border-0 md:pt-0">
+          <div className={head}>{f.cols.contact}</div>
+          <ul className={list}>
             <li>{ADDRESS}</li>
-            <li>
-              <a href={PHONE_HREF} className="hover:text-white">
+            <li className="flex flex-wrap gap-x-4 gap-y-2 sm:block sm:space-y-2.5">
+              <a href={PHONE_HREF} className="block font-semibold text-white/90 hover:text-white sm:font-normal sm:text-slate-400">
                 {PHONE}
               </a>
-            </li>
-            <li>
-              <a href={`mailto:${EMAIL}`} className="hover:text-white">
+              <a href={`mailto:${EMAIL}`} className="block hover:text-white">
                 {EMAIL}
               </a>
             </li>
@@ -1470,7 +1831,7 @@ function Footer({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl space-y-2 px-6 py-6 text-xs">
+        <div className="mx-auto max-w-7xl space-y-1.5 px-6 py-5 text-[11px] leading-relaxed sm:space-y-2 sm:py-6 sm:text-xs">
           <p>{f.disclaimer}</p>
           <p>{f.copy}</p>
         </div>
