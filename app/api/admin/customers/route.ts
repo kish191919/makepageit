@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
+import { guardAdminApi } from "@/lib/admin-guard";
 import { createCustomer, listCustomers } from "@/lib/admin-stripe";
 
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
+  const denied = guardAdminApi(request);
+  if (denied) return denied;
   const url = new URL(request.url);
   const email = url.searchParams.get("email") ?? undefined;
   const cursor = url.searchParams.get("cursor") ?? undefined;
@@ -27,6 +30,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const denied = guardAdminApi(request);
+  if (denied) return denied;
   let body: {
     email?: string;
     name?: string;

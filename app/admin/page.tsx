@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getStripe } from "@/lib/stripe";
 import { formatAmount } from "@/lib/email-helpers";
+import { requireAdminPage } from "@/lib/admin-guard";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -17,6 +18,7 @@ async function loadStats() {
 }
 
 export default async function AdminDashboard() {
+  requireAdminPage();
   let stats: Awaited<ReturnType<typeof loadStats>> | null = null;
   let error: string | null = null;
   try {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { requireAdminPage } from "@/lib/admin-guard";
 
 export const metadata: Metadata = {
   title: "Admin · MAKEPAGEIT",
@@ -13,6 +14,7 @@ const NAV: { href: string; label: string }[] = [
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  requireAdminPage();
   return (
     <div className="min-h-screen flex">
       <aside className="w-56 bg-slate-900 text-slate-200 flex flex-col">

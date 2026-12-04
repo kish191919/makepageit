@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { listCustomers } from "@/lib/admin-stripe";
+import { requireAdminPage } from "@/lib/admin-guard";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -9,6 +10,7 @@ export default async function CustomersPage({
 }: {
   searchParams: { email?: string; cursor?: string };
 }) {
+  requireAdminPage();
   const list = await listCustomers({
     email: searchParams.email || undefined,
     starting_after: searchParams.cursor || undefined,

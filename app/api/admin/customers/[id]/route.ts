@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
+import { guardAdminApi } from "@/lib/admin-guard";
 import { getCustomerWithHistory, updateCustomer } from "@/lib/admin-stripe";
 
 export const runtime = "nodejs";
 
-export async function GET(_request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: { id: string } }) {
+  const denied = guardAdminApi(request);
+  if (denied) return denied;
   try {
     const data = await getCustomerWithHistory(params.id);
     return NextResponse.json({
@@ -26,6 +29,8 @@ export async function GET(_request: Request, { params }: { params: { id: string 
 }
 
 export async function PATCH(request: Request, { params }: { params: { id: string } }) {
+  const denied = guardAdminApi(request);
+  if (denied) return denied;
   let body: {
     email?: string;
     name?: string;

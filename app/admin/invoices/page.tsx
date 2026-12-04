@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listAllInvoices } from "@/lib/admin-stripe";
 import { formatAmount } from "@/lib/email-helpers";
+import { requireAdminPage } from "@/lib/admin-guard";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -19,6 +20,7 @@ export default async function InvoicesPage({
 }: {
   searchParams: { status?: string; cursor?: string };
 }) {
+  requireAdminPage();
   const status = (searchParams.status || undefined) as
     | "open"
     | "paid"

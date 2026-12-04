@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { guardAdminApi } from "@/lib/admin-guard";
 import { Resend } from "resend";
 import {
   issueOneTimeInvoice,
@@ -42,6 +43,8 @@ type QuoteBody = {
 type Body = SingleBody | QuoteBody;
 
 export async function POST(request: Request) {
+  const denied = guardAdminApi(request);
+  if (denied) return denied;
   let body: Body;
   try {
     body = await request.json();

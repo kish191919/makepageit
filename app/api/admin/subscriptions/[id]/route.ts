@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { guardAdminApi } from "@/lib/admin-guard";
 import { setSubscriptionCancelAtPeriodEnd } from "@/lib/admin-stripe";
 
 export const runtime = "nodejs";
@@ -9,6 +10,8 @@ export async function PATCH(
   request: Request,
   { params }: { params: { id: string } }
 ) {
+  const denied = guardAdminApi(request);
+  if (denied) return denied;
   let body: Body;
   try {
     body = await request.json();

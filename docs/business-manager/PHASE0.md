@@ -483,6 +483,8 @@ UI Prototype 캔버스에 다음 화면을 담았습니다: Dashboard, Customers
 | 테스트 | 로컬에서 A.10의 재현 요청 4종이 모두 401, 공개 페이지·preview·quote·checkout 빌드 및 수동 확인 |
 | 완료 기준 | 재현 요청 전부 차단 + `next build` 성공 + 공개 페이지 스모크 테스트 |
 | 위험 | Next 패치 업그레이드 회귀 — 14.2 범위 내라 낮음. 배포는 승인 후 |
+| 결과 (2026-12-03, 로컬) | 구현 완료, 커밋·배포 전. Next 14.2.35, `lib/admin-guard.ts`(`guardAdminApi`, `requireAdminPage`), API 4개 파일·admin layout/page 7개에 적용. `tsc`·`next build` 통과. `next start`로 재현 요청 전부 401, 교차 출처 쓰기 403, text/plain 415, 정상 동일 출처 요청 통과, 공개 페이지·preview 200 확인 |
+| 남은 위험 | **Next 14.2 계열은 지원이 끝났습니다.** 14.2.35에도 `npm audit` 기준 미해결 공지 26건(치명 3건: Image Optimization RCE 2건, Windows 서버 RCE 1건)이 남아 있습니다. 상당수는 자체 호스팅 환경만 해당하고 Vercel 환경은 일부 완화되지만, 이 문서에서 확인하지는 않았습니다. 모두 해결하려면 Next 15.5.29 이상이 필요합니다. 15는 큰 변경이 있는 업그레이드(React 19, `params`/`headers()` 비동기화)이므로 별도 단계(Phase 0.6)로 진행합니다 |
 
 ### Phase 1 — Foundation + Core CRM (약 2~3주)
 

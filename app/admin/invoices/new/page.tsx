@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listCustomers } from "@/lib/admin-stripe";
 import NewInvoiceForm from "./NewInvoiceForm";
+import { requireAdminPage } from "@/lib/admin-guard";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -10,6 +11,7 @@ export default async function NewInvoicePage({
 }: {
   searchParams: { customer?: string };
 }) {
+  requireAdminPage();
   const recent = await listCustomers({ limit: 50 });
   const options = recent.data.map((c) => ({
     id: c.id,

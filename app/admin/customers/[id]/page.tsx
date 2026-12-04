@@ -4,11 +4,13 @@ import { getCustomerWithHistory } from "@/lib/admin-stripe";
 import { formatAmount } from "@/lib/email-helpers";
 import MetadataEditor from "./MetadataEditor";
 import SubscriptionActions from "./SubscriptionActions";
+import { requireAdminPage } from "@/lib/admin-guard";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export default async function CustomerDetailPage({ params }: { params: { id: string } }) {
+  requireAdminPage();
   let data;
   try {
     data = await getCustomerWithHistory(params.id);
