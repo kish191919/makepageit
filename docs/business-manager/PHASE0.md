@@ -486,6 +486,17 @@ UI Prototype 캔버스에 다음 화면을 담았습니다: Dashboard, Customers
 | 결과 (2026-12-03, 로컬) | 구현 완료, 커밋·배포 전. Next 14.2.35, `lib/admin-guard.ts`(`guardAdminApi`, `requireAdminPage`), API 4개 파일·admin layout/page 7개에 적용. `tsc`·`next build` 통과. `next start`로 재현 요청 전부 401, 교차 출처 쓰기 403, text/plain 415, 정상 동일 출처 요청 통과, 공개 페이지·preview 200 확인 |
 | 남은 위험 | **Next 14.2 계열은 지원이 끝났습니다.** 14.2.35에도 `npm audit` 기준 미해결 공지 26건(치명 3건: Image Optimization RCE 2건, Windows 서버 RCE 1건)이 남아 있습니다. 상당수는 자체 호스팅 환경만 해당하고 Vercel 환경은 일부 완화되지만, 이 문서에서 확인하지는 않았습니다. 모두 해결하려면 Next 15.5.29 이상이 필요합니다. 15는 큰 변경이 있는 업그레이드(React 19, `params`/`headers()` 비동기화)이므로 별도 단계(Phase 0.6)로 진행합니다 |
 
+### Phase 0.6 — Next 15.5 업그레이드
+
+| 항목 | 내용 |
+|---|---|
+| 범위 | next 14.2.35 → 15.5.29, react/react-dom 18 → 19, @types/react(-dom) 19. `params`, `searchParams`, `headers()`를 비동기로 변경(파일 22개). `requireAdminPage()`를 async로 바꾸고 모든 호출에 `await` 추가 |
+| 해당 없음 | React 19에서 제거된 API(`useFormState`, 인자 없는 `useRef()`, 전역 `JSX`, `forwardRef` 등)와 Next 15의 config·runtime 변경은 이 코드에서 사용하지 않음 |
+| 결과 (2026-12-03, 로컬, 브랜치 `next15-upgrade`, 커밋 전) | `tsc`·`next build` 통과(경고 없음). 라우트 212개의 렌더링 방식(○/●/ƒ)이 업그레이드 전과 같음. 239개 경로 응답(상태·리다이렉트·title·canonical·robots·본문 텍스트)이 14.2.35 기준과 같음. 차이는 title 위치와 sitemap 생성 시각뿐. Chromium으로 데스크톱 239개, 모바일 145개 페이지를 열었을 때 hydration 오류 없음. 모바일 메뉴, 문의 폼 입력, 클라이언트 측 이동이 정상. 보안 재현 요청 결과는 Phase 0.5와 같음 |
+| `npm audit` | Next 자체 공지 0건. 남은 공지는 Next에 포함된 postcss/nanoid(빌드 단계)와 resend/svix/uuid 같은 간접 의존성 |
+| 미확인 | 실제 Stripe 키로 admin 화면 확인(로컬에는 키가 없어 baseline과 같은 500), 실제 견적 결제와 웹훅, Vercel 배포 환경 |
+| 배포 전 권장 | 브랜치를 push해 Vercel Preview에서 admin 로그인 → 고객 목록 → 고객 상세를 읽기만 하며 확인. 그다음 `main`에 병합 |
+
 ### Phase 1 — Foundation + Core CRM (약 2~3주)
 
 | 항목 | 내용 |

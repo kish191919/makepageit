@@ -11,10 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default async function CheckoutSuccessPage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { session_id?: string };
+  searchParams: Promise<{ session_id?: string }>;
 }) {
+  const searchParams = await searchParamsPromise;
   const receiptUrl = searchParams.session_id
     ? await getReceiptUrlForSession(searchParams.session_id)
     : null;

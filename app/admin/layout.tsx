@@ -13,8 +13,8 @@ const NAV: { href: string; label: string }[] = [
   { href: "/admin/invoices", label: "Invoices" },
 ];
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  requireAdminPage();
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  await requireAdminPage();
   return (
     <div className="min-h-screen flex">
       <aside className="w-56 bg-slate-900 text-slate-200 flex flex-col">

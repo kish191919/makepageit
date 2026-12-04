@@ -10,11 +10,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function ManageAccessPageKo({
-  searchParams,
+export default async function ManageAccessPageKo({
+  searchParams: searchParamsPromise,
 }: {
-  searchParams?: { token?: string };
+  searchParams: Promise<{ token?: string }>;
 }) {
+  const searchParams = await searchParamsPromise;
   const token = typeof searchParams?.token === "string" ? searchParams.token : null;
   const verified = token ? verifyToken(token) : null;
   return (

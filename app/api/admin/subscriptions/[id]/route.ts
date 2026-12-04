@@ -8,10 +8,11 @@ type Body = { action?: "cancel_at_period_end" | "resume" };
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
   const denied = guardAdminApi(request);
   if (denied) return denied;
+  const params = await paramsPromise;
   let body: Body;
   try {
     body = await request.json();

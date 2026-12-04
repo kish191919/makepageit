@@ -12,7 +12,12 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-export default function QuotePageEn({ params }: { params: { token: string } }) {
+export default async function QuotePageEn({
+  params: paramsPromise,
+}: {
+  params: Promise<{ token: string }>;
+}) {
+  const params = await paramsPromise;
   const verified = verifyQuoteToken(params.token);
   if (!verified) return <QuotePageInvalidView lang="en" />;
   if (verified.lang === "ko") {

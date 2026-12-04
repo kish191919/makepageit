@@ -63,6 +63,6 @@ export function guardAdminApi(request: Request): NextResponse | null {
  * Call first in every /admin layout and page. Middleware still shows the
  * browser's login prompt; this only stops rendering if it was bypassed.
  */
-export function requireAdminPage(): void {
-  if (checkBasicAuth(headers().get("authorization")) !== "ok") notFound();
+export async function requireAdminPage(): Promise<void> {
+  if (checkBasicAuth((await headers()).get("authorization")) !== "ok") notFound();
 }

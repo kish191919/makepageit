@@ -6,11 +6,12 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export default async function CustomersPage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { email?: string; cursor?: string };
+  searchParams: Promise<{ email?: string; cursor?: string }>;
 }) {
-  requireAdminPage();
+  await requireAdminPage();
+  const searchParams = await searchParamsPromise;
   const list = await listCustomers({
     email: searchParams.email || undefined,
     starting_after: searchParams.cursor || undefined,

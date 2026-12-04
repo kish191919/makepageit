@@ -9,8 +9,13 @@ import { requireAdminPage } from "@/lib/admin-guard";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-export default async function CustomerDetailPage({ params }: { params: { id: string } }) {
-  requireAdminPage();
+export default async function CustomerDetailPage({
+  params: paramsPromise,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  await requireAdminPage();
+  const params = await paramsPromise;
   let data;
   try {
     data = await getCustomerWithHistory(params.id);

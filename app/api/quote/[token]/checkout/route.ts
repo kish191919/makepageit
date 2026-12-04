@@ -11,8 +11,9 @@ type Body = { cadence?: "one_time" | "monthly" | "yearly" };
 
 export async function POST(
   request: Request,
-  { params }: { params: { token: string } }
+  { params: paramsPromise }: { params: Promise<{ token: string }> }
 ) {
+  const params = await paramsPromise;
   const verified = verifyQuoteToken(params.token);
   if (!verified) {
     return NextResponse.json({ error: "Invalid or expired quote" }, { status: 400 });

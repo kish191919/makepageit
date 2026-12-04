@@ -18,7 +18,7 @@ async function loadStats() {
 }
 
 export default async function AdminDashboard() {
-  requireAdminPage();
+  await requireAdminPage();
   let stats: Awaited<ReturnType<typeof loadStats>> | null = null;
   let error: string | null = null;
   try {

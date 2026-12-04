@@ -12,7 +12,12 @@ export function generateStaticParams(): Params[] {
     .map((p) => ({ id: p.id }));
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata({
+  params: paramsPromise,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const params = await paramsPromise;
   const item = getPortfolios("ko").find((p) => p.id === params.id);
   const dict = getDict("ko");
   if (!item) return { title: dict.notFoundTemplate };
@@ -30,7 +35,8 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   };
 }
 
-export default function PortfolioTemplatePageKo({ params }: { params: Params }) {
+export default async function PortfolioTemplatePageKo({ params: paramsPromise }: { params: Promise<Params> }) {
+  const params = await paramsPromise;
   const item = getPortfolios("ko").find((p) => p.id === params.id);
   return (
     <>

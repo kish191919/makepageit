@@ -13,7 +13,7 @@ import { jsonLdScriptProps, professionalServiceSchema, websiteSchema } from "@/l
 const TEMPLATE_SUBPAGE = /^\/(?:ko\/)?portfolio\/[^/]+\/.+/;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const pathname = headers().get("x-pathname");
+  const pathname = (await headers()).get("x-pathname");
   const lang = detectLangFromPath(pathname);
   const dict = getDict(lang);
   const path = pathname ? stripLocale(pathname) : "/";
@@ -62,12 +62,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = headers().get("x-pathname");
+  const pathname = (await headers()).get("x-pathname");
   const lang = detectLangFromPath(pathname);
   const isAdmin = pathname?.startsWith("/admin") ?? false;
   const isPreview = pathname?.startsWith("/preview") ?? false;

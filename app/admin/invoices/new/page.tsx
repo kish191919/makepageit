@@ -7,11 +7,12 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export default async function NewInvoicePage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { customer?: string };
+  searchParams: Promise<{ customer?: string }>;
 }) {
-  requireAdminPage();
+  await requireAdminPage();
+  const searchParams = await searchParamsPromise;
   const recent = await listCustomers({ limit: 50 });
   const options = recent.data.map((c) => ({
     id: c.id,

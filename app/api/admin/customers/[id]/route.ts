@@ -4,9 +4,13 @@ import { getCustomerWithHistory, updateCustomer } from "@/lib/admin-stripe";
 
 export const runtime = "nodejs";
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(
+  request: Request,
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
+) {
   const denied = guardAdminApi(request);
   if (denied) return denied;
+  const params = await paramsPromise;
   try {
     const data = await getCustomerWithHistory(params.id);
     return NextResponse.json({
@@ -28,9 +32,13 @@ export async function GET(request: Request, { params }: { params: { id: string }
   }
 }
 
-export async function PATCH(request: Request, { params }: { params: { id: string } }) {
+export async function PATCH(
+  request: Request,
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
+) {
   const denied = guardAdminApi(request);
   if (denied) return denied;
+  const params = await paramsPromise;
   let body: {
     email?: string;
     name?: string;

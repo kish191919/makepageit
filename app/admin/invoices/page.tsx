@@ -16,11 +16,12 @@ const FILTERS: { value: string; label: string }[] = [
 ];
 
 export default async function InvoicesPage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { status?: string; cursor?: string };
+  searchParams: Promise<{ status?: string; cursor?: string }>;
 }) {
-  requireAdminPage();
+  await requireAdminPage();
+  const searchParams = await searchParamsPromise;
   const status = (searchParams.status || undefined) as
     | "open"
     | "paid"
