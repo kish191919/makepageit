@@ -15,14 +15,26 @@ export async function POST(request: Request) {
     const lang = body?.lang === "ko" ? "ko" : "en";
 
     if (!rawEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
+      console.warn("[manage/request] invalid email submitted");
       return NextResponse.json({ ok: true });
     }
 
     const email = rawEmail.toLowerCase();
 
     const stripe = getStripe();
-    const customers = await stripe.customers.list({ email, limit: 1 });
-    if (customers.data.length === 0) {
+    // Stripe's `email` list filter is case-sensitive, so try the address as
+    // typed and lowercased (customers may have been saved with capitals).
+    const candidates = Array.from(new Set([rawEmail, email]));
+    let found = false;
+    for (const candidate of candidates) {
+      const customers = await stripe.customers.list({ email: candidate, limit: 1 });
+      if (customers.data.length > 0) {
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      console.warn(`[manage/request] no Stripe customer for ${maskEmail(email)}; email not sent`);
       return NextResponse.json({ ok: true });
     }
 
@@ -51,18 +63,28 @@ export async function POST(request: Request) {
     `;
 
     const resend = new Resend(process.env.RESEND_API_KEY);
-    await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: FROM,
       to: email,
       subject: dict.manage.emailSubject,
       html,
     });
+    if (error) {
+      console.error(`[manage/request] Resend failed for ${maskEmail(email)}:`, error);
+    } else {
+      console.log(`[manage/request] manage link sent to ${maskEmail(email)} (id ${data?.id})`);
+    }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Manage request error:", err);
     return NextResponse.json({ ok: true });
   }
+}
+
+function maskEmail(email: string) {
+  const [user, domain] = email.split("@");
+  return `${user.slice(0, 2)}***@${domain}`;
 }
 
 function escape(str: string) {
