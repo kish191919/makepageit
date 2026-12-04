@@ -18,13 +18,13 @@ const copy = {
       {
         tag: "Food & Events",
         title: "Weekend Guide: Fall Food Truck Rally Hits Stapleton",
-        excerpt: "Fourteen vendors, live music, and a kids' zone — here's what to expect this Saturday.",
+        excerpt: "Fourteen vendors, live music, and a kids' zone. Here's what to expect this Saturday.",
         image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900&q=80&auto=format&fit=crop",
       },
       {
         tag: "Entertainment",
         title: "Streaming Now: Five Korean Dramas Trending in the US This Month",
-        excerpt: "From workplace comedies to slow-burn mysteries — our picks for your next binge.",
+        excerpt: "From workplace comedies to slow-burn mysteries: our picks for your next binge.",
         image: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=900&q=80&auto=format&fit=crop",
       },
       {
@@ -54,7 +54,7 @@ const copy = {
     ],
     footer: {
       address: "Denver Hanin Weekly · Aurora, CO",
-      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT — fictional publication, not a real news outlet.",
+      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT. Fictional publication, not a real news outlet.",
     },
   },
   ko: {

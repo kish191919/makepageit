@@ -9,10 +9,10 @@ import { MenuIcon } from "@/components/MenuIcon";
 const copy = {
   en: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],
-    eyebrow: "— THIS MONTH",
+    eyebrow: "THIS MONTH",
     title: "April's cellar",
     intro:
-      "Every bottle here was picked by our sommelier this month — boutique wineries that don't make it to American shelves, chosen for members before anyone else sees them.",
+      "Every bottle here was picked by our sommelier this month: boutique wineries that don't make it to American shelves, chosen for members before anyone else sees them.",
     wines: [
       { name: "Château Lavigne 2018", region: "Bordeaux, France", notes: "Black currant · Cedar · Leather", price: "$135", image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&q=80&auto=format&fit=crop" },
       { name: "Allegro Brunello 2017", region: "Tuscany, Italy", notes: "Cherry · Tobacco · Earth", price: "$185", image: "https://images.unsplash.com/photo-1547595628-c61a29f496f0?w=900&q=80&auto=format&fit=crop" },
@@ -21,7 +21,7 @@ const copy = {
       { name: "Vale do Sol Rosé 2023", region: "Douro, Portugal", notes: "Wild strawberry · Rose petal", price: "$48", image: "https://images.unsplash.com/photo-1558346489-19413928158b?w=900&q=80&auto=format&fit=crop" },
       { name: "Kestrel Ridge Pinot Noir 2020", region: "Willamette, USA", notes: "Red cherry · Clove · Forest floor", price: "$115", image: "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=900&q=80&auto=format&fit=crop" },
     ],
-    footer: "© 2025 VIN SECRET — Licensed wine retailer NY",
+    footer: "© 2025 VIN SECRET · Licensed wine retailer NY",
   },
   ko: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],

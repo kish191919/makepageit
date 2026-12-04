@@ -16,7 +16,7 @@ const copy = {
     intro:
       "Three senior advisors, one shared standard: every client works directly with a partner, from the first call through every review after.",
     principles: [
-      { title: "Partner-Led", desc: "A senior advisor owns your relationship from day one — no hand-offs to an associate you've never met." },
+      { title: "Partner-Led", desc: "A senior advisor owns your relationship from day one, with no hand-offs to an associate you've never met." },
       { title: "CFP® / CFA® Credentialed", desc: "Every advisor holds a fiduciary credential and completes ongoing continuing education." },
       { title: "One-Business-Day Response", desc: "Questions between reviews get a direct reply from your advisor, usually the same day." },
     ],
@@ -41,7 +41,7 @@ const copy = {
         name: "Rachel Kim",
         role: "CFP®, Senior Wealth Advisor",
         credentials: "CFP®, NYU Stern · 11 years practice",
-        bio: "Works primarily with business owners and executives on equity compensation, exit planning, and cash-flow structuring. Rachel spent four years in corporate finance before moving to advisory, which shows in how she reads a stock-option grant — for what it's actually worth after tax, not just what the offer letter says.",
+        bio: "Works primarily with business owners and executives on equity compensation, exit planning, and cash-flow structuring. Rachel spent four years in corporate finance before moving to advisory, which shows in how she reads a stock-option grant: for what it's actually worth after tax, not just what the offer letter says.",
         focus: ["Business Owner Planning", "Equity Compensation", "Tax Strategy"],
         image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80&auto=format&fit=crop",
       },

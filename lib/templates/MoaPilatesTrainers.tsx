@@ -14,7 +14,7 @@ const copy = {
     hero: {
       eyebrow: "Trainers",
       title: "The people behind every session",
-      body: "Three trainers, one small studio. Every class is taught by someone who already knows your body — not whoever's free that hour.",
+      body: "Three trainers, one small studio. Every class is taught by someone who already knows your body, not whoever's free that hour.",
     },
     trainers: [
       { name: "Yuna", role: "Founder · 8 yrs", image: "https://images.unsplash.com/photo-1685342744654-3cd3f48060e4?w=600&q=80&auto=format&fit=crop" },

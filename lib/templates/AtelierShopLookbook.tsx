@@ -11,7 +11,7 @@ const copy = {
     nav: { newIn: "New In", outerwear: "Outerwear", accessories: "Accessories", lookbook: "Lookbook", journal: "Journal" },
     eyebrow: "Lookbook",
     title: "In Bloom",
-    intro: "Spring · Summer 2026 — shot over three days in the studio and out along the coast.",
+    intro: "Spring · Summer 2026, shot over three days in the studio and out along the coast.",
     footer: "© 2025 Atelier 22. Made by hand.",
   },
   ko: {

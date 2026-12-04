@@ -128,7 +128,7 @@ const copy = {
       companyLabel: "Company",
       backLabel: "Back to portfolio",
       address: "Denver Hanin Weekly · Aurora, CO",
-      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT — fictional publication, not a real news outlet.",
+      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT. Fictional publication, not a real news outlet.",
     },
   },
   ko: {

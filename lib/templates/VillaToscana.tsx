@@ -11,16 +11,16 @@ const copy = {
     nav: ["STORY", "MENU", "WINE", "PRESS"],
     reserveCta: "RESERVE",
     hero: {
-      eyebrow: "— TUSCANY IN MANHATTAN · SINCE 2011",
+      eyebrow: "TUSCANY IN MANHATTAN · SINCE 2011",
       titleA: "Slow meals,",
       titleB: "long talks,",
       titleC: "darker wine.",
     },
     editorial: {
-      eyebrow: "— EDITORIAL N°042",
+      eyebrow: "EDITORIAL N°042",
       titleA: "Slowness,",
       titleB: "the deepest seasoning.",
-      body: "At Villa Toscana, dinner runs about two and a half hours. We start the next course only when you have finished this one. Every pasta is rolled by hand after you order. Every wine is decanted just before pouring. To us, dinner is not a service — it is an essay.",
+      body: "At Villa Toscana, dinner runs about two and a half hours. We start the next course only when you have finished this one. Every pasta is rolled by hand after you order. Every wine is decanted just before pouring. To us, dinner is not a service. It is an essay.",
       stats: [
         { v: "14 yrs", l: "SINCE 2011" },
         { v: "★★★", l: "MICHELIN" },
@@ -28,9 +28,9 @@ const copy = {
       ],
     },
     courses: {
-      eyebrow: "— DEGUSTAZIONE",
+      eyebrow: "DEGUSTAZIONE",
       title: "7-Course Tasting Menu",
-      footer: "Tasting Menu — $198 / per person · Wine pairing + $120",
+      footer: "Tasting Menu: $198 / per person · Wine pairing + $120",
       list: [
         {
           name: "Antipasti",
@@ -47,14 +47,14 @@ const copy = {
       ],
     },
     reservation: {
-      eyebrow: "— RESERVATION",
+      eyebrow: "RESERVATION",
       title: "Just 14 seats per night.",
-      body: "We seat only 14 guests at a time. Choose your date and hour — a manager will confirm by email within 24 hours.",
+      body: "We seat only 14 guests at a time. Choose your date and hour, and a manager will confirm by email within 24 hours.",
       labels: { date: "DATE", time: "TIME", party: "PARTY SIZE" },
       partySizes: ["2 guests", "4 guests", "6 guests"],
       submit: "REQUEST RESERVATION",
     },
-    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 — Cucina Toscana, NYC" },
+    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 Cucina Toscana, NYC" },
   },
   ko: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],

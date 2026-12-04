@@ -17,7 +17,7 @@ const copy = {
     story: {
       eyebrow: "OUR STORY",
       title: ["We start with", "the origin."],
-      body: "Santa Bárbara in Guatemala. Yirgacheffe Kochere in Ethiopia. Each year we visit the hands the cup begins in. Roast profiles are redrawn every season — and we drink the difference at the bar with our guests.",
+      body: "Santa Bárbara in Guatemala. Yirgacheffe Kochere in Ethiopia. Each year we visit the hands the cup begins in. Roast profiles are redrawn every season, and we drink the difference at the bar with our guests.",
       stats: [
         { value: "12", label: "FARMS" },
         { value: "7DAYS", label: "FRESH" },
@@ -55,7 +55,7 @@ const copy = {
       body: "Our roastery and café share one room. You can drink the beans you just smelled coming out of the drum.",
       rows: [
         { label: "ADDRESS", value: "164 Wythe Avenue, Brooklyn NY 11249" },
-        { label: "HOURS", value: "Daily 8am — 9pm (closed Mondays)" },
+        { label: "HOURS", value: "Daily 8am to 9pm (closed Mondays)" },
         { label: "CALL", value: "(718) 555-0188" },
       ],
     },

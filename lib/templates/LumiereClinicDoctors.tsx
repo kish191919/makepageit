@@ -13,7 +13,7 @@ const copy = {
     bookCta: "Book Now",
     label: "DOCTORS",
     title: "Meet the team behind your results",
-    intro: "Board-certified, sub-specialized, and never rushed — every provider owns one area of care end to end.",
+    intro: "Board-certified, sub-specialized, and never rushed. Every provider owns one area of care end to end.",
     list: [
       {
         name: "Dr. Lauren Park",

@@ -13,10 +13,10 @@ const copy = {
     bookCta: "Book Now",
     hero: {
       tag: "Board-Certified Dermatology",
-      title: ["The start of radiant skin —"],
+      title: ["Radiant skin starts at"],
       titleAccent: "Lumière",
       titleEnd: ".",
-      body: "A 1:1 plan built around your skin diagnosis. No upselling, no pressure — just results we can show you.",
+      body: "A 1:1 plan built around your skin diagnosis. No upselling, no pressure. Just results we can show you.",
       ctaPrimary: "Book Online",
       ctaSecondary: "Free Skin Assessment",
       stats: [
@@ -53,7 +53,7 @@ const copy = {
     booking: {
       eyebrow: "ONLINE BOOKING",
       title: "Book in under a minute",
-      body: "Pick a treatment, time, and provider — confirm with a tap.",
+      body: "Pick a treatment, time, and provider, then confirm with a tap.",
       fields: [
         { label: "Treatment", value: "Hydrating Boost ▾" },
         { label: "Date & Time", value: "Choose a date & time ▾" },
@@ -302,7 +302,7 @@ export default function LumiereClinic({ lang }: { lang: Lang }) {
             <div key={i} className="rounded-2xl border border-slate-200 p-6">
               <div className="text-[#f0a04b]">{"★".repeat(r.rating)}</div>
               <p className="mt-4 text-sm leading-relaxed text-slate-700 break-keep text-pretty">“{r.text}”</p>
-              <p className="mt-5 text-xs text-slate-500">— {r.who}</p>
+              <p className="mt-5 text-xs text-slate-500">{lang === "en" ? "" : "— "}{r.who}</p>
             </div>
           ))}
         </div>

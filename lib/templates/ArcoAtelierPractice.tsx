@@ -11,7 +11,7 @@ const copy = {
     inquireCta: "Inquire",
     eyebrow: "Practice",
     title: ["To build", "is to think."],
-    intro: "Arco is a small practice — twelve architects and four interior designers. We don't take on more than six projects a year.",
+    intro: "Arco is a small practice of twelve architects and four interior designers. We don't take on more than six projects a year.",
     statsTitle: "In numbers",
     stats: [
       { v: "2009", l: "Founded" },
@@ -23,7 +23,7 @@ const copy = {
     principles: [
       { n: "01", title: "Fewer projects, full attention", body: "We turn down more work than we take. Every project gets the same architect from first sketch to final walkthrough." },
       { n: "02", title: "Everything made in-house", body: "Every drawing is made in our office. Every model is built by hand in our office. That is how Arco handles time." },
-      { n: "03", title: "Concrete as vocabulary", body: "We return to the same materials — concrete, glass, raw timber — because restraint is what lets a site speak first." },
+      { n: "03", title: "Concrete as vocabulary", body: "We return to the same materials (concrete, glass, raw timber) because restraint is what lets a site speak first." },
       { n: "04", title: "Design with time, not against it", body: "A building should read differently at 7am and at dusk. We design for light before we design for form." },
     ],
     footer: {
@@ -32,7 +32,7 @@ const copy = {
         { label: "Los Angeles Office", lines: ["188 Beverly Blvd, LA 90048", "+1 (213) 555-0099"] },
         { label: "Inquiries", lines: ["studio@arco-atelier.com"] },
       ],
-      copyright: "© 2025 ARCO ATELIER — All works are copyright of the firm.",
+      copyright: "© 2025 ARCO ATELIER. All works are copyright of the firm.",
     },
   },
   ko: {

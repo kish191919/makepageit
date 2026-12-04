@@ -40,7 +40,7 @@ const copy = {
       titleB: "you came and touched it.",
       rows: [
         { label: "ADDRESS", value: "88 Madison Ave, 1F, New York NY 10016" },
-        { label: "HOURS", value: "Tue — Sun · 11am — 7pm (closed Monday)" },
+        { label: "HOURS", value: "Tue to Sun · 11am to 7pm (closed Monday)" },
         { label: "CALL", value: "(212) 555-3300" },
       ],
     },

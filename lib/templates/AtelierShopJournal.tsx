@@ -18,7 +18,7 @@ const copy = {
         date: "MAR 2025",
         title: "Meet Soo-jin, Our Head Patternmaker",
         excerpt:
-          "Soo-jin has cut every core pattern in the collection since 2019. She still drapes the first sample of a new silhouette by hand before it ever touches a machine — 'the fabric tells you what it wants before the pattern does.'",
+          "Soo-jin has cut every core pattern in the collection since 2019. She still drapes the first sample of a new silhouette by hand before it ever touches a machine. 'The fabric tells you what it wants before the pattern does.'",
         image: "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=1200&q=80&auto=format&fit=crop",
       },
       {

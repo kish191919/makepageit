@@ -16,7 +16,7 @@ const copy = {
       titlePre: "Baked at dawn,",
       titleAccent: "delivered by 8.",
       titlePost: "",
-      body: "Order by 2 PM today, your bread arrives tomorrow morning by 8 — because bread is best before it cools.",
+      body: "Order by 2 PM today, your bread arrives tomorrow morning by 8, because bread is best before it cools.",
       ctaPrimary: "See Today's Bakes →",
       ctaSecondary: "Delivery Areas",
     },

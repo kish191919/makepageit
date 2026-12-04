@@ -101,7 +101,8 @@ export default function Hero({ lang }: { lang: Lang }) {
                   {dict.hero.titleA}
                   <br />
                   <span className="text-brand-400">{dict.hero.titleHighlight}</span>{" "}
-                  {dict.hero.titleB}{" "}
+                  {dict.hero.titleB}
+                  <br />
                   <span className="underline decoration-brand-400 decoration-[6px] underline-offset-4">
                     {dict.hero.titleBrandWord}
                   </span>

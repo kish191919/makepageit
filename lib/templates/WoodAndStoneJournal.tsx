@@ -23,7 +23,7 @@ const copy = {
       {
         name: "STONE",
         title: "Two stonemasons, one quarry",
-        desc: "Every slab of granite in our QUARRY series comes from the same Hudson Valley quarry and is finished by hand by two stonemasons who've worked with us since we opened. No two pieces are identical — the veining is the point, not a flaw to hide.",
+        desc: "Every slab of granite in our QUARRY series comes from the same Hudson Valley quarry and is finished by hand by two stonemasons who've worked with us since we opened. No two pieces are identical. The veining is the point, not a flaw to hide.",
         image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=1200&q=80&auto=format&fit=crop",
       },
       {

@@ -12,7 +12,7 @@ const copy = {
     eyebrow: "New In",
     title: "Just landed",
     intro:
-      "This week's arrivals, in one place — coats, knits, and the small pieces that finish a look. Everything here is fresh off the workroom table.",
+      "This week's arrivals, in one place: coats, knits, and the small pieces that finish a look. Everything here is fresh off the workroom table.",
     products: [
       {
         name: "Linen Wrap Coat",

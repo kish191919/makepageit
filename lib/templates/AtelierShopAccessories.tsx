@@ -12,7 +12,7 @@ const copy = {
     eyebrow: "Accessories",
     title: "Small pieces, worn daily",
     intro:
-      "The details that carry a look through a season — a tote that softens with use, a scarf that goes everywhere, a hat that never feels precious.",
+      "The details that carry a look through a season: a tote that softens with use, a scarf that goes everywhere, a hat that never feels precious.",
     products: [
       {
         name: "Hand-stitched Tote",

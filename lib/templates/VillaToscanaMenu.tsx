@@ -9,11 +9,11 @@ const copy = {
   en: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],
     reserveCta: "RESERVE",
-    eyebrow: "— DEGUSTAZIONE",
+    eyebrow: "DEGUSTAZIONE",
     title: "The complete tasting menu",
     intro:
-      "Seven courses, served over roughly two and a half hours. Every dish is available on its own request during service, but we recommend the full menu — it's how it's meant to be read.",
-    footer1: "Tasting Menu — $198 / per person · Wine pairing + $120",
+      "Seven courses, served over roughly two and a half hours. Every dish is available on its own request during service, but we recommend the full menu. It's how it's meant to be read.",
+    footer1: "Tasting Menu: $198 / per person · Wine pairing + $120",
     winePathLabel: "See the full wine list →",
     courses: [
       {
@@ -48,7 +48,7 @@ const copy = {
         ],
       },
     ],
-    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 — Cucina Toscana, NYC" },
+    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 Cucina Toscana, NYC" },
   },
   ko: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],

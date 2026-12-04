@@ -14,7 +14,7 @@ const copy = {
     titleA: "Light",
     titleB: "becomes record,",
     titleC: "in this room.",
-    body: "A fourth-floor walk-up where afternoon light lingers longest. Two rooms — daylight and infinity cyc — where we've been making photographs for six years.",
+    body: "A fourth-floor walk-up where afternoon light lingers longest. Two rooms, daylight and infinity cyc, where we've been making photographs for six years.",
     equipmentTitle: "In the room",
     equipment: [
       { label: "Daylight studio", desc: "18ft north-facing window, the softest light in the building from 11am to 4pm." },
@@ -24,7 +24,7 @@ const copy = {
     ],
     founderEyebrow: "Behind the camera",
     founderTitle: "Shot by one person, every time.",
-    founderBody: "Nova Studio is a one-photographer operation by design — every booking, every edit, every frame passes through the same hands. That's the whole promise: consistency, from the first email to the final print.",
+    founderBody: "Nova Studio is a one-photographer operation by design. Every booking, every edit, every frame passes through the same hands. That's the whole promise: consistency, from the first email to the final print.",
     footer: { copyright: "© 2025 Nova Studio · Brooklyn", links: { instagram: "Instagram", vimeo: "Vimeo", mail: "Mail" } },
   },
   ko: {

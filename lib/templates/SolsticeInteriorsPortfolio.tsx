@@ -13,7 +13,7 @@ const copy = {
     bookCta: "Book a Design Consult",
     eyebrow: "SELECTED WORK",
     title: "Every project, one story: a home that fits.",
-    intro: "A look at recent full-home renovations, single-room refreshes, and new builds — each one shaped around how the family actually lives.",
+    intro: "A look at recent full-home renovations, single-room refreshes, and new builds, each one shaped around how the family actually lives.",
     ctaTitle: "See something close to your project?",
     ctaBody: "Tell us about your space and we'll follow up within two business days.",
     ctaButton: "Start Your Project",

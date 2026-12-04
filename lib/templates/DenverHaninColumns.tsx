@@ -19,7 +19,7 @@ const copy = {
         author: "Grace Min",
         role: "Small Business Columnist",
         title: "Why Bilingual Signage Still Matters for Small Storefronts",
-        excerpt: "A window sign in two languages does more than translate a name — it tells half the neighborhood they're welcome.",
+        excerpt: "A window sign in two languages does more than translate a name. It tells half the neighborhood they're welcome.",
         avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80&auto=format&fit=crop",
       },
       {
@@ -40,13 +40,13 @@ const copy = {
         author: "Peter Cho",
         role: "Finance Columnist",
         title: "A Simple Framework for Family Businesses Passing to the Next Generation",
-        excerpt: "The handoff usually fails on communication, not paperwork — here's where to start the conversation.",
+        excerpt: "The handoff usually fails on communication, not paperwork. Here's where to start the conversation.",
         avatar: "https://images.unsplash.com/photo-1517400508447-f8dd518b86db?w=200&q=80&auto=format&fit=crop",
       },
     ],
     footer: {
       address: "Denver Hanin Weekly · Aurora, CO",
-      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT — fictional publication, not a real news outlet.",
+      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT. Fictional publication, not a real news outlet.",
     },
   },
   ko: {

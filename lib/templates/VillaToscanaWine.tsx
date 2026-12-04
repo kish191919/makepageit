@@ -10,14 +10,14 @@ const copy = {
   en: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],
     reserveCta: "RESERVE",
-    eyebrow: "— WINE LIST",
+    eyebrow: "WINE LIST",
     title: "320 labels, chosen to be poured",
-    intro: "Our sommelier builds the list around what's in season on the menu — not the other way around. A few of the bottles guests ask for by name.",
+    intro: "Our sommelier builds the list around what's in season on the menu, not the other way around. A few of the bottles guests ask for by name.",
     wines: [
       {
         name: "Barolo Cannubi, Piedmont",
         pairing: "Paired with Bistecca Fiorentina",
-        note: "Tannic and structured — decanted 90 minutes before service to soften into the char of the steak.",
+        note: "Tannic and structured, decanted 90 minutes before service to soften into the char of the steak.",
         image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&q=80&auto=format&fit=crop",
       },
       {
@@ -33,7 +33,7 @@ const copy = {
         image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=1200&q=80&auto=format&fit=crop",
       },
     ],
-    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 — Cucina Toscana, NYC" },
+    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 Cucina Toscana, NYC" },
   },
   ko: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],

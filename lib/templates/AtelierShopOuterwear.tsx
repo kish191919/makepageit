@@ -12,7 +12,7 @@ const copy = {
     eyebrow: "Outerwear",
     title: "Coats built for repeat wear",
     intro:
-      "Structured but soft — cut from natural-fiber cloth meant to be worn hundreds of times, not stored in a closet. Every coat is hand-finished by the same maker from first cut to final button.",
+      "Structured but soft, cut from natural-fiber cloth meant to be worn hundreds of times, not stored in a closet. Every coat is hand-finished by the same maker from first cut to final button.",
     products: [
       {
         name: "Linen Wrap Coat",

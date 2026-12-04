@@ -15,7 +15,7 @@ const copy = {
     title: ["A small bakery,", "twenty years on."],
     intro: "We opened a tiny shop in Astoria back in 2005. Twenty years later, every morning still starts at 4 AM, in one set of hands. Same flour, same proofing time, same oven. The unchanged things are what brought us here.",
     quote: "“I never wanted to franchise. I wanted to know every regular by name, and every loaf by feel.”",
-    quoteBy: "— Founder, Sunrise Bakery Co.",
+    quoteBy: "Founder, Sunrise Bakery Co.",
     valuesTitle: "What hasn't changed",
     values: [
       { icon: "🌾", title: "100% organic flour", desc: "Sourced directly from the same three certified family farms since day one." },
@@ -28,7 +28,7 @@ const copy = {
       { y: "2010", t: "Started the sourdough starter we still bake with today." },
       { y: "2015", t: "Moved into our current storefront on 30th Ave." },
       { y: "2020", t: "Launched next-day delivery to keep serving regulars who'd moved further out." },
-      { y: "2025", t: "Marked 20 years — same oven, same hands, same 4 AM start." },
+      { y: "2025", t: "Marked 20 years. Same oven, same hands, same 4 AM start." },
     ],
   },
   ko: {

@@ -13,7 +13,7 @@ const copy = {
     bookCta: "Schedule a Showing",
     eyebrow: "NEIGHBORHOODS",
     title: "Where our listings live",
-    intro: "Every neighborhood we cover along the coast — what makes each one different, and who tends to fall for it.",
+    intro: "Every neighborhood we cover along the coast: what makes each one different, and who tends to fall for it.",
     neighborhoods: [
       {
         name: "Harbor Point",

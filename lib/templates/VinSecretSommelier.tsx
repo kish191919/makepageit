@@ -9,7 +9,7 @@ import { MenuIcon } from "@/components/MenuIcon";
 const copy = {
   en: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],
-    eyebrow: "— OUR SOMMELIER",
+    eyebrow: "OUR SOMMELIER",
     titleA: "Every bottle",
     titleB: "carries a story.",
     body: "Our buyer spends six months a year in Europe. We sit across the table from each winemaker, listen to what their year held, and choose the wine from there.",
@@ -18,7 +18,7 @@ const copy = {
       "Sommelier tasting notes in every shipment",
       "Climate-controlled 18°C delivery; replaced on damage",
     ],
-    processEyebrow: "— HOW WE SOURCE",
+    processEyebrow: "HOW WE SOURCE",
     processTitle: "From vineyard to your door",
     steps: [
       { n: "01", title: "Visit", desc: "We travel to the winery, walk the vineyard, and meet the person behind the label." },
@@ -26,8 +26,8 @@ const copy = {
       { n: "03", title: "Select", desc: "Only what earns a place on the table with us makes it into a member's box." },
     ],
     quote: "“I don't buy a vintage. I buy the year someone lived through to make it.”",
-    quoteBy: "— Head Sommelier, Vin Secret",
-    footer: "© 2025 VIN SECRET — Licensed wine retailer NY",
+    quoteBy: "Head Sommelier, Vin Secret",
+    footer: "© 2025 VIN SECRET · Licensed wine retailer NY",
   },
   ko: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],

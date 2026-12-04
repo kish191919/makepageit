@@ -13,7 +13,7 @@ const copy = {
     hero: {
       eyebrow: "Membership",
       title: "Pay only for what you use.",
-      body: "Three plans, one simple rule — no long contracts, no auto-renew surprises. Compare sessions and pick what fits how often you actually come in.",
+      body: "Three plans, one simple rule: no long contracts, no auto-renew surprises. Compare sessions and pick what fits how often you actually come in.",
     },
     plans: [
       { name: "1:1 Private", price: "10 sessions · $890", features: ["Dedicated trainer", "Priority scheduling", "Free intake assessment"] },

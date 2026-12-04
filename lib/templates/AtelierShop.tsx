@@ -32,7 +32,7 @@ const copy = {
     story: {
       eyebrow: "Our Story",
       title: ["Twenty two", "careful hands."],
-      body: "Each season, 22 makers pattern every piece by hand. We only make clothes that can't be made fast — about 19 hours of careful work go into a single garment before it reaches you.",
+      body: "Each season, 22 makers pattern every piece by hand. We only make clothes that can't be made fast. About 19 hours of careful work go into a single garment before it reaches you.",
       cta: "Read the Journal →",
     },
     lookbook: { eyebrow: "Lookbook", title: "In Bloom" },

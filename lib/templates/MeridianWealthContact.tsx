@@ -28,14 +28,14 @@ const copy = {
     ] as [string, string][],
     processSection: { eyebrow: "WHAT HAPPENS NEXT", title: "From submission to a scheduled call" },
     process: [
-      { step: "01", title: "Submit the form", desc: "Tell us a bit about your goals — no account statements or documents needed yet." },
+      { step: "01", title: "Submit the form", desc: "Tell us a bit about your goals. No account statements or documents needed yet." },
       { step: "02", title: "An advisor reviews", desc: "The right advisor for your situation reads your submission personally, usually within a few hours." },
       { step: "03", title: "We schedule a call", desc: "You'll get an email to confirm a 30-minute introductory call, free of charge." },
     ],
     faqLabel: "FAQ",
     faq: [
-      { q: "Is the introductory call really free?", a: "Yes — the first 30-minute call is complimentary, whether or not you become a client afterward." },
-      { q: "Is there a minimum asset requirement?", a: "Most ongoing clients have $500K+ in investable assets, but we're happy to have an initial conversation regardless — we'll tell you honestly if we're not the right fit." },
+      { q: "Is the introductory call really free?", a: "Yes. The first 30-minute call is complimentary, whether or not you become a client afterward." },
+      { q: "Is there a minimum asset requirement?", a: "Most ongoing clients have $500K+ in investable assets, but we're happy to have an initial conversation regardless. We'll tell you honestly if we're not the right fit." },
       { q: "What should I bring to the call?", a: "Nothing is required. If you have recent account statements handy, they can help, but they aren't necessary to get started." },
     ],
     formTitle: "Schedule a Free Consultation",

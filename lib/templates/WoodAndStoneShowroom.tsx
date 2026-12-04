@@ -13,10 +13,10 @@ const copy = {
     eyebrow: "SHOWROOM",
     titleA: "We'd rather",
     titleB: "you came and touched it.",
-    intro: "Photos don't show weight, grain, or how a stone lamp actually sits on a table. Come by — no appointment needed for browsing, but book ahead if you'd like a member of the studio to walk you through the collections.",
+    intro: "Photos don't show weight, grain, or how a stone lamp actually sits on a table. Come by. No appointment needed for browsing, but book ahead if you'd like a member of the studio to walk you through the collections.",
     rows: [
       { label: "ADDRESS", value: "88 Madison Ave, 1F, New York NY 10016" },
-      { label: "HOURS", value: "Tue — Sun · 11am — 7pm (closed Monday)" },
+      { label: "HOURS", value: "Tue to Sun · 11am to 7pm (closed Monday)" },
       { label: "CALL", value: "(212) 555-3300" },
       { label: "EMAIL", value: "showroom@woodandstone.example" },
     ],

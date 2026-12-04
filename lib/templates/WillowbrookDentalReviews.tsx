@@ -19,7 +19,7 @@ const copy = {
       { rating: 5, text: "Got my kid in same-day for a chipped tooth. Calm, kind, and quick.", who: "Parent of two" },
       { rating: 5, text: "Invisalign results were better than I expected, and the payment plan made it easy.", who: "Adult ortho patient" },
       { rating: 5, text: "Same-day crown saved me a second trip. In and out in about 90 minutes.", who: "Patient since 2021" },
-      { rating: 4, text: "Great care overall — just wish there were more evening appointment slots.", who: "Working parent" },
+      { rating: 4, text: "Great care overall. I just wish there were more evening appointment slots.", who: "Working parent" },
       { rating: 5, text: "Dr. Novak explained my treatment plan clearly before recommending anything. Never felt upsold.", who: "New patient" },
     ],
     footer: { address: "482 Willowbrook Ave, Portland OR 97214 · (503) 555-0148", legal: "© 2026 Willowbrook Dental Care. All rights reserved." },
@@ -122,7 +122,7 @@ export default function WillowbrookDentalReviews({ lang }: { lang: Lang }) {
             <div key={i} className="rounded-2xl border border-slate-200 p-6">
               <div className="text-[#f0a04b]">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</div>
               <p className="mt-4 text-sm leading-relaxed text-slate-700 break-keep text-pretty">“{r.text}”</p>
-              <p className="mt-5 text-xs text-slate-500">— {r.who}</p>
+              <p className="mt-5 text-xs text-slate-500">{lang === "en" ? "" : "— "}{r.who}</p>
             </div>
           ))}
         </div>

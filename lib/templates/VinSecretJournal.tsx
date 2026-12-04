@@ -9,7 +9,7 @@ import { MenuIcon } from "@/components/MenuIcon";
 const copy = {
   en: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],
-    eyebrow: "— JOURNAL",
+    eyebrow: "JOURNAL",
     title: "Dispatches from the buying trip",
     intro: "Notes from the road, the tasting table, and the winemakers we keep coming back to.",
     posts: [
@@ -17,7 +17,7 @@ const copy = {
         date: "MAR 2025",
         title: "Why This Year's Brunello Made the Cut",
         excerpt:
-          "Allegro's 2017 almost didn't ship — a difficult vintage, the winemaker warned us. Three tastings later, we understood why he was proud of it anyway.",
+          "Allegro's 2017 almost didn't ship. A difficult vintage, the winemaker warned us. Three tastings later, we understood why he was proud of it anyway.",
         image: "https://images.unsplash.com/photo-1547595628-c61a29f496f0?w=1200&q=80&auto=format&fit=crop",
       },
       {
@@ -35,7 +35,7 @@ const copy = {
         image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&q=80&auto=format&fit=crop",
       },
     ],
-    footer: "© 2025 VIN SECRET — Licensed wine retailer NY",
+    footer: "© 2025 VIN SECRET · Licensed wine retailer NY",
   },
   ko: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],

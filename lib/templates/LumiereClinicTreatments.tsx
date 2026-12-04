@@ -13,7 +13,7 @@ const copy = {
     label: "TREATMENTS",
     title: "Signature services, built around your diagnosis",
     intro:
-      "Every treatment starts with a 1:1 skin assessment — we only recommend what actually fits your skin, never a package.",
+      "Every treatment starts with a 1:1 skin assessment. We only recommend what actually fits your skin, never a package.",
     list: [
       {
         title: "Hydrating Boost",
@@ -33,7 +33,7 @@ const copy = {
       {
         title: "Lift & Contour",
         desc: "Firmness & jawline",
-        detail: "Focused ultrasound energy lifts and tightens the jawline and cheeks — no surgery, no recovery time.",
+        detail: "Focused ultrasound energy lifts and tightens the jawline and cheeks with no surgery and no recovery time.",
         duration: "40 min",
         price: "from $800",
       },

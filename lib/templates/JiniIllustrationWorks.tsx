@@ -14,7 +14,7 @@ const copy = {
     label: "Selected work",
     title: "Eight years of book covers, packaging, and editorial art.",
     intro:
-      "A closer look at recent commissions — the brief, what shipped, and who it was for.",
+      "A closer look at recent commissions: the brief, what shipped, and who it was for.",
     works: [
       { title: "Bustling Library", client: "Penguin Young Readers", year: "2024", color: "#ffd166", summary: "A twelve-book chapter series about a library that comes alive after closing time.", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&q=80&auto=format&fit=crop" },
       { title: "A Slice of Summer", client: "Blue Bottle packaging", year: "2024", color: "#ef476f", summary: "Limited-run cold brew cans and sleeves for a summer seasonal release.", img: "https://images.unsplash.com/photo-1502691876148-a84978e59af8?w=900&q=80&auto=format&fit=crop" },

@@ -14,7 +14,7 @@ const copy = {
     hero: {
       eyebrow: "RESIDENTIAL INTERIOR DESIGN",
       title: ["Houses become homes", "that tell your story."],
-      body: "Solstice Interiors is a full-service design and remodeling studio for homeowners who want their space to feel considered, warm, and unmistakably theirs — from a single sunlit corner to a whole-house renovation.",
+      body: "Solstice Interiors is a full-service design and remodeling studio for homeowners who want their space to feel considered, warm, and unmistakably theirs, from a single sunlit corner to a whole-house renovation.",
       ctaPrimary: "Book a Consult",
       ctaSecondary: "View Portfolio",
       servicesLink: "Explore our services",
@@ -45,7 +45,7 @@ const copy = {
     processSection: { eyebrow: "PROCESS", title: "How a project comes together", viewAll: "See our full process" },
     process: [
       { n: "01", title: "Discover", desc: "We walk your home, listen to how you actually live, and set a scope and budget together." },
-      { n: "02", title: "Design", desc: "Concept boards, floor plans, and 3D renders — refined with you until every room feels right." },
+      { n: "02", title: "Design", desc: "Concept boards, floor plans, and 3D renders, refined with you until every room feels right." },
       { n: "03", title: "Source", desc: "We source furnishings, fixtures, and materials, and manage trades and installation start to finish." },
       { n: "04", title: "Reveal", desc: "Styling day: the final layer of art, textiles, and objects that make the space feel finished." },
     ],
@@ -59,7 +59,7 @@ const copy = {
         { label: "STUDIO", value: "1804 Barton Springs Rd, Studio 3, Austin TX 78704" },
       ],
       formTitle: "Start Your Project",
-      formNote: "Tell us a little about your home — a designer will reach out to schedule your consult.",
+      formNote: "Tell us a little about your home and a designer will reach out to schedule your consult.",
       placeholders: {
         name: "Full name",
         phone: "Phone number",

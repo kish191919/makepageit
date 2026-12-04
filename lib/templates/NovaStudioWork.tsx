@@ -12,7 +12,7 @@ const copy = {
     bookCta: "Book",
     eyebrow: "Selected Work",
     title: "The full archive.",
-    intro: "Weddings, families, brands, editorials — every set is shot on film-first instinct and printed the way it was seen through the lens.",
+    intro: "Weddings, families, brands, editorials. Every set is shot on film-first instinct and printed the way it was seen through the lens.",
     categories: [
       { label: "Wedding", count: "42 weddings" },
       { label: "Family", count: "68 sessions" },
@@ -113,7 +113,7 @@ export default function NovaStudioWork({ lang }: { lang: Lang }) {
         <div className="mt-10 flex flex-wrap gap-3">
           {t.categories.map((c) => (
             <div key={c.label} className="border border-white/20 px-5 py-2 text-xs uppercase tracking-[0.2em] text-white/70">
-              {c.label} <span className="text-white/40">— {c.count}</span>
+              {c.label} <span className="text-white/40">{lang === "en" ? "· " : "— "}{c.count}</span>
             </div>
           ))}
         </div>

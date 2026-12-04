@@ -6,7 +6,7 @@ import { breadcrumbSchema, jsonLdScriptProps } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "Services | Solstice Interiors",
   description:
-    "Design services and pricing from Solstice Interiors — a residential design homepage template services page by MAKEPAGEIT.",
+    "Design services and pricing from Solstice Interiors, a residential design homepage template services page by MAKEPAGEIT.",
   alternates: {
     languages: {
       en: "/portfolio/solstice-interiors/services",

@@ -14,7 +14,7 @@ const copy = {
     hero: {
       eyebrow: "Programs",
       title: "Three ways to train",
-      body: "Group Reformer, 1:1 Private, or Morning Mat — pick the format that fits your schedule and where you are today. Every class runs in the same six-mat room, with the same small team.",
+      body: "Group Reformer, 1:1 Private, or Morning Mat. Pick the format that fits your schedule and where you are today. Every class runs in the same six-mat room, with the same small team.",
     },
     programs: [
       {
@@ -32,7 +32,7 @@ const copy = {
       {
         title: "Morning Mat",
         duration: "40 min",
-        desc: "6:30 AM mat work — a quiet, full-body start before the day begins.",
+        desc: "6:30 AM mat work. A quiet, full-body start before the day begins.",
         image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1000&q=80&auto=format&fit=crop",
       },
     ],

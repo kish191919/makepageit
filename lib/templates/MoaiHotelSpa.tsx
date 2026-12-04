@@ -11,7 +11,7 @@ const copy = {
     brand: "WAYFARER",
     nav: ["STAY", "DINE", "SPA", "JOURNAL"],
     reserveCta: "RESERVE",
-    eyebrow: "— SPA",
+    eyebrow: "SPA",
     title: "Treatments built around the cliffside",
     intro: "Mediterranean-style bodywork using oils pressed in the region, in rooms that open onto the same view as the suites above.",
     treatments: [
@@ -24,7 +24,7 @@ const copy = {
       {
         name: "Salt Stone Therapy",
         length: "60 min",
-        desc: "Locally sourced salt stones, warmed and worked into the shoulders and back — a favorite after a day on the cliffs.",
+        desc: "Locally sourced salt stones, warmed and worked into the shoulders and back. A favorite after a day on the cliffs.",
         image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=1200&q=80&auto=format&fit=crop",
       },
       {
@@ -34,7 +34,7 @@ const copy = {
         image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&q=80&auto=format&fit=crop",
       },
     ],
-    footer: "© 2025 THE WAYFARER HOTEL & RESORT — BIG SUR, CALIFORNIA",
+    footer: "© 2025 THE WAYFARER HOTEL & RESORT · BIG SUR, CALIFORNIA",
   },
   ko: {
     brand: "MOAI",

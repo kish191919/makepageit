@@ -23,10 +23,10 @@ const copy = {
       },
       {
         title: "API Reference",
-        items: ["nx.pipe — pipeline lifecycle", "nx.observe — metrics and traces", "nx.auth — identity providers", "REST & gRPC endpoints"],
+        items: ["nx.pipe: pipeline lifecycle", "nx.observe: metrics and traces", "nx.auth: identity providers", "REST & gRPC endpoints"],
       },
     ],
-    footer: { copyright: "nexus.lab — © 2025 Nexus Systems Inc.", links: ["status", "security", "github"] },
+    footer: { copyright: "nexus.lab · © 2025 Nexus Systems Inc.", links: ["status", "security", "github"] },
   },
   ko: {
     nav: ["/platform", "/docs", "/pricing", "/changelog"],

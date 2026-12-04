@@ -73,9 +73,10 @@ function TermsEn() {
       </p>
       <p className="mt-3 leading-relaxed">
         <strong>Billing entity.</strong> All payments for {site.legal.brand} are processed by {site.legal.operator},
-        the legal operator of the {site.legal.brand} service. Charges will appear on your card statement as
-        &ldquo;CLOUDMASTERIT LLC&rdquo; or a similar descriptor. Receipts and invoices are issued by{" "}
-        {site.legal.operator}. For any billing inquiries, contact{" "}
+        the legal operator of the {site.legal.brand} service, doing business as {site.legal.brand}. Charges will
+        appear on your card statement as &ldquo;MAKEPAGEIT&rdquo; or a similar descriptor; subscriptions started
+        before December 3, 2026 may continue to appear as &ldquo;CLOUDMASTERIT LLC&rdquo;. Receipts and invoices are
+        issued under the {site.legal.brand} name. For any billing inquiries, contact{" "}
         <a href={`mailto:${site.legal.contactEmail}`} className="text-brand-600 hover:underline">
           {site.legal.contactEmail}
         </a>
@@ -188,8 +189,9 @@ function TermsKo() {
       </p>
       <p className="mt-3 leading-relaxed break-keep">
         <strong>결제 주체.</strong> {site.legal.brandKo}의 모든 결제는 {site.legal.brandKo} 서비스의 운영 법인인{" "}
-        {site.legal.operator}에서 처리됩니다. 카드 명세서에는 &ldquo;CLOUDMASTERIT LLC&rdquo; 또는 유사 표기로
-        나타날 수 있으며, 영수증과 인보이스 또한 {site.legal.operator} 명의로 발행됩니다. 결제 관련 문의는{" "}
+        {site.legal.operator}에서 처리됩니다. 카드 명세서에는 &ldquo;MAKEPAGEIT&rdquo; 또는 유사 표기로 나타나며,
+        2026년 12월 3일 이전에 시작된 구독은 계속 &ldquo;CLOUDMASTERIT LLC&rdquo;로 표시될 수 있습니다. 영수증과
+        인보이스는 {site.legal.brandKo}(MakePageIT) 명의로 발행됩니다. 결제 관련 문의는{" "}
         <a href={`mailto:${site.legal.contactEmail}`} className="text-brand-600 hover:underline">
           {site.legal.contactEmail}
         </a>

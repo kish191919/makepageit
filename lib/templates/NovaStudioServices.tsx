@@ -48,13 +48,13 @@ const copy = {
     ],
     processTitle: "How it works",
     process: [
-      { step: "01", title: "Inquiry", desc: "Send your date and concept — we reply within 24 hours." },
+      { step: "01", title: "Inquiry", desc: "Send your date and concept, and we reply within 24 hours." },
       { step: "02", title: "Consult", desc: "A short call to lock the shot list, location, and timeline." },
       { step: "03", title: "Shoot", desc: "We show up, keep it relaxed, and chase the light." },
       { step: "04", title: "Delivery", desc: "Edited gallery delivered within 5-10 business days." },
     ],
     ctaTitle: "Ready to book?",
-    ctaBody: "Tell us the date and the concept — the details we'll figure out together.",
+    ctaBody: "Tell us the date and the concept. The details we'll figure out together.",
     ctaButton: "Start an inquiry →",
     footer: { copyright: "© 2025 Nova Studio · Brooklyn", links: { instagram: "Instagram", vimeo: "Vimeo", mail: "Mail" } },
   },
@@ -180,7 +180,7 @@ export default function NovaStudioServices({ lang }: { lang: Lang }) {
               <ul className="mt-6 space-y-2 text-sm text-white/60">
                 {s.includes.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span className="text-white/30">—</span>
+                    <span className="text-white/30">{lang === "en" ? "•" : "—"}</span>
                     <span className="break-keep text-pretty">{item}</span>
                   </li>
                 ))}

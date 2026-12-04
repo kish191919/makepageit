@@ -16,13 +16,13 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   const item = getPortfolios("en").find((p) => p.id === params.id);
   const dict = getDict("en");
   if (!item) return { title: dict.notFoundTemplate };
-  const tagLine = item.tags.length ? ` — ${item.tags.join(", ")}` : "";
+  const tagLine = item.tags.length ? ` Tags: ${item.tags.join(", ")}` : "";
   return {
     title: `${item.client} (${item.category}) | Web design case study`,
     description: `${item.client} ${item.category.toLowerCase()} case study by MAKEPAGEIT. ${item.description}${tagLine}.`,
     alternates: pageAlternates("en", `/portfolio/${item.id}`),
     openGraph: {
-      title: `${item.client} — ${item.category}`,
+      title: `${item.client}: ${item.category}`,
       description: item.description,
       images: [item.image],
       type: "article",

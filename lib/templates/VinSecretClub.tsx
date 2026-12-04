@@ -8,17 +8,17 @@ import { MenuIcon } from "@/components/MenuIcon";
 const copy = {
   en: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],
-    eyebrow: "— MEMBERSHIP",
+    eyebrow: "MEMBERSHIP",
     title: "Join the club",
     intro:
       "One curated shipment a month, chosen by our sommelier from wineries you won't find at retail. Pause, skip, or cancel anytime.",
-    stepsEyebrow: "— HOW IT WORKS",
+    stepsEyebrow: "HOW IT WORKS",
     steps: [
       { n: "01", title: "Sommelier selects", desc: "Our buyer tastes through the month's finds and picks what earns a place in the box." },
       { n: "02", title: "Delivered monthly", desc: "Climate-controlled shipping at 18°C, replaced immediately on any damage." },
-      { n: "03", title: "Taste & fine-tune", desc: "Rate what you drink — the next box leans toward what you actually loved." },
+      { n: "03", title: "Taste & fine-tune", desc: "Rate what you drink. The next box leans toward what you actually loved." },
     ],
-    membershipSection: { eyebrow: "— MEMBERSHIP", title: "Club plans" },
+    membershipSection: { eyebrow: "MEMBERSHIP", title: "Club plans" },
     plans: [
       { tier: "DISCOVER", count: "2 bottles / month", price: "$55", desc: "For those just getting acquainted" },
       { tier: "CONNOISSEUR", count: "4 bottles / month", price: "$120", desc: "For the discerning palate", best: true },
@@ -27,13 +27,13 @@ const copy = {
     perMonthSuffix: "/ month",
     bestBadge: "MOST CHOSEN",
     startCta: "START",
-    faqEyebrow: "— FAQ",
+    faqEyebrow: "FAQ",
     faqs: [
-      { q: "Can I cancel anytime?", a: "Yes — pause or cancel from your account before the next billing date, no penalty." },
+      { q: "Can I cancel anytime?", a: "Yes. Pause or cancel from your account before the next billing date, no penalty." },
       { q: "Where do you ship?", a: "All 50 states, via licensed carriers, in climate-controlled packaging." },
-      { q: "Can I gift a membership?", a: "Yes — gift subscriptions run 3, 6, or 12 months and start with a welcome card." },
+      { q: "Can I gift a membership?", a: "Yes. Gift subscriptions run 3, 6, or 12 months and start with a welcome card." },
     ],
-    footer: "© 2025 VIN SECRET — Licensed wine retailer NY",
+    footer: "© 2025 VIN SECRET · Licensed wine retailer NY",
   },
   ko: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],

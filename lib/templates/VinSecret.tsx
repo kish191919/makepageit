@@ -11,13 +11,13 @@ const copy = {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],
     joinCta: "JOIN CLUB",
     hero: {
-      eyebrow: "— PRIVATE WINE CLUB",
+      eyebrow: "PRIVATE WINE CLUB",
       titleA: "One bottle, picked by",
       titleB: "your sommelier each month.",
       body: "We curate boutique wineries that don't make it to American shelves. Members drink what's not for sale anywhere else.",
     },
     promise: {
-      eyebrow: "— OUR PROMISE",
+      eyebrow: "OUR PROMISE",
       titleA: "Every bottle",
       titleB: "carries a story.",
       body: "Our buyer spends six months a year in Europe. We sit across the table from each winemaker, listen to what their year held, and choose the wine from there.",
@@ -27,13 +27,13 @@ const copy = {
         "Climate-controlled 18°C delivery; replaced on damage",
       ],
     },
-    monthSection: { eyebrow: "— THIS MONTH", title: "April's cellar" },
+    monthSection: { eyebrow: "THIS MONTH", title: "April's cellar" },
     wines: [
       { name: "Château Lavigne 2018", region: "Bordeaux, France", notes: "Black currant · Cedar · Leather", price: "$135", image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&q=80&auto=format&fit=crop" },
       { name: "Allegro Brunello 2017", region: "Tuscany, Italy", notes: "Cherry · Tobacco · Earth", price: "$185", image: "https://images.unsplash.com/photo-1547595628-c61a29f496f0?w=900&q=80&auto=format&fit=crop" },
       { name: "Rias Albariño 2022", region: "Galicia, Spain", notes: "Peach · Mineral · Citrus", price: "$62", image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=900&q=80&auto=format&fit=crop" },
     ],
-    membershipSection: { eyebrow: "— MEMBERSHIP", title: "Club plans" },
+    membershipSection: { eyebrow: "MEMBERSHIP", title: "Club plans" },
     plans: [
       { tier: "DISCOVER", count: "2 bottles / month", price: "$55", desc: "For those just getting acquainted" },
       { tier: "CONNOISSEUR", count: "4 bottles / month", price: "$120", desc: "For the discerning palate", best: true },
@@ -42,7 +42,7 @@ const copy = {
     perMonthSuffix: "/ month",
     bestBadge: "MOST CHOSEN",
     startCta: "START",
-    footer: "© 2025 VIN SECRET — Licensed wine retailer NY",
+    footer: "© 2025 VIN SECRET · Licensed wine retailer NY",
   },
   ko: {
     nav: ["CELLAR", "CLUB", "JOURNAL", "SOMMELIER"],

@@ -61,7 +61,7 @@ const copy = {
     ],
     footer: {
       address: "Denver Hanin Weekly · Aurora, CO",
-      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT — fictional listings for demonstration only.",
+      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT. Fictional listings for demonstration only.",
     },
   },
   ko: {

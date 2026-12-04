@@ -122,7 +122,7 @@ export default function LumiereClinicReviews({ lang }: { lang: Lang }) {
             <div key={i} className="rounded-2xl border border-slate-200 p-6">
               <div className="text-[#f0a04b]">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</div>
               <p className="mt-4 text-sm leading-relaxed text-slate-700 break-keep text-pretty">“{r.text}”</p>
-              <p className="mt-5 text-xs text-slate-500">— {r.who}</p>
+              <p className="mt-5 text-xs text-slate-500">{lang === "en" ? "" : "— "}{r.who}</p>
             </div>
           ))}
         </div>

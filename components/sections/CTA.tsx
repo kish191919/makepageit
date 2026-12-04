@@ -31,7 +31,7 @@ export default function CTA({ lang }: { lang: Lang }) {
             <br />
             {renderSegments(dict.cta_section.title.line2)}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-ink-200 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl whitespace-pre-line text-base text-ink-200 sm:text-lg">
             {renderSegments(dict.cta_section.body)}
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">

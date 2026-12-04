@@ -17,7 +17,7 @@ const copy = {
         date: "MAR 2025",
         title: "Cupping Notes: Ethiopia Yirgacheffe, Spring Harvest",
         excerpt:
-          "This lot arrived brighter than last year's — more jasmine up front, less of the usual stone fruit. We re-ran the cupping table three times before we trusted our own notes.",
+          "This lot arrived brighter than last year's, with more jasmine up front, less of the usual stone fruit. We re-ran the cupping table three times before we trusted our own notes.",
         image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80&auto=format&fit=crop",
       },
       {

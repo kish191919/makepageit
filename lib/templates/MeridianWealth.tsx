@@ -14,7 +14,7 @@ const copy = {
     hero: {
       eyebrow: "FEE-ONLY FIDUCIARY ADVISORS",
       title: ["Financial confidence, ", "built to last."],
-      body: "Meridian Wealth Partners is an independent, fee-only advisory firm helping individuals and families plan, invest, and preserve wealth across generations. No commissions, no proprietary products — only advice aligned with your interests.",
+      body: "Meridian Wealth Partners is an independent, fee-only advisory firm helping individuals and families plan, invest, and preserve wealth across generations. No commissions, no proprietary products. Only advice aligned with your interests.",
       ctaPrimary: "Schedule a Consultation",
       ctaSecondary: "Our Approach",
     },
@@ -30,7 +30,7 @@ const copy = {
       { title: "Wealth Management & Investing", desc: "Evidence-based portfolio construction, tax-aware rebalancing, and ongoing risk management." },
       { title: "Estate & Legacy Planning", desc: "Coordinated trust and estate strategy that works alongside your attorney to protect what you've built." },
       { title: "Tax-Efficient Strategies", desc: "Asset location, Roth conversions, and charitable planning designed to minimize lifetime tax drag." },
-      { title: "Insurance & Risk Planning", desc: "Independent review of life, disability, and liability coverage — no products sold, no commissions earned." },
+      { title: "Insurance & Risk Planning", desc: "Independent review of life, disability, and liability coverage. No products sold, no commissions earned." },
       { title: "Business Owner Planning", desc: "Exit planning, cash-flow structuring, and retirement-plan design for founders and partners." },
     ],
     viewMore: "LEARN MORE →",

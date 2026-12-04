@@ -13,7 +13,7 @@ const copy = {
     advertiseCta: "Advertise With Us",
     label: "ADVERTISE",
     title: "Put your business in front of Denver's Korean-American community",
-    intro: "Directory listings, homepage banners, and sponsored articles — pick the package that fits your business.",
+    intro: "Directory listings, homepage banners, and sponsored articles. Pick the package that fits your business.",
     packages: [
       { name: "Directory Listing", price: "$49/mo", desc: "Category placement with logo, blurb, and contact info.", featured: false },
       { name: "Homepage Banner", price: "$199/mo", desc: "Rotating banner on the homepage and news pages.", featured: true },
@@ -40,7 +40,7 @@ const copy = {
     },
     footer: {
       address: "Denver Hanin Weekly · Aurora, CO",
-      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT — form is a non-functional demo.",
+      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT. The form is a non-functional demo.",
     },
   },
   ko: {

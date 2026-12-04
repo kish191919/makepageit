@@ -11,7 +11,7 @@ const copy = {
     nav: ["Work", "Practice", "Press", "Contact"],
     inquireCta: "Inquire",
     eyebrow: "Work",
-    title: "Selected work, 2019 — 2024",
+    title: "Selected work, 2019 to 2024",
     intro:
       "Twenty-six buildings, twelve architects, one office. Below is a longer view of the projects that define how Arco builds.",
     projectLabels: { place: "Place", year: "Year", numberLabel: "No." },
@@ -29,7 +29,7 @@ const copy = {
         { label: "Los Angeles Office", lines: ["188 Beverly Blvd, LA 90048", "+1 (213) 555-0099"] },
         { label: "Inquiries", lines: ["studio@arco-atelier.com"] },
       ],
-      copyright: "© 2025 ARCO ATELIER — All works are copyright of the firm.",
+      copyright: "© 2025 ARCO ATELIER. All works are copyright of the firm.",
     },
   },
   ko: {

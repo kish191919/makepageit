@@ -44,7 +44,7 @@ const copy = {
         ],
       },
     ],
-    footer: { copyright: "nexus.lab — © 2025 Nexus Systems Inc.", links: ["status", "security", "github"] },
+    footer: { copyright: "nexus.lab · © 2025 Nexus Systems Inc.", links: ["status", "security", "github"] },
   },
   ko: {
     nav: ["/platform", "/docs", "/pricing", "/changelog"],

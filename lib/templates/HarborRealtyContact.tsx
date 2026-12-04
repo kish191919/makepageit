@@ -13,7 +13,7 @@ const copy = {
     bookCta: "Schedule a Showing",
     eyebrow: "GET IN TOUCH",
     title: ["Curious what your", "home is worth?"],
-    body: "Request a complimentary valuation or schedule a private tour — our team typically responds within a few hours.",
+    body: "Request a complimentary valuation or schedule a private tour. Our team typically responds within a few hours.",
     rows: [
       { label: "CALL", value: "(203) 555-0142" },
       { label: "EMAIL", value: "hello@harborandvale.com" },

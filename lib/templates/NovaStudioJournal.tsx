@@ -12,7 +12,7 @@ const copy = {
     bookCta: "Book",
     eyebrow: "Journal",
     title: "Notes from behind the camera.",
-    intro: "Field notes, behind-the-scenes, and the odd piece of gear advice — updated after most shoots.",
+    intro: "Field notes, behind-the-scenes, and the odd piece of gear advice, updated after most shoots.",
     posts: [
       {
         date: "Aug 12, 2025",
@@ -47,7 +47,7 @@ const copy = {
       {
         date: "Nov 8, 2024",
         title: "What six years in one studio has taught us about light",
-        excerpt: "The same window, every season — notes on watching light change over years, not days.",
+        excerpt: "The same window, every season. Notes on watching light change over years, not days.",
         img: "https://images.unsplash.com/photo-1554080353-321e452ccf19?w=900&q=80&auto=format&fit=crop",
       },
     ],

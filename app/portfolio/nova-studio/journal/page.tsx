@@ -6,7 +6,7 @@ import { breadcrumbSchema, jsonLdScriptProps } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "Journal | Nova Studio",
   description:
-    "Field notes and behind-the-scenes from recent shoots — the journal from Nova Studio, a photographer homepage template page by MAKEPAGEIT.",
+    "Field notes and behind-the-scenes from recent shoots. The journal from Nova Studio, a photographer homepage template page by MAKEPAGEIT.",
   alternates: {
     languages: {
       en: "/portfolio/nova-studio/journal",

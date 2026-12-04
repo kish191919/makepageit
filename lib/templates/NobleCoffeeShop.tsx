@@ -42,7 +42,7 @@ const copy = {
     subscriptionEyebrow: "SUBSCRIPTION",
     subscriptionTitle: "Beans, on repeat",
     subscriptionBody:
-      "Pick a bag, pick a rhythm — every two or four weeks — and we'll roast and ship it automatically. Pause or swap the origin any time.",
+      "Pick a bag, pick a rhythm (every two or four weeks), and we'll roast and ship it automatically. Pause or swap the origin any time.",
     subscriptionCta: "Every 2 weeks · from $19/bag",
     footer: "© 2025 NOBLE COFFEE ROASTERS",
   },

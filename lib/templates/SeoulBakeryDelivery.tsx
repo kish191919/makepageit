@@ -16,7 +16,7 @@ const copy = {
     steps: [
       { n: "01", title: "Order by 2 PM", body: "Place your order online any time before 2 PM for next-morning delivery." },
       { n: "02", title: "Baked at 4 AM", body: "Your bread goes into the oven at 4 AM, using the same starter and process we've used for 20 years." },
-      { n: "03", title: "Delivered by 8 AM", body: "Out of the oven and onto a delivery route — every order arrives by 8 AM, still fragrant." },
+      { n: "03", title: "Delivered by 8 AM", body: "Out of the oven and onto a delivery route. Every order arrives by 8 AM, still fragrant." },
     ],
     zonesTitle: "Delivery zones",
     zones: ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island", "Select ZIP codes in Nassau & Westchester"],
@@ -29,7 +29,7 @@ const copy = {
     faqTitle: "Delivery FAQ",
     faq: [
       { q: "When exactly will my order arrive?", a: "All next-day orders arrive between 6 and 8 AM. You'll get a text when your driver is 15 minutes out." },
-      { q: "Can I pick a delivery window?", a: "Not yet — every order ships in the same early-morning batch so your bread is always fresh, not sitting in a warehouse overnight." },
+      { q: "Can I pick a delivery window?", a: "Not yet. Every order ships in the same early-morning batch so your bread is always fresh, not sitting in a warehouse overnight." },
       { q: "What if I'm not home?", a: "We'll leave your order at the door in an insulated bag. Let us know delivery notes at checkout." },
     ],
   },

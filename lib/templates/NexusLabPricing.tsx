@@ -36,7 +36,7 @@ const copy = {
         features: ["Unlimited events", "Dedicated infrastructure", "99.99% SLA", "Solutions engineer on call"],
       },
     ],
-    footer: { copyright: "nexus.lab — © 2025 Nexus Systems Inc.", links: ["status", "security", "github"] },
+    footer: { copyright: "nexus.lab · © 2025 Nexus Systems Inc.", links: ["status", "security", "github"] },
   },
   ko: {
     nav: ["/platform", "/docs", "/pricing", "/changelog"],

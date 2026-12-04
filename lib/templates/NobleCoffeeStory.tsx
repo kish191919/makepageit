@@ -12,7 +12,7 @@ const copy = {
     eyebrow: "OUR STORY",
     title: ["We start with", "the origin."],
     intro:
-      "Santa Bárbara in Guatemala. Yirgacheffe Kochere in Ethiopia. Each year we visit the hands the cup begins in. Roast profiles are redrawn every season — and we drink the difference at the bar with our guests.",
+      "Santa Bárbara in Guatemala. Yirgacheffe Kochere in Ethiopia. Each year we visit the hands the cup begins in. Roast profiles are redrawn every season, and we drink the difference at the bar with our guests.",
     stats: [
       { value: "12", label: "FARMS" },
       { value: "7DAYS", label: "FRESH" },

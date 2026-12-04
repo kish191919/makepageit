@@ -15,7 +15,7 @@ const copy = {
     officesTitle: "Offices",
     formTitle: "Send an inquiry",
     labels: { name: "Name", email: "Email", project: "Project type", message: "Message" },
-    placeholders: { name: "Jane Doe", email: "you@example.com", message: "Tell us about the site — location, size, timeline." },
+    placeholders: { name: "Jane Doe", email: "you@example.com", message: "Tell us about the site: location, size, timeline." },
     projectTypes: ["Residential", "Civic / Public", "Interior", "Other"],
     submit: "Send inquiry",
     footer: {
@@ -24,7 +24,7 @@ const copy = {
         { label: "Los Angeles Office", lines: ["188 Beverly Blvd, LA 90048", "+1 (213) 555-0099"] },
         { label: "Inquiries", lines: ["studio@arco-atelier.com"] },
       ],
-      copyright: "© 2025 ARCO ATELIER — All works are copyright of the firm.",
+      copyright: "© 2025 ARCO ATELIER. All works are copyright of the firm.",
     },
   },
   ko: {

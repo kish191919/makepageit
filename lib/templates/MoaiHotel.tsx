@@ -19,17 +19,17 @@ const copy = {
       cta: "View Available Dates",
     },
     philosophy: {
-      eyebrow: "— OUR PHILOSOPHY",
+      eyebrow: "OUR PHILOSOPHY",
       titleA: "While you stay,",
       titleB: "the world recedes.",
-      body: "Moai is not a hotel — it is the hours you spend here. One butler is assigned to each suite, present from arrival to departure to handle every contact with the world outside.",
+      body: "Moai is not a hotel. It is the hours you spend here. One butler is assigned to each suite, present from arrival to departure to handle every contact with the world outside.",
       stats: [
         { v: "28", l: "SUITES" },
         { v: "1:1", l: "BUTLER" },
         { v: "38Y", l: "LEGACY" },
       ],
     },
-    roomsSection: { eyebrow: "— ROOMS", title: "Where to stay", viewAll: "VIEW ALL →" },
+    roomsSection: { eyebrow: "ROOMS", title: "Where to stay", viewAll: "VIEW ALL →" },
     rooms: [
       { name: "Ocean Suite", size: "880 sq ft · King", price: "$580", image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80&auto=format&fit=crop" },
       { name: "Pool Villa", size: "1,570 sq ft · private pool", price: "$1,180", image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&q=80&auto=format&fit=crop" },
@@ -37,7 +37,7 @@ const copy = {
     ],
     fromLabel: "FROM",
     nightLabel: "/ NIGHT",
-    experiences: { eyebrow: "— EXPERIENCES", title: "How time is kept" },
+    experiences: { eyebrow: "EXPERIENCES", title: "How time is kept" },
     amenities: [
       ["01", "Infinity Pool", "An edge that meets the horizon, off the cliff"] as [string, string, string],
       ["02", "Mediterranean Spa", "Mediterranean-style oil treatments"] as [string, string, string],
@@ -45,12 +45,12 @@ const copy = {
       ["04", "Private Yacht", "Sunset cruises on the resort's private yacht"] as [string, string, string],
     ],
     reserve: {
-      eyebrow: "— RESERVE",
+      eyebrow: "RESERVE",
       titleA: "Twenty-eight rooms only,",
       titleB: "one guest at a time.",
       cta: "CONCIERGE +1 (831) 555 0028",
     },
-    footer: "© 2025 THE WAYFARER HOTEL & RESORT — BIG SUR, CALIFORNIA",
+    footer: "© 2025 THE WAYFARER HOTEL & RESORT · BIG SUR, CALIFORNIA",
   },
   ko: {
     brand: "MOAI",

@@ -10,9 +10,9 @@ const copy = {
   en: {
     brand: "WAYFARER",
     nav: ["STAY", "DINE", "SPA", "JOURNAL"],
-    eyebrow: "— DINE",
+    eyebrow: "DINE",
     title: "A cellar, a fire, and the sea beyond it",
-    intro: "Three ways to eat at the Wayfarer, each built around the same view — seated among 350 labels, at a chef's counter, or on a terrace lit by the cliff at dusk.",
+    intro: "Three ways to eat at the Wayfarer, each built around the same view: seated among 350 labels, at a chef's counter, or on a terrace lit by the cliff at dusk.",
     venues: [
       {
         name: "The Cellar",
@@ -29,11 +29,11 @@ const copy = {
       {
         name: "Terrace at Dusk",
         length: "17:00 – 20:00",
-        desc: "A shorter, lighter menu served cliffside as the light changes — the same sunset every guest asks about, with a glass in hand.",
+        desc: "A shorter, lighter menu served cliffside as the light changes. The same sunset every guest asks about, with a glass in hand.",
         image: "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1200&q=80&auto=format&fit=crop",
       },
     ],
-    footer: "© 2025 THE WAYFARER HOTEL & RESORT — BIG SUR, CALIFORNIA",
+    footer: "© 2025 THE WAYFARER HOTEL & RESORT · BIG SUR, CALIFORNIA",
   },
   ko: {
     brand: "MOAI",

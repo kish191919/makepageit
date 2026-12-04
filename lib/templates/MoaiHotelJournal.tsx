@@ -10,7 +10,7 @@ const copy = {
   en: {
     brand: "WAYFARER",
     nav: ["STAY", "DINE", "SPA", "JOURNAL"],
-    eyebrow: "— JOURNAL",
+    eyebrow: "JOURNAL",
     title: "Field notes from the cliff",
     intro: "Seasonal rituals, staff traditions, and the small details that shape a stay at the Wayfarer.",
     posts: [
@@ -18,7 +18,7 @@ const copy = {
         date: "MAR 2025",
         title: "The Butler Rotation No One Notices",
         excerpt:
-          "Guests never see the handoff between morning and evening butlers — that's the point. A look at the quiet choreography behind our 1:1 service.",
+          "Guests never see the handoff between morning and evening butlers. That's the point. A look at the quiet choreography behind our 1:1 service.",
         image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80&auto=format&fit=crop",
       },
       {
@@ -32,11 +32,11 @@ const copy = {
         date: "NOV 2024",
         title: "Thirty-Eight Years, One View",
         excerpt:
-          "A short history of the property — why the Wayfarer has never added a room, moved a wall, or changed the angle of the pool.",
+          "A short history of the property: why the Wayfarer has never added a room, moved a wall, or changed the angle of the pool.",
         image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&q=80&auto=format&fit=crop",
       },
     ],
-    footer: "© 2025 THE WAYFARER HOTEL & RESORT — BIG SUR, CALIFORNIA",
+    footer: "© 2025 THE WAYFARER HOTEL & RESORT · BIG SUR, CALIFORNIA",
   },
   ko: {
     brand: "MOAI",

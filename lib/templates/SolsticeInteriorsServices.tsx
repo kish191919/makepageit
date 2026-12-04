@@ -42,7 +42,7 @@ const copy = {
     ],
     pricingNote: {
       title: "How pricing works",
-      body: "Every engagement starts with a fixed-fee design phase, quoted after a short walkthrough — you'll always know the number before we start. Furnishings and materials are billed separately, at cost.",
+      body: "Every engagement starts with a fixed-fee design phase, quoted after a short walkthrough, so you'll always know the number before we start. Furnishings and materials are billed separately, at cost.",
     },
     ctaTitle: "Not sure which service fits?",
     ctaBody: "Tell us a little about your space and we'll recommend a starting point.",
@@ -177,7 +177,7 @@ export default function SolsticeInteriorsServices({ lang }: { lang: Lang }) {
               <ul className="mt-6 space-y-2 text-sm text-[#2b241d]/70">
                 {s.includes.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span className="text-[#c1652f]">—</span>
+                    <span className="text-[#c1652f]">{lang === "en" ? "•" : "—"}</span>
                     <span className="break-keep text-pretty">{item}</span>
                   </li>
                 ))}

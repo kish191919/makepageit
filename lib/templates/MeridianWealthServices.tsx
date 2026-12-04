@@ -25,7 +25,7 @@ const copy = {
         title: "Retirement Planning",
         desc: "Income modeling, Social Security timing, and withdrawal strategy built around the retirement you actually want.",
         detail:
-          "We model your retirement income the way you'll actually live it — month by month, not as a single lump-sum projection. That means testing Social Security claiming ages, sequencing withdrawals across account types, and stress-testing the plan against a real down market, not an average one.",
+          "We model your retirement income the way you'll actually live it: month by month, not as a single lump-sum projection. That means testing Social Security claiming ages, sequencing withdrawals across account types, and stress-testing the plan against a real down market, not an average one.",
         work: ["Retirement income & cash-flow modeling", "Social Security claiming strategy", "Withdrawal sequencing across account types"],
       },
       {
@@ -39,19 +39,19 @@ const copy = {
         title: "Estate & Legacy Planning",
         desc: "Coordinated trust and estate strategy that works alongside your attorney to protect what you've built.",
         detail:
-          "We don't draft legal documents, but we make sure the plan your attorney writes and the assets you actually hold agree with each other — beneficiary designations, titling, and trust funding are reviewed together, not left for your heirs to discover.",
+          "We don't draft legal documents, but we make sure the plan your attorney writes and the assets you actually hold agree with each other. Beneficiary designations, titling, and trust funding are reviewed together, not left for your heirs to discover.",
         work: ["Beneficiary & titling review", "Trust funding coordination", "Multi-generational transfer planning"],
       },
       {
         title: "Tax-Efficient Strategies",
         desc: "Asset location, Roth conversions, and charitable planning designed to minimize lifetime tax drag.",
         detail:
-          "Tax planning happens every year, not just in April. We look for Roth conversion windows, harvest losses where they help, and place assets in the account type that taxes them least — decisions that compound the same way your investments do.",
+          "Tax planning happens every year, not just in April. We look for Roth conversion windows, harvest losses where they help, and place assets in the account type that taxes them least. These are decisions that compound the same way your investments do.",
         work: ["Roth conversion window analysis", "Tax-loss & tax-gain harvesting", "Asset location across account types"],
       },
       {
         title: "Insurance & Risk Planning",
-        desc: "Independent review of life, disability, and liability coverage — no products sold, no commissions earned.",
+        desc: "Independent review of life, disability, and liability coverage. No products sold, no commissions earned.",
         detail:
           "We review your existing coverage for gaps and overlaps the way an outside auditor would, because we have no product to sell you. If a policy is doing its job, we say so; if it isn't, we tell you exactly what's missing.",
         work: ["Life & disability coverage audit", "Liability & umbrella policy review", "Coverage-gap identification, no sales"],
@@ -60,7 +60,7 @@ const copy = {
         title: "Business Owner Planning",
         desc: "Exit planning, cash-flow structuring, and retirement-plan design for founders and partners.",
         detail:
-          "Owner wealth is usually concentrated in the business itself. We work backward from your eventual exit — valuation readiness, retirement-plan design for the company, and personal cash-flow structuring that doesn't depend on a sale closing on schedule.",
+          "Owner wealth is usually concentrated in the business itself. We work backward from your eventual exit: valuation readiness, retirement-plan design for the company, and personal cash-flow structuring that doesn't depend on a sale closing on schedule.",
         work: ["Exit & succession readiness", "Company retirement-plan design", "Owner cash-flow structuring"],
       },
     ],
@@ -69,12 +69,12 @@ const copy = {
     process: [
       { step: "01", title: "Discovery Call", desc: "A complimentary 30-minute call to understand your goals and confirm we're a fit." },
       { step: "02", title: "Plan Build", desc: "We build a written financial plan before recommending a single investment." },
-      { step: "03", title: "Implementation", desc: "Accounts are opened, funded, and positioned according to the plan — no proprietary products." },
+      { step: "03", title: "Implementation", desc: "Accounts are opened, funded, and positioned according to the plan, with no proprietary products." },
       { step: "04", title: "Ongoing Advice", desc: "Quarterly check-ins and unlimited access to your advisor as life and markets change." },
     ],
     cta: {
       title: "Not sure which service fits your situation?",
-      body: "Tell us where you're starting from — we'll map the right services to your goals, free of charge.",
+      body: "Tell us where you're starting from and we'll map the right services to your goals, free of charge.",
       button: "Schedule a Consultation",
     },
     footer: "© 2025 Meridian Wealth Partners.",

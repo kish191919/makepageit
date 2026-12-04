@@ -27,7 +27,7 @@ const copy = {
       { step: "04", title: "Negotiate & Close", desc: "We field every offer, negotiate terms on your behalf, and manage the paperwork through to closing day." },
     ],
     ctaTitle: "Curious what your home is worth?",
-    ctaBody: "Request a complimentary valuation — our team typically responds within a few hours.",
+    ctaBody: "Request a complimentary valuation. Our team typically responds within a few hours.",
     ctaButton: "Get a Free Valuation",
     footer: "© 2025 Harbor & Vale Realty. Equal Housing Opportunity.",
   },

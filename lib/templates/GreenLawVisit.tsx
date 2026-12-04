@@ -13,7 +13,7 @@ const copy = {
     bookCta: "Book a Consult",
     eyebrow: "CONSULTATION",
     title: ["The fastest path", "is the right consult."],
-    body: "A 30-minute initial consult, free of charge. We map the matter together — most cases get worse the longer they wait.",
+    body: "A 30-minute initial consult, free of charge. We map the matter together. Most cases get worse the longer they wait.",
     rows: [
       { label: "CALL", value: "(212) 555-0188" },
       { label: "EMAIL", value: "contact@greenelaw.com" },
@@ -28,15 +28,15 @@ const copy = {
     ] as [string, string][],
     processSection: { eyebrow: "WHAT HAPPENS NEXT", title: "From submission to a scheduled call" },
     process: [
-      { step: "01", title: "Submit the form", desc: "Tell us what's happening in a few sentences — no case number or documents required yet." },
+      { step: "01", title: "Submit the form", desc: "Tell us what's happening in a few sentences. No case number or documents required yet." },
       { step: "02", title: "An attorney reviews", desc: "The right practice lead reads your submission personally, usually within a few hours." },
       { step: "03", title: "We schedule a call", desc: "You'll get a text or email to confirm a 30-minute consult, free of charge." },
     ],
     faqLabel: "FAQ",
     faq: [
-      { q: "Is the initial consult really free?", a: "Yes — the first 30-minute call is free of charge, whether or not you retain us afterward." },
+      { q: "Is the initial consult really free?", a: "Yes. The first 30-minute call is free of charge, whether or not you retain us afterward." },
       { q: "Is what I share confidential?", a: "Yes. Attorney-client privilege applies from the first conversation, even before any engagement is signed." },
-      { q: "What should I bring to the call?", a: "Nothing is required. If you have relevant documents — a contract, a notice, an agreement — having them nearby helps, but isn't necessary to get started." },
+      { q: "What should I bring to the call?", a: "Nothing is required. If you have relevant documents (a contract, a notice, an agreement), having them nearby helps, but isn't necessary to get started." },
     ],
     formTitle: "Request a Consultation",
     formNote: "An attorney will follow up within 24 hours.",

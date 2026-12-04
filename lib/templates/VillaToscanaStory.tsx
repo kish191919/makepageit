@@ -10,7 +10,7 @@ const copy = {
   en: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],
     reserveCta: "RESERVE",
-    eyebrow: "— OUR STORY",
+    eyebrow: "OUR STORY",
     title: "Fourteen years of not rushing",
     intro:
       "Villa Toscana opened in 2011 with one rule that hasn't changed since: nothing leaves the kitchen before it's ready, and no course arrives before the last one is finished.",
@@ -27,12 +27,12 @@ const copy = {
       { year: "2025", label: "Still 14 seats a night. Still one tasting menu. Still no rush." },
     ],
     closing: {
-      eyebrow: "— PHILOSOPHY",
+      eyebrow: "PHILOSOPHY",
       titleA: "Slowness,",
       titleB: "the deepest seasoning.",
-      body: "At Villa Toscana, dinner runs about two and a half hours. We start the next course only when you have finished this one. Every pasta is rolled by hand after you order. Every wine is decanted just before pouring. To us, dinner is not a service — it is an essay.",
+      body: "At Villa Toscana, dinner runs about two and a half hours. We start the next course only when you have finished this one. Every pasta is rolled by hand after you order. Every wine is decanted just before pouring. To us, dinner is not a service. It is an essay.",
     },
-    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 — Cucina Toscana, NYC" },
+    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 Cucina Toscana, NYC" },
   },
   ko: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],

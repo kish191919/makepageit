@@ -19,7 +19,7 @@ const copy = {
         title: "General & Preventive",
         desc: "Cleanings, exams, and digital X-rays",
         detail:
-          "Twice-a-year cleanings, a full exam, and low-radiation digital X-rays to catch problems early — the foundation of every visit here.",
+          "Twice-a-year cleanings, a full exam, and low-radiation digital X-rays to catch problems early. It's the foundation of every visit here.",
         duration: "45 min",
         price: "Most insurance accepted",
       },
@@ -43,7 +43,7 @@ const copy = {
         title: "Same-Day Crowns",
         desc: "CEREC same-visit restorations",
         detail:
-          "In-office milling means a custom porcelain crown is designed, made, and placed in one appointment — no temporary, no second visit.",
+          "In-office milling means a custom porcelain crown is designed, made, and placed in one appointment. No temporary, no second visit.",
         duration: "90 min",
         price: "One visit, no temporary",
       },
@@ -59,7 +59,7 @@ const copy = {
         title: "Root Canal Therapy",
         desc: "Save the tooth, stop the pain",
         detail:
-          "Modern rotary instruments and local anesthesia make root canals far more comfortable than their reputation suggests — most patients say it felt like a filling.",
+          "Modern rotary instruments and local anesthesia make root canals far more comfortable than their reputation suggests. Most patients say it felt like a filling.",
         duration: "60–90 min",
         price: "Most insurance accepted",
       },
@@ -67,7 +67,7 @@ const copy = {
         title: "Emergency Dental Care",
         desc: "Same-day relief for urgent issues",
         detail:
-          "Chipped tooth, lost filling, or sudden pain — call before 2 PM and we'll typically see you the same day.",
+          "Chipped tooth, lost filling, or sudden pain? Call before 2 PM and we'll typically see you the same day.",
         duration: "Varies",
         price: "Same-day slots held daily",
       },

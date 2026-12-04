@@ -12,7 +12,7 @@ const copy = {
     bookCta: "Book a Consult",
     eyebrow: "NOTABLE CASES",
     title: "Results, not just billing hours",
-    intro: "A sample of matters we've closed across corporate, IP, employment, and white-collar defense — the challenge, our approach, and how it ended.",
+    intro: "A sample of matters we've closed across corporate, IP, employment, and white-collar defense: the challenge, our approach, and how it ended.",
     stats: [
       { v: "$40M+", l: "Deal value closed" },
       { v: "60+", l: "Trials & hearings" },
@@ -31,7 +31,7 @@ const copy = {
       },
       {
         tag: "Intellectual Property",
-        title: "Trademark infringement — mid-market apparel brand",
+        title: "Trademark infringement: mid-market apparel brand",
         result: "Full win, no appeal",
         challenge: "A competitor launched a near-identical mark weeks before our client's national retail rollout.",
         approach: "We filed for a preliminary injunction within days and built a consumer-confusion record ahead of the hearing.",

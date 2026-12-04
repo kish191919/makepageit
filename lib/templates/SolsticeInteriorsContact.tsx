@@ -21,7 +21,7 @@ const copy = {
       { label: "HOURS", value: "Mon–Fri, 9am–5pm CT" },
     ],
     formTitle: "Start Your Project",
-    formNote: "Tell us a little about your home — a designer will reach out to schedule your consult.",
+    formNote: "Tell us a little about your home and a designer will reach out to schedule your consult.",
     placeholders: {
       name: "Full name",
       phone: "Phone number",

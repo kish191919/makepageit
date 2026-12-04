@@ -15,7 +15,7 @@ const copy = {
       "Our roastery and café share one room. You can drink the beans you just smelled coming out of the drum.",
     rows: [
       { label: "ADDRESS", value: "164 Wythe Avenue, Brooklyn NY 11249" },
-      { label: "HOURS", value: "Daily 8am — 9pm (closed Mondays)" },
+      { label: "HOURS", value: "Daily 8am to 9pm (closed Mondays)" },
       { label: "CALL", value: "(718) 555-0188" },
     ],
     infoEyebrow: "GOOD TO KNOW",

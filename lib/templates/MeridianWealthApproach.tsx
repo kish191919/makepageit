@@ -13,7 +13,7 @@ const copy = {
     eyebrow: "OUR APPROACH",
     title: "How we think about your money",
     intro:
-      "Not every advisor works the same way. Ours is built around four commitments that don't change when markets do, and a process that treats the plan as the product — the portfolio just follows from it.",
+      "Not every advisor works the same way. Ours is built around four commitments that don't change when markets do, and a process that treats the plan as the product. The portfolio just follows from it.",
     stats: [
       { v: "$420M+", l: "Assets under advisement" },
       { v: "18 yrs", l: "Avg. advisor experience" },
@@ -24,7 +24,7 @@ const copy = {
     pillars: [
       {
         title: "Fee-Only, Always",
-        desc: "We're paid only by you, on a transparent fee schedule — never by commission, and never by a fund company for putting you into their product.",
+        desc: "We're paid only by you, on a transparent fee schedule. Never by commission, and never by a fund company for putting you into their product.",
       },
       {
         title: "Fiduciary by Default",
@@ -36,24 +36,24 @@ const copy = {
       },
       {
         title: "Evidence Over Prediction",
-        desc: "Portfolios are built on decades of asset-pricing research, not on forecasting where the market goes next month. Nobody knows that reliably — including us.",
+        desc: "Portfolios are built on decades of asset-pricing research, not on forecasting where the market goes next month. Nobody knows that reliably, including us.",
       },
     ],
     processSection: { eyebrow: "INVESTMENT PROCESS", title: "From goals to a portfolio built to hold" },
     process: [
-      { step: "01", title: "Define the Goal", desc: "Every dollar is assigned a job — retirement income, a home purchase, a legacy gift — before it's assigned an investment." },
+      { step: "01", title: "Define the Goal", desc: "Every dollar is assigned a job (retirement income, a home purchase, a legacy gift) before it's assigned an investment." },
       { step: "02", title: "Set the Risk Budget", desc: "We size risk to the goal's timeline and your ability to stay invested through a real drawdown, not a risk-tolerance quiz score." },
-      { step: "03", title: "Build the Portfolio", desc: "Low-cost, broadly diversified funds selected for the role they play — no proprietary products, no fund-company kickbacks." },
-      { step: "04", title: "Rebalance on Bands", desc: "We trade when allocations drift past a set threshold, not on a calendar — fewer, more meaningful trades, more tax-loss opportunities captured." },
+      { step: "03", title: "Build the Portfolio", desc: "Low-cost, broadly diversified funds selected for the role they play. No proprietary products, no fund-company kickbacks." },
+      { step: "04", title: "Rebalance on Bands", desc: "We trade when allocations drift past a set threshold, not on a calendar. That means fewer, more meaningful trades, more tax-loss opportunities captured." },
     ],
     feeSection: {
       eyebrow: "FEE TRANSPARENCY",
       title: "You'll always know exactly what you pay",
-      body: "Our fee is a simple percentage of assets under advisement, billed quarterly, visible on every statement. There are no loads, no 12b-1 fees, no surrender charges, and no hidden revenue from the funds we recommend — because we don't recommend our own.",
+      body: "Our fee is a simple percentage of assets under advisement, billed quarterly, visible on every statement. There are no loads, no 12b-1 fees, no surrender charges, and no hidden revenue from the funds we recommend, because we don't recommend our own.",
     },
     cta: {
       title: "Want to see the approach applied to your plan?",
-      body: "Bring your current statements to a free 30-minute call — we'll show you exactly how this process would work for you.",
+      body: "Bring your current statements to a free 30-minute call and we'll show you exactly how this process would work for you.",
       button: "Schedule a Consultation",
     },
     footer: "© 2025 Meridian Wealth Partners.",

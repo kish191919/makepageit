@@ -12,7 +12,7 @@ const copy = {
     utility: ["SEARCH", "BAG (0)"],
     eyebrow: "SHOP",
     title: "The full collection",
-    intro: "Every piece we make, across all three series. Nothing arrives until it's ready — most pieces ship in 6–10 weeks.",
+    intro: "Every piece we make, across all three series. Nothing arrives until it's ready. Most pieces ship in 6–10 weeks.",
     products: [
       { name: "OAK Dining Table", series: "FOREST series", price: "$1,790", image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1200&q=80&auto=format&fit=crop" },
       { name: "OAK Console", series: "FOREST series", price: "$980", image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1200&q=80&auto=format&fit=crop" },

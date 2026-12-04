@@ -13,7 +13,7 @@ const copy = {
     bookCta: "Schedule a Showing",
     eyebrow: "OUR TEAM",
     title: "Meet the agents",
-    intro: "Every agent on our team lives in the neighborhoods they sell — ask them anything, they've probably walked the street.",
+    intro: "Every agent on our team lives in the neighborhoods they sell. Ask them anything, they've probably walked the street.",
     agents: [
       {
         name: "Meredith Hale",
@@ -30,7 +30,7 @@ const copy = {
       {
         name: "Priya Anand",
         role: "Listing Specialist · 6 yrs",
-        bio: "Handles staging and photography for every listing personally — her homes average 4 fewer days on market.",
+        bio: "Handles staging and photography for every listing personally. Her homes average 4 fewer days on market.",
         image: "https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=600&q=80&auto=format&fit=crop",
       },
       {
@@ -42,7 +42,7 @@ const copy = {
       {
         name: "Elena Voss",
         role: "Relocation Specialist · 5 yrs",
-        bio: "Coordinates out-of-state and international moves — school districts, commute times, the whole picture.",
+        bio: "Coordinates out-of-state and international moves: school districts, commute times, the whole picture.",
         image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop",
       },
       {

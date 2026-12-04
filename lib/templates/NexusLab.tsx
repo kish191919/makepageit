@@ -11,7 +11,7 @@ const copy = {
   en: {
     nav: ["/platform", "/docs", "/pricing", "/changelog"],
     cta: "Start free →",
-    badge: "v3.4 — Postgres Streaming GA",
+    badge: "v3.4: Postgres Streaming GA",
     hero: {
       titleA: "Production data",
       titleB: "moves at thought speed.",
@@ -33,8 +33,8 @@ const copy = {
     featureLabel: "// feature",
     features: [
       { title: "Realtime Pipeline", desc: "Sub-100ms latency over billions of events without breaking a sweat.", code: "$ nx pipe deploy --region us-east" },
-      { title: "Native Observability", desc: "Metrics, traces, and logs — all in one dashboard, all queryable.", code: "nx.observe('checkout.flow')" },
-      { title: "Zero-Config Auth", desc: "JWT, OAuth, SAML, passkeys — wire any of them up in one line.", code: "nx.auth.use(['oauth', 'passkey'])" },
+      { title: "Native Observability", desc: "Metrics, traces, and logs, all in one dashboard, all queryable.", code: "nx.observe('checkout.flow')" },
+      { title: "Zero-Config Auth", desc: "JWT, OAuth, SAML, passkeys. Wire any of them up in one line.", code: "nx.auth.use(['oauth', 'passkey'])" },
     ],
     stats: [
       { v: "99.99%", l: "API uptime" },
@@ -46,7 +46,7 @@ const copy = {
     teamTitle: "Already running in production at modern SaaS teams.",
     teamBody: "Nexus is infrastructure operated 24/7 by 18 engineers. Every line of our core is open-source, and we ship a 99.99% SLA to enterprise customers.",
     teamCta: "Request a meeting →",
-    footer: { copyright: "nexus.lab — © 2025 Nexus Systems Inc.", links: ["status", "security", "github"] },
+    footer: { copyright: "nexus.lab · © 2025 Nexus Systems Inc.", links: ["status", "security", "github"] },
   },
   ko: {
     nav: ["/platform", "/docs", "/pricing", "/changelog"],

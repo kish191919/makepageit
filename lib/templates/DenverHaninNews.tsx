@@ -13,7 +13,7 @@ const copy = {
     advertiseCta: "Advertise With Us",
     label: "NEWS",
     title: "Latest headlines from Denver's Korean-American community",
-    intro: "Local business, policy, education, and community stories from across the Denver metro — updated every week.",
+    intro: "Local business, policy, education, and community stories from across the Denver metro, updated every week.",
     filters: ["All", "Local Business", "Travel", "Policy", "Education", "Community"],
     articles: [
       {
@@ -68,7 +68,7 @@ const copy = {
       {
         tag: "Community",
         title: "Rocky Mountain Kimchi Fest Returns to City Park in October",
-        excerpt: "Last year's inaugural event sold out in four days — organizers have doubled vendor capacity for 2026.",
+        excerpt: "Last year's inaugural event sold out in four days, so organizers have doubled vendor capacity for 2026.",
         date: "Jul 15, 2026",
         image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=80&auto=format&fit=crop",
       },
@@ -77,7 +77,7 @@ const copy = {
       sectionsLabel: "Sections",
       companyLabel: "Company",
       address: "Denver Hanin Weekly · Aurora, CO",
-      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT — fictional publication, not a real news outlet.",
+      legal: "© 2026 Denver Hanin Weekly. A portfolio template by MAKEPAGEIT. Fictional publication, not a real news outlet.",
     },
   },
   ko: {

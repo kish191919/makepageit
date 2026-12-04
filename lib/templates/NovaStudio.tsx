@@ -14,13 +14,13 @@ const copy = {
       eyebrow: "Photographer · Brooklyn",
       tagline: "The most honest light, kept for as long as possible.",
     },
-    selected: { eyebrow: "Selected Work", years: "2024 — 2025" },
+    selected: { eyebrow: "Selected Work", years: "2024 to 2025" },
     studio: {
       eyebrow: "Studio",
       titleA: "Light",
       titleB: "becomes record,",
       titleC: "in this room.",
-      body: "A fourth-floor walk-up where afternoon light lingers longest. Two rooms — daylight and infinity cyc — where we've been making photographs for six years.",
+      body: "A fourth-floor walk-up where afternoon light lingers longest. Two rooms, daylight and infinity cyc, where we've been making photographs for six years.",
     },
     servicesSection: { eyebrow: "Services", title: "What we shoot" },
     services: [
@@ -33,7 +33,7 @@ const copy = {
     booking: {
       eyebrow: "Booking",
       title: "Let's make something.",
-      body: "Send us a date and a concept — we reply within 24 hours.",
+      body: "Send us a date and a concept and we reply within 24 hours.",
       placeholders: { name: "Name", email: "Email", type: "Shoot type", date: "Preferred date", message: "References or message" },
       submit: "Send Inquiry →",
     },

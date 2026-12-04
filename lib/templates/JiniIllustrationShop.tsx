@@ -13,7 +13,7 @@ const copy = {
     cta: "Hire me ✏️",
     label: "Shop",
     title: "Goods, printed in small batches.",
-    intro: "Prints, sticker sheets, and postcards from the studio — restocked every season.",
+    intro: "Prints, sticker sheets, and postcards from the studio, restocked every season.",
     soldOutBadge: "Sold out",
     products: [
       { name: "Moon and Cat print", price: "$28", color: "#ffd166", tag: "A4 giclée print", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&q=80&auto=format&fit=crop", soldOut: false },

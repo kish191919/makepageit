@@ -16,7 +16,7 @@ const copy = {
     role: "Illustrator & essayist",
     location: "Portland, OR",
     bio: [
-      "I've been drawing professionally for eight years — 42 book covers, 60 café and brand packaging projects, and 200 editorial pieces, all sketched by hand before moving to the screen.",
+      "I've been drawing professionally for eight years: 42 book covers, 60 café and brand packaging projects, and 200 editorial pieces, all sketched by hand before moving to the screen.",
       "My work leans warm and a little imperfect on purpose: visible pencil lines, uneven ink, paper texture left in. I think illustration should feel like a person made it.",
       "Outside commissions, I write a weekly newsletter about slow mornings and keep a stack of sketchbooks that never quite empty out.",
     ],

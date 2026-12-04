@@ -12,7 +12,7 @@ const copy = {
     cta: "Hire me ✏️",
     label: "Contact",
     title: "Inquiries by email!",
-    body: "I take six commissions per quarter — book covers, packaging, and editorial. I reply within a week.",
+    body: "I take six commissions per quarter: book covers, packaging, and editorial. I reply within a week.",
     email: "jenna@jennacoleillustration.com",
     directLabel: "Direct",
     form: {

@@ -15,7 +15,7 @@ const copy = {
     hero: {
       eyebrow: "SINCE 2009",
       title: ["Trust earned ", "through outcomes."],
-      body: "Greene Law Group is a boutique firm that has handled more than 1,200 corporate and individual matters across 16 years. We look first at how not to lose — then at how to win.",
+      body: "Greene Law Group is a boutique firm that has handled more than 1,200 corporate and individual matters across 16 years. We look first at how not to lose, then at how to win.",
       ctaPrimary: "Book a Consult",
       ctaSecondary: "Practice Areas",
     },
@@ -45,7 +45,7 @@ const copy = {
       },
       {
         tag: "Intellectual Property",
-        title: "Trademark infringement — mid-market apparel brand",
+        title: "Trademark infringement: mid-market apparel brand",
         result: "Full win, no appeal",
         desc: "Secured a preliminary injunction within 30 days and a full judgment before the case reached discovery.",
       },
@@ -107,7 +107,7 @@ const copy = {
     consult: {
       eyebrow: "CONSULTATION",
       title: ["The fastest path", "is the right consult."],
-      body: "A 30-minute initial consult, free of charge. We map the matter together — most cases get worse the longer they wait.",
+      body: "A 30-minute initial consult, free of charge. We map the matter together. Most cases get worse the longer they wait.",
       rows: [
         { label: "CALL", value: "(212) 555-0188" },
         { label: "EMAIL", value: "contact@greenelaw.com" },

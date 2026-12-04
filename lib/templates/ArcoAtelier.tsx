@@ -11,13 +11,13 @@ const copy = {
     nav: ["Work", "Practice", "Press", "Contact"],
     inquireCta: "Inquire",
     hero: {
-      eyebrow: "Est. 2009 — New York · Los Angeles",
+      eyebrow: "Est. 2009 · New York · Los Angeles",
       brand: "ARCO",
       brandSub: "ATELIER",
       statementLabel: "Statement",
-      statement: "Architecture isn't carving up a landscape — it's becoming part of it. We are a practice that works with concrete and light, shadow and time.",
+      statement: "Architecture isn't carving up a landscape. It's becoming part of it. We are a practice that works with concrete and light, shadow and time.",
     },
-    selected: { title: "SELECTED WORK", years: "2021 — 2024" },
+    selected: { title: "SELECTED WORK", years: "2021 to 2024" },
     projects: [
       { name: "House on the Slope", place: "Hudson Valley, NY", year: "2024", image: "https://images.unsplash.com/photo-1503174971373-b1f69850bded?w=1400&q=80&auto=format&fit=crop" },
       { name: "Concrete Library", place: "Austin, TX", year: "2023", image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400&q=80&auto=format&fit=crop" },
@@ -26,15 +26,15 @@ const copy = {
     projectLabels: { place: "Place", year: "Year", numberLabel: "No." },
     awardsTitle: "AWARDS & PRESS",
     awards: [
-      ["2024", "AIA New York Honor Award — Architecture"],
+      ["2024", "AIA New York Honor Award, Architecture"],
       ["2023", "AR Emerging Architecture, Shortlist"],
-      ["2022", "Wallpaper* Design Award — Building of the Year"],
-      ["2021", "Architectural Record — Design Vanguard"],
+      ["2022", "Wallpaper* Design Award, Building of the Year"],
+      ["2021", "Architectural Record, Design Vanguard"],
     ] as [string, string][],
     studio: {
       eyebrow: "Studio",
       title: ["To build", "is to think."],
-      bodyA: "Arco is a small practice — twelve architects and four interior designers. We don't take on more than six projects a year.",
+      bodyA: "Arco is a small practice of twelve architects and four interior designers. We don't take on more than six projects a year.",
       bodyB: "Every drawing is made in our office. Every model is built by hand in our office. That is how Arco handles time.",
     },
     footer: {
@@ -43,7 +43,7 @@ const copy = {
         { label: "Los Angeles Office", lines: ["188 Beverly Blvd, LA 90048", "+1 (213) 555-0099"] },
         { label: "Inquiries", lines: ["studio@arco-atelier.com"] },
       ],
-      copyright: "© 2025 ARCO ATELIER — All works are copyright of the firm.",
+      copyright: "© 2025 ARCO ATELIER. All works are copyright of the firm.",
     },
   },
   ko: {

@@ -18,7 +18,7 @@ const copy = {
         date: "MAR 2025",
         title: "What a Term Sheet Actually Locks In (and What It Doesn't)",
         excerpt:
-          "Founders often treat a signed term sheet as the deal. It isn't — most terms are non-binding, and knowing which few clauses do bind you changes how you negotiate.",
+          "Founders often treat a signed term sheet as the deal. It isn't. Most terms are non-binding, and knowing which few clauses do bind you changes how you negotiate.",
       },
       {
         date: "JAN 2025",

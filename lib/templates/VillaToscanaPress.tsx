@@ -10,7 +10,7 @@ const copy = {
   en: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],
     reserveCta: "RESERVE",
-    eyebrow: "— PRESS",
+    eyebrow: "PRESS",
     title: "In the press",
     intro: "A selection of what critics and guides have written about Villa Toscana since 2011.",
     mentions: [
@@ -18,7 +18,7 @@ const copy = {
         outlet: "The New York Times",
         date: "2024",
         quote:
-          "A dining room that refuses to be rushed — and, fourteen years in, still one of the few tables in the city willing to make you wait for the good part.",
+          "A dining room that refuses to be rushed. Fourteen years in, it's still one of the few tables in the city willing to make you wait for the good part.",
         image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80&auto=format&fit=crop",
       },
       {
@@ -36,7 +36,7 @@ const copy = {
         image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80&auto=format&fit=crop",
       },
     ],
-    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 — Cucina Toscana, NYC" },
+    footer: { address: "22 East 14th St, New York NY 10003 · (212) 555-1011", copyright: "© 2025 Cucina Toscana, NYC" },
   },
   ko: {
     nav: ["STORY", "MENU", "WINE", "PRESS"],
@@ -157,7 +157,7 @@ export default function VillaToscanaPress({ lang }: { lang: Lang }) {
               </div>
               <div>
                 <p className="font-serif text-lg italic text-[#7d2c1a]">
-                  {m.outlet} <span className="text-[#7a6248]">— {m.date}</span>
+                  {m.outlet}{lang === "en" ? ", " : " "}<span className="text-[#7a6248]">{lang === "en" ? "" : "— "}{m.date}</span>
                 </p>
                 <p className="mt-5 font-serif text-2xl leading-snug break-keep text-pretty">“{m.quote}”</p>
               </div>

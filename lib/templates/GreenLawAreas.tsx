@@ -24,14 +24,14 @@ const copy = {
         title: "Corporate Counsel",
         desc: "Outside general counsel for startups and mid-market companies; M&A and investment-document review.",
         detail:
-          "We act as embedded counsel for companies that don't yet need — or want — a full legal department. From cap-table cleanup to closing a Series C, we sit close enough to the business to catch issues before they reach a term sheet.",
+          "We act as embedded counsel for companies that don't yet need (or want) a full legal department. From cap-table cleanup to closing a Series C, we sit close enough to the business to catch issues before they reach a term sheet.",
         work: ["Seed through Series C financing rounds", "Asset and stock purchase agreements", "Vendor, SaaS, and licensing contract review"],
       },
       {
         title: "Intellectual Property",
         desc: "Patent and trademark disputes, license drafting, IP-portfolio management.",
         detail:
-          "We handle IP the way we handle litigation — assuming it will be contested. Clearance searches, prosecution, and licensing are built to survive a fight, not just clear a filing.",
+          "We handle IP the way we handle litigation, assuming it will be contested. Clearance searches, prosecution, and licensing are built to survive a fight, not just clear a filing.",
         work: ["Trademark clearance and prosecution", "Patent and trade-secret litigation", "IP licensing and portfolio audits"],
       },
       {
@@ -68,12 +68,12 @@ const copy = {
     process: [
       { step: "01", title: "Initial Consult", desc: "A 30-minute call to understand the matter and confirm whether it's a fit." },
       { step: "02", title: "Scope & Fee", desc: "We define what's in scope and quote a flat fee or capped estimate before work starts." },
-      { step: "03", title: "Engagement", desc: "A senior attorney is assigned from day one — not handed off after intake." },
+      { step: "03", title: "Engagement", desc: "A senior attorney is assigned from day one, not handed off after intake." },
       { step: "04", title: "Ongoing Counsel", desc: "Most matters continue into a standing relationship, not a one-time transaction." },
     ],
     cta: {
       title: "Not sure which practice group fits?",
-      body: "Tell us what's happening — we'll route it to the right attorney, free of charge.",
+      body: "Tell us what's happening and we'll route it to the right attorney, free of charge.",
       button: "Book a Consult",
     },
     footer: "© 2025 Greene Law Group. Attorney advertising. NY Bar Attorney Advertising Review No. 2024-11087.",
