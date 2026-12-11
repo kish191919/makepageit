@@ -55,10 +55,16 @@ def drop(c, why): excluded[why].append(f"{c['name']} ({c['email']})")
 FALSE_BROKEN = {821, 1071, 2489, 2972, 3944, 4303,          # flagged but the site works
                 4308}                                       # 2026-11-30: kimleecpas.com opens fine
 PATH_404 = {408, 1590, 2933, 3436, 3696, 4503}             # listed sub-page 404s, homepage fine
-SITE_ON_MAIL_DOMAIN = {2122, 3975}                          # 2026-11-30: no site listed, but ctillc.com (their firm) works
+SITE_ON_MAIL_DOMAIN = {2122, 3975,                          # 2026-11-30: no site listed, but ctillc.com (their firm) works
+                       3174, 2506}                          # 2026-12-10: numberoneloanagent.com → jlmlo.com works; baiklawgroup.com works
+NO_MAIL = {2244, 2503}                                      # 2026-12-10: sprucela.com has no NS/MX; parklawyers.com has a null MX ("0 .")
+NOT_A_SITE = {4468}                                         # 2026-12-10: listed "site" is an old Myspace profile, not a homepage
 NAME_FIX = {3427: "제니김보험", 1189: "노종길&주세훈보험"}      # directory names with aliases mid-name: "제니김(구)수잔강보험"
 HIJACK_EMAIL = {885, 2946}                                  # email came from the hijacked page itself
-LARGE_OR_OFFTOPIC = {1066, 3318, 2833, 2971, 2982, 3912, 686, 1132, 2156, 2180, 2303, 2840, 4528, 1408, 1331, 4087, 4566, 4881, 4882, 4895, 4903}
+LARGE_OR_OFFTOPIC = {1066, 3318, 2833, 2971, 2982, 3912, 686, 1132, 2156, 2180, 2303, 2840, 4528, 1408, 1331, 4087, 4566, 4881, 4882, 4895, 4903,
+                     1833, 3800,   # 2026-12-10: Conroy's Flowers franchise stores (both on a "We'll Be Back Soon" maintenance page)
+                     3504,         # 2026-12-10: 흑화당 — Korean franchise brand, listed site is HQ's
+                     4203}         # 2026-12-10: 산타모니카온누리교회 — sub-page of 온누리교회 HQ domain (onnuri.org works)
 RECLASS = {2081: "empty", 2907: "whois", 311: "error", 3175: "error", 2487: "error", 3016: "error", 1689: "http404",
            4384: "unrelated", 3767: "unrelated", 953: "unrelated"}
 NAME_EXCL = re.compile(r"(애터미|ATOMY|샤크리|샤클리|SHAKLEE|허벌라이프|HERBALIFE|암웨이|AMWAY|뉴스킨|NU ?SKIN|정관장|이니스프리|"
@@ -137,7 +143,7 @@ cands = []
 for c in C:
     row = c["row"]
     if c["email"].lower() in contacted: continue                      # earlier campaign / opt-out
-    if row in FALSE_BROKEN | PATH_404 | SITE_ON_MAIL_DOMAIN: continue  # not a fit for a specific claim; skip quietly
+    if row in FALSE_BROKEN | PATH_404 | SITE_ON_MAIL_DOMAIN | NO_MAIL | NOT_A_SITE: continue  # not a fit for a specific claim; skip quietly
     if row in HIJACK_EMAIL:
         CALL.append({"name": c["name"], "phone": c["phone"], "hook": f"홈페이지({c['site']})가 해외 도박 사이트로 넘어감. 업소록 이메일도 그 페이지에서 수집된 것이라 메일 대신 전화"})
         continue

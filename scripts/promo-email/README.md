@@ -152,6 +152,18 @@ launchctl bootout gui/$(id -u)/com.makepageit.promo-feeder    # 자동 실행 �
 
 - **2026-12-03: 하루 150통으로 변경.** `rebalance` 명령을 추가했습니다. 아직 보낼편지함에 들어가지 않은 메일(pending, missed)을 오늘부터 하루 150통으로 다시 배분합니다. 이미 예약되었거나 보낸 메일은 그대로 두고, 그날의 통수에 포함합니다. 2분 간격이면 오전 10:00부터 오후 2:58까지 150통이 들어가서 오후 3시 마감에 꽉 찹니다. 그 Mac이 오전에 잠들어 있으면 뒤쪽 메일이 `missed`가 되므로, 그럴 때는 `rebalance`를 다시 실행하면 됩니다.
 
+### 2026-12-10: Zoho 기록 정리, 후속 메일, 다른 지역 업소록 수집
+- **Zoho 기록 내보내기:** `node --env-file=.env.local scripts/promo-email/zoho-export.mjs` → `scripts/output/zoho-export.json`. 읽기만 하며 보낸편지함·받은편지함·반송 알림·회신을 모읍니다. 반송 알림은 종류(반송·지연 경고·전달 실패)와 사유를 함께 저장합니다.
+- **마스터 시트:** `python3 scripts/promo-email/master.py` → `scripts/output/promo-master-<날짜>.xlsx` (openpyxl 필요). 주소 하나가 한 줄입니다. 9월 발송분(로컬 파일 없음, 133곳)도 Zoho 기록으로 넣었습니다.
+- **결과 (12/10 기준):** 11월 이후 1,553통 모두 실제 발송 확인. 반송 219곳(약 14%), 회신 10곳(상담 2곳: 김형걸 변호사, 김요한 회계사). 9월분은 133곳 중 34곳 반송.
+- **반송률이 높습니다.** 반송·회신 주소 267개를 `promo-suppress.txt`에 넣었고, `1_pool.py`는 이제 Zoho에 기록된 모든 수신자와 반송 주소를 자동으로 뺍니다. 새 데이터는 발송 전에 주소 검증을 하는 것이 좋습니다.
+- **후속 메일:** `python3 scripts/promo-email/followup.py --start 2026-12-15` → `scripts/output/promo-followup-2026-12/targets.json` (1,316곳), `build.mjs`로 미리보기. 문구는 `template.mjs`의 `composeFollowup`(subjectStyle `followup`)입니다. 첫 메일 날짜와 이유, 12/31 마감, "네" 답장 요청, "더 연락드리지 않겠습니다"로 구성됩니다. 반송·회신·수신거부·7일 미만·9월 수신자는 제외됩니다.
+- **다른 지역 업소록:** `scripts/promo-email/collect-koreadaily.mjs`가 미주중앙일보 업소록(yp.koreadaily.com)의 LA 외 11개 지역판(약 39,500곳)을 모읍니다.
+  - robots.txt가 허용하는 상세 페이지만, 2.5초 간격으로 한 번에 하나씩 받습니다. 끊겨도 `fetch`를 다시 실행하면 이어서 받습니다.
+  - 기록은 `scripts/output/koreadaily/pages.jsonl`, 로그는 `fetch.log`에 쌓입니다. 진행 상황은 `status`로 봅니다.
+  - 다 받은 뒤 `csv`를 실행하면 전국 CSV와 같은 형식의 파일이 나옵니다. 그 파일을 `1_pool.py <work> <csv>`에 넣어 1~5단계를 돌리면 됩니다. 이 CSV의 행 번호는 100000부터 시작해 기존 수동 검토 목록과 겹치지 않습니다.
+  - 다른 후보도 조사했습니다. 미주한국일보는 이메일이 거의 없고 robots가 목록 넘기기를 막습니다. HeyKorean은 수집이 금지되어 있습니다. 애틀랜타 한국일보(114.higoodday.com)는 업소 이메일이 없고 약관이 영리 목적 재사용을 막습니다.
+
 ### 발송 후 할 일
 - **반송 메일:** 확인한 뒤 다음 발송에서 비슷한 주소를 걸러냅니다.
 - **"수신거부" 회신:** 해당 이메일을 `scripts/output/promo-suppress.txt`에 한 줄씩 적습니다. 이후 모든 선정과 발송에서 자동으로 빠집니다.

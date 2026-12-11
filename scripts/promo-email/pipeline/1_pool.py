@@ -26,7 +26,14 @@ for f in glob.glob(f"{ROOT}/scripts/output/promo-*/emails.json"):
     atl_emails |= {e["to"].strip().lower() for e in json.load(open(f))["emails"]}
 sup = f"{ROOT}/scripts/output/promo-suppress.txt"
 if os.path.exists(sup):
-    atl_emails |= {l.strip().lower() for l in open(sup) if l.strip()}
+    atl_emails |= {l.strip().lower() for l in open(sup) if l.strip() and not l.startswith("#")}
+# everyone Zoho shows we ever mailed (incl. the Sept 2026 batch that has no local files) and every bounced address
+zx = f"{ROOT}/scripts/output/zoho-export.json"
+if os.path.exists(zx):
+    _z = json.load(open(zx))
+    for _m in _z["messages"]:
+        if _m["from"] == _z["account"]: atl_emails |= set(_m["to"]) | set(_m["cc"])
+        elif "failed" in _m and _m.get("kind", "bounce") == "bounce": atl_emails |= set(_m["failed"])
 
 FREEMAIL = set("""gmail.com yahoo.com hotmail.com hanmail.net naver.com sbcglobal.net yahoo.co.kr aol.com msn.com outlook.com
 live.com att.net daum.net ymail.com verizon.net pacbell.net icloud.com me.com mac.com comcast.net earthlink.net charter.net
@@ -98,7 +105,16 @@ MAP = [
 ]
 
 REGION = {"미주중앙일보 LA 업소록": "남가주", "미주한국일보 LA 업소록": "남가주", "미주한국일보 SF 업소록": "북가주",
-          "미주한국일보 DC 업소록": "워싱턴DC", "미주한국일보 뉴욕 업소록": "뉴욕/뉴저지"}
+          "미주한국일보 DC 업소록": "워싱턴DC", "미주한국일보 뉴욕 업소록": "뉴욕/뉴저지",
+          # yp.koreadaily.com regional editions (collect-koreadaily.mjs)
+          "미주중앙일보 뉴욕 업소록": "뉴욕/뉴저지", "미주중앙일보 워싱턴DC 업소록": "워싱턴DC", "미주중앙일보 애틀랜타 업소록": "애틀랜타",
+          "미주중앙일보 샌프란시스코 업소록": "북가주", "미주중앙일보 시카고 업소록": "시카고", "미주중앙일보 시애틀 업소록": "시애틀",
+          "미주중앙일보 텍사스 업소록": "텍사스", "미주중앙일보 하와이 업소록": "하와이", "미주중앙일보 덴버 업소록": "덴버",
+          "미주중앙일보 라스베이거스 업소록": "라스베이거스", "미주중앙일보 샌디에이고 업소록": "샌디에이고"}
+LA_BOOK = "미주중앙일보 LA 업소록"
+# Row numbers become target ids (u<row>) and 5_select's manual review lists key on them,
+# so rows from any other CSV are offset to never collide with the 2026-11-09 national file.
+ROW_OFFSET = int(os.environ.get("POOL_ROW_OFFSET", "0" if os.path.basename(CSV) == "korean-biz-us-with-email-2026-11-09.csv" else "100000"))
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 HANGUL_END = re.compile(r"[가-힣]$")
 
@@ -140,7 +156,7 @@ for i, x in enumerate(rows):
     elif CORPORATE.search(dom): why = "본사/기관 도메인"
     elif CHAIN_NAME.search(name) or CHAIN_NAME.search(eng): why = "프랜차이즈/대기업"
     elif EXCLUDE_CAT.search(cat): why = "제외 업종"
-    elif x["주"] != "CA" and src.startswith("미주중앙일보"): why = "LA 업소록의 타주 업체"
+    elif x["주"] != "CA" and src == LA_BOOK: why = "LA 업소록의 타주 업체"
     elif not HANGUL_END.search(core_name(name)): why = "업체명 한글 아님"
     elif e in seen: why = "중복 이메일"
     if not why:
@@ -153,9 +169,9 @@ for i, x in enumerate(rows):
     key, title = hit
     region = REGION[src]
     z = zip_of(x["주소"])
-    if src.startswith("미주중앙일보") and z and int(z) >= 93600: region = "캘리포니아"
+    if src == LA_BOOK and z and int(z) >= 93600: region = "캘리포니아"
     pool.append({
-        "row": i, "email": x["이메일"].strip(), "domain": dom, "freemail": dom in FREEMAIL, "oldIsp": dom in OLD_ISP,
+        "row": i + ROW_OFFSET, "email": x["이메일"].strip(), "domain": dom, "freemail": dom in FREEMAIL, "oldIsp": dom in OLD_ISP,
         "name": name, "eng": eng, "cat": cat, "industry": key, "title": title, "region": region, "state": x["주"],
         "city": x["도시"], "phone": x["전화번호"], "emailSrc": x["이메일 출처"], "siteStatus": x["홈페이지 존재여부"],
         "url": x["홈페이지 주소"].strip(), "src": src,
@@ -166,7 +182,8 @@ doms = sorted({p["domain"] for p in pool if not p["freemail"]})
 def mx(d):
     try:
         out = subprocess.run(["dig", "+short", "+time=3", "+tries=2", "MX", d], capture_output=True, text=True, timeout=15).stdout.strip()
-        if out: return d, "mx"
+        if out == "0 .": return d, "none"   # null MX (RFC 7505): the domain accepts no mail
+        if out and not out.startswith(";"): return d, "mx"   # ";; ..." is a dig error, not a record
         a = subprocess.run(["dig", "+short", "+time=3", "+tries=2", "A", d], capture_output=True, text=True, timeout=15).stdout.strip()
         return d, "a-only" if a else "none"
     except Exception as ex:

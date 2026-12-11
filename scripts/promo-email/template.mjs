@@ -407,6 +407,7 @@ function subjectFor(t, greet) {
 
 // Returns structured content; html/text renderers below share it.
 export function compose(t) {
+  if (t.subjectStyle === "followup") return composeFollowup(t);
   if (t.subjectStyle === "v3") return composeV3(t);
   if (t.subjectStyle === "v2") return composeV2(t);
   const ind = INDUSTRIES[t.industry];
@@ -783,6 +784,64 @@ function composeV3(t) {
   };
 }
 
+// ---------- follow-up (subjectStyle "followup", 2026-12) ----------
+// One reminder to people who got a promo mail and didn't answer, written like the
+// Sept 2026 mails (situation → why it matters for their kind of business → offer),
+// in paragraphs rather than one sentence per line (owner feedback 2026-12-10).
+// Needs t.firstSent ("11월 19일"). t.recheck ("still" | "fixed" | undefined) is the
+// site state seen again just before sending, for broken/mobile targets.
+const FU_ABOUT = {
+  broken: (t) => (t.site ? `업소록에 등록된 홈페이지(${t.site})가 열리지 않는 것을 보고` : "업소록에 등록된 홈페이지가 열리지 않는 것을 보고"),
+  mobile: (t) => (t.site ? `홈페이지(${t.site})가 휴대폰에서 작게 보이는 것을 보고` : "홈페이지가 휴대폰에서 작게 보이는 것을 보고"),
+  sns: () => "업소록의 홈페이지 주소가 SNS로 되어 있는 것을 보고",
+  "no-site": () => "업소록에 홈페이지 주소가 따로 나와 있지 않아",
+  "has-site": () => "홈페이지 관리와 관련해",
+};
+function fuSituation(t, ind) {
+  const who = `${ind.who}들`;
+  const want = `특히 ${ind.label} ${ind.show} 한눈에 보여 드릴 수 있는 홈페이지가 있으면 ${ind.effect}에 도움이 될 수 있다고 생각했습니다.`;
+  switch (t.variant) {
+    case "broken": {
+      const seen = t.recheck === "still" ? "오늘 다시 들어가 보았는데 아직 열리지 않고 있었습니다. " : "";
+      return `${seen}요즘은 많은 ${who}이 ${ind.act} 구글에서 ${ind.info} 등을 먼저 확인하시는데, 홈페이지가 열리지 않으면 필요한 정보를 찾지 못하고 다른 곳을 찾으실 수도 있어 마음이 쓰였습니다.`;
+    }
+    case "mobile": {
+      const seen = t.recheck === "still" ? "오늘 휴대폰으로 다시 열어 보았는데 아직 화면이 작게 보였습니다. " : "";
+      return `${seen}요즘은 많은 ${who}이 ${ind.act} 휴대폰으로 ${ind.info} 등을 먼저 확인하시는데, 화면을 확대해 가며 봐야 하면 불편해서 그냥 나가시는 경우도 있습니다.`;
+    }
+    case "sns":
+      return `페이스북이나 블로그 같은 SNS는 소식을 전하기에는 좋지만, ${ind.act} 구글에서 검색하시는 ${who}께 ${ind.info} 같은 정보를 한눈에 보여 드리기는 어렵습니다. ${want}`;
+    case "has-site":
+      return `${ind.updates} 같은 내용을 제때 바꿔 두는 것만으로도 ${ind.effect}에 도움이 되는데, 바쁘신 중에 직접 고치시기는 번거로우실 것 같았습니다. 바뀐 내용만 알려 주시면 저희가 대신 반영해 드립니다.`;
+    default:
+      return `요즘은 많은 ${who}이 ${ind.act} 구글에서 ${ind.info} 등을 먼저 확인하십니다. ${want}`;
+  }
+}
+function composeFollowup(t) {
+  if (!t.firstSent) throw new Error(`${t.id}: follow-up needs "firstSent"`);
+  const ind = INDUSTRIES[t.industry];
+  if (!ind) throw new Error(`${t.id}: unknown industry "${t.industry}"`);
+  const greet = t.greet ?? `${t.name} ${t.title}`;
+  const church = t.industry === "church" || t.industry === "catholic";
+  const org = t.industry === "church" ? "교회" : t.industry === "catholic" ? "성당" : "업체";
+  const about = (FU_ABOUT[t.variant] ?? FU_ABOUT["no-site"])(t);
+  const deliver = t.variant === "has-site" ? "지금 홈페이지를 기준으로 어떤 구성이 가능할지 정리해" : `${org}에 맞는 홈페이지 구성안을 무료로 만들어`;
+  return {
+    layout: "v3",
+    subject: `${greet}, 지난번 연락드린 메이크페이지잇입니다`,
+    greeting: `안녕하세요, ${greet}.`,
+    hook: [`지난 ${t.firstSent}에 ${about} 연락드렸던 메이크페이지잇(makepageit.com)의 Danny Ki입니다. 연말이라 바쁘신 때에 메일을 드려 혹시 놓치셨을까 하여, 한 번만 더 인사드립니다.`],
+    intro: [fuSituation(t, ind)],
+    offer: [[[true, `12월 31일까지 신청하시면 ${t.variant === "has-site" ? "새 홈페이지를 " : "홈페이지를 "}제작비 없이 월 $${PROMO.basic}부터`], [false, " 이용하실 수 있고, 도메인·호스팅·유지보수까지 모두 포함입니다."]]],
+    portfolio: [],
+    ask: [`관심이 있으시면 부담 없이 회신 주세요. ${deliver} 보내 드리겠습니다. 지금은 필요하지 않으시다면 이 메일은 넘기셔도 괜찮습니다.`],
+    // Warm year-end close; no "won't contact you again" (owner may write again later, 2026-12-10).
+    farewell: [church
+      ? `올 한 해도 섬기시느라 정말 수고 많으셨습니다. 따뜻한 연말 보내시고, 새해에도 ${t.name}의 사역 위에 늘 좋은 일만 가득하시길 바랍니다.`
+      : `올 한 해도 정말 수고 많으셨습니다. 따뜻한 연말 보내시고, 새해에는 ${t.name}의 사업이 더욱 번창하시길 진심으로 바랍니다.`],
+  };
+}
+
 // One sentence per line. Break only at sentence ends, never after a comma (the user asked for that on 2026-11-10).
 function v3Lines(s) {
   return s.split(/(?<=[다요]\.)\s+/).filter(Boolean);
@@ -809,15 +868,15 @@ function renderHtmlV3(c, { postalAddress } = {}) {
   const gap = `<div style="height:20px;line-height:20px;font-size:20px;">&nbsp;</div>`;
   const B = (lines) => `<p style="margin:0;">${lines.join("<br>")}</p>${gap}`;
   const site = a(`${SITE_URL}/ko/`, "makepageit.com");
-  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.8;color:#1f2937;max-width:640px;">
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.8;color:#1f2937;max-width:640px;word-break:keep-all;overflow-wrap:break-word;">
 ${B([esc(c.greeting)])}
 ${B(c.hook.map(esc))}
-${B(c.intro.map((s) => esc(s).replace("makepageit.com", site)))}
+${c.intro.length ? B(c.intro.map((s) => esc(s).replace("makepageit.com", site))) : ""}
 ${B(c.offer.map(segs))}
-<p style="margin:0;">${esc(V3_PORTFOLIO_LEAD)}</p>
-<ul style="margin:6px 0 0 0;padding-left:22px;">${c.portfolio.map((s) => `<li style="margin:0 0 4px 0;"><strong>${esc(s.name)}</strong> — ${esc(s.desc)} (${a(s.url, esc(s.label))})</li>`).join("")}</ul>${gap}
+${c.portfolio.length ? `<p style="margin:0;">${esc(V3_PORTFOLIO_LEAD)}</p>
+<ul style="margin:6px 0 0 0;padding-left:22px;">${c.portfolio.map((s) => `<li style="margin:0 0 4px 0;"><strong>${esc(s.name)}</strong> — ${esc(s.desc)} (${a(s.url, esc(s.label))})</li>`).join("")}</ul>${gap}` : ""}
 ${B(c.ask.map(esc))}
-<p style="margin:0;">감사합니다.</p>${gap}
+${c.farewell?.length ? B(c.farewell.map(esc)) : ""}<p style="margin:0;">감사합니다.</p>${gap}
 <div style="font-size:19px;font-weight:800;letter-spacing:-0.3px;color:#111827;margin-top:18px;">MAKE<span style="color:${BRAND_COLOR};">PAGE</span>IT</div>
 <div style="font-size:11px;letter-spacing:1.5px;color:#6b7280;margin-bottom:8px;">A CLOUDMASTERIT COMPANY</div>
 <div style="border-top:2px solid ${BRAND_COLOR};max-width:420px;padding:10px 0 0 14px;">
@@ -837,11 +896,11 @@ function renderTextV3(c, { postalAddress } = {}) {
   return [
     c.greeting, "",
     ...c.hook, "",
-    ...c.intro, "",
+    ...(c.intro.length ? [...c.intro, ""] : []),
     ...c.offer.map((segs) => segs.map(([, s]) => s).join("")), "",
-    V3_PORTFOLIO_LEAD,
-    ...c.portfolio.map((s) => `• ${s.name} — ${s.desc} (${s.label})`), "",
+    ...(c.portfolio.length ? [V3_PORTFOLIO_LEAD, ...c.portfolio.map((s) => `• ${s.name} — ${s.desc} (${s.label})`), ""] : []),
     ...c.ask, "",
+    ...(c.farewell?.length ? [...c.farewell, ""] : []),
     "감사합니다.", "",
     "MAKEPAGEIT — A CLOUDMASTERIT COMPANY",
     "Danny Ki · 메이크페이지잇 · 미국 소상공인 웹사이트 제작",

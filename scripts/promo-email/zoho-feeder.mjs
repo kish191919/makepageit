@@ -41,8 +41,8 @@ const SUPPRESS = process.env.PROMO_SUPPRESS_FILE ?? "";            // optional o
 
 const REGION_TZ = {
   남가주: "America/Los_Angeles", 북가주: "America/Los_Angeles", 캘리포니아: "America/Los_Angeles",
-  시애틀: "America/Los_Angeles", 워싱턴주: "America/Los_Angeles", 오레곤: "America/Los_Angeles", 라스베가스: "America/Los_Angeles",
-  워싱턴DC: "America/New_York", 뉴욕: "America/New_York", 뉴저지: "America/New_York", 애틀랜타: "America/New_York",
+  시애틀: "America/Los_Angeles", 워싱턴주: "America/Los_Angeles", 오레곤: "America/Los_Angeles", 라스베가스: "America/Los_Angeles", 라스베이거스: "America/Los_Angeles", 샌디에이고: "America/Los_Angeles",
+  워싱턴DC: "America/New_York", 뉴욕: "America/New_York", 뉴저지: "America/New_York", "뉴욕/뉴저지": "America/New_York", 애틀랜타: "America/New_York",
   필라델피아: "America/New_York", 보스턴: "America/New_York", 플로리다: "America/New_York",
   시카고: "America/Chicago", 텍사스: "America/Chicago", 달라스: "America/Chicago", 휴스턴: "America/Chicago",
   덴버: "America/Denver", 하와이: "Pacific/Honolulu",
@@ -108,7 +108,9 @@ function assign(plan, emails) {
     const day = plan.days.find((d) => plan.entries.filter((x) => x.day === d).length < plan.perDay);
     if (!day) { overflow.push(e.to); continue; }
     const same = plan.entries.filter((x) => x.day === day && x.tz === tz).map((x) => x.slot).sort();
-    const slot = same.length ? addMinutes(same.at(-1), plan.intervalSec / 60) : `${day} ${plan.start}`;
+    // Slots are whole minutes, so place the n-th mail at start + floor(n × interval): an 80 s interval
+    // then averages 45/hour (adding interval to the previous slot would round every step down to 1 min).
+    const slot = addMinutes(`${day} ${plan.start}`, Math.floor((same.length * plan.intervalSec) / 60));
     plan.entries.push({ key, id: e.id, source: e.source, to: e.to, name: e.name, region: e.region, variant: e.variant, tz, day, slot, subject: e.subject, html: e.html, status: "pending" });
     have.add(key); added++;
   }
@@ -311,7 +313,11 @@ async function feed() {
   }
   for (const e of pending) {
     if (sup.has(e.key)) { e.status = "skipped"; e.note = "수신거부"; }
-    else if (sentTo.has(e.key)) { e.status = "skipped"; e.note = `already sent ${new Date(+sentTo.get(e.key).receivedTime).toISOString()}: ${unescape(sentTo.get(e.key).subject)}`; }
+    // Skip only a duplicate of this very mail, or any mail to them after the plan was made (e.g. a
+    // conversation started). An older, different mail is expected: follow-ups go to people we wrote before.
+    else if (sentTo.has(e.key) && (unescape(sentTo.get(e.key).subject) === e.subject || +sentTo.get(e.key).receivedTime >= Date.parse(plan.created))) {
+      e.status = "skipped"; e.note = `already sent ${new Date(+sentTo.get(e.key).receivedTime).toISOString()}: ${unescape(sentTo.get(e.key).subject)}`;
+    }
   }
 
   // 3) Top up.
