@@ -7,6 +7,7 @@
 # - directory rows only (OSM rows aren't a 한인 업소록, and the intro says we found them in one)
 # - skip addresses already in the Atlanta/NY/NJ campaign
 # - skip shared/corporate/typo addresses, unmapped or excluded industries, non-Hangul names
+# - skip hanmail.net / yahoo.co.kr (67–68% bounced in earlier campaigns)
 # - MX check on every non-freemail domain
 import csv, glob, json, os, re, subprocess, sys
 from collections import Counter, defaultdict
@@ -42,6 +43,8 @@ lycos.co.kr paran.com chol.com hitel.net kornet.net freechal.com netscape.net ma
 OLD_ISP = {"sbcglobal.net", "att.net", "pacbell.net", "aol.com", "verizon.net", "earthlink.net", "juno.com", "netzero.net",
            "roadrunner.com", "charter.net", "cox.net", "comcast.net", "msn.com", "dreamwiz.com", "empas.com", "lycos.co.kr",
            "paran.com", "chol.com", "hitel.net", "kornet.net", "freechal.com", "netscape.net", "korea.com"}
+# 2026-12-12 owner decision: 67–68% of earlier mail to these bounced
+HIGH_BOUNCE = {"hanmail.net", "yahoo.co.kr"}
 TYPO = {"gamil.com", "gmial.com", "gmai.com", "gmail.co", "gmail.con", "gmali.com", "gnail.com", "yaho.com", "yahoo.con",
         "yahooo.com", "hotmial.com", "hotmai.com", "hotmail.con", "hanmial.net", "navar.com", "aol.con"}
 CORPORATE = re.compile(r"(newyorklife|farmersagent|financialguide|autonation|chipotle|coldwellbanker|myeyelevel|allstate|statefarm|"
@@ -151,6 +154,7 @@ for i, x in enumerate(rows):
     elif e in atl_emails: why = "이전 캠페인에 이미 포함 / 수신거부"
     elif not EMAIL_RE.match(e): why = "이메일 형식 오류"
     elif dom in TYPO: why = "도메인 오타"
+    elif dom in HIGH_BOUNCE: why = "반송률 높은 메일(hanmail·yahoo.co.kr)"
     elif x["비고"] or email_count[e] > 1: why = "공유 이메일(체인/본사)"
     elif dom not in FREEMAIL and len(domain_biz[dom]) >= 3: why = "공유 도메인(대형 회사)"
     elif CORPORATE.search(dom): why = "본사/기관 도메인"

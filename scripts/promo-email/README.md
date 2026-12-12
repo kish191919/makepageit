@@ -164,6 +164,18 @@ launchctl bootout gui/$(id -u)/com.makepageit.promo-feeder    # 자동 실행 �
   - 다 받은 뒤 `csv`를 실행하면 전국 CSV와 같은 형식의 파일이 나옵니다. 그 파일을 `1_pool.py <work> <csv>`에 넣어 1~5단계를 돌리면 됩니다. 이 CSV의 행 번호는 100000부터 시작해 기존 수동 검토 목록과 겹치지 않습니다.
   - 다른 후보도 조사했습니다. 미주한국일보는 이메일이 거의 없고 robots가 목록 넘기기를 막습니다. HeyKorean은 수집이 금지되어 있습니다. 애틀랜타 한국일보(114.higoodday.com)는 업소 이메일이 없고 약관이 영리 목적 재사용을 막습니다.
 
+### 2026-12-12: 수집한 주소 검증
+- `python3 scripts/promo-email/verify-emails.py` → `scripts/output/koreadaily/verified-<날짜>.csv`. 메일을 보내지 않고, 상대 메일 서버에 접속하지도 않습니다.
+- 검사 항목은 형식 교정, 오타 도메인, 이미 보낸 주소·반송·수신거부·중복, 도메인 DNS(없는 도메인·메일 안 받는 도메인·MX 없음·DNS 고장), Zoho 기록의 도메인별 과거 반송률입니다. 결과는 `ok`, `risky`, `skip`, `invalid` 중 하나입니다.
+- 이 검사로 메일함이 실제로 있는지는 알 수 없습니다. 지난 반송의 약 95%는 gmail·yahoo·hotmail·hanmail·naver의 "계정 없음"이었습니다.
+- **사장님 결정 (12/12):** 유료 메일함 검증(ZeroBounce 등)은 쓰지 않습니다. 대신 아래 두 가지를 적용합니다.
+  - `1_pool.py`가 hanmail.net과 yahoo.co.kr을 뺍니다. 지난 캠페인 반송률이 67~68%였습니다. DNS가 고장 났거나 MX가 없는 도메인은 원래부터 2·4단계에서 빠집니다.
+  - **나눠 보내기 (`waves.py`)**
+    1. `waves.py split <emails.json>`으로 `wave1-gmail.txt`와 `wave2-rest.txt`를 만듭니다.
+    2. `zoho-feeder.mjs build ... --only=wave1-gmail.txt`로 gmail만 먼저 보냅니다.
+    3. 다음 날 `zoho-export.mjs`를 실행한 뒤 `waves.py bounces wave1-gmail.txt`를 실행합니다. 반송률이 10% 미만이면 GO, 10% 이상이면 STOP으로 나옵니다.
+    4. GO일 때만 `zoho-feeder.mjs add ... --only=wave2-rest.txt`로 나머지를 보냅니다.
+
 ### 발송 후 할 일
 - **반송 메일:** 확인한 뒤 다음 발송에서 비슷한 주소를 걸러냅니다.
 - **"수신거부" 회신:** 해당 이메일을 `scripts/output/promo-suppress.txt`에 한 줄씩 적습니다. 이후 모든 선정과 발송에서 자동으로 빠집니다.
