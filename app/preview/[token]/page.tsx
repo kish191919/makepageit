@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
 import PreviewBanner from "@/components/preview/PreviewBanner";
+import VineyardConsultingProposal from "@/lib/previews/VineyardConsultingProposal";
 import { getClientPreview } from "@/lib/previews";
 
 export const dynamic = "force-dynamic";
 
-const proposals: Partial<Record<string, ComponentType<{ token: string; greet: string }>>> = {};
+const proposals: Partial<Record<string, ComponentType<{ token: string; greet: string }>>> = {
+  "vineyard-consulting": VineyardConsultingProposal,
+};
 
 export async function generateMetadata({
   params: paramsPromise,

@@ -14,7 +14,15 @@ export type ClientPreview = {
   mockup: string;
 };
 
-export const clientPreviews: ClientPreview[] = [];
+export const clientPreviews: ClientPreview[] = [
+  {
+    token: "vineyard-consulting-epcn6mtiol",
+    clientName: "Vineyard Consulting",
+    greet: "Paul Lee 대표님",
+    preparedOn: "2026-12-19",
+    mockup: "vineyard-consulting",
+  },
+];
 
 export function getClientPreview(token: string): ClientPreview | undefined {
   return clientPreviews.find((p) => p.token === token);
