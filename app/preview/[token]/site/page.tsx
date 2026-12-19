@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
 import PreviewBanner from "@/components/preview/PreviewBanner";
-import YohanKimCpa from "@/lib/previews/YohanKimCpa";
 import { getClientPreview } from "@/lib/previews";
 
 export const dynamic = "force-dynamic";
 
-const mockups = {
-  "yohan-kim-cpa": YohanKimCpa,
-};
+const mockups: Partial<Record<string, ComponentType>> = {};
 
 export async function generateMetadata({
   params: paramsPromise,
@@ -29,6 +27,7 @@ export default async function PreviewSitePage({
   const preview = getClientPreview(params.token);
   if (!preview) notFound();
   const Mockup = mockups[preview.mockup];
+  if (!Mockup) notFound();
 
   return (
     <>

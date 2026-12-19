@@ -10,18 +10,11 @@ export type ClientPreview = {
   greet: string;
   /** Date the preview was prepared (YYYY-MM-DD). */
   preparedOn: string;
-  mockup: "yohan-kim-cpa";
+  /** Key into the proposal/mockup component maps in app/preview/[token]. */
+  mockup: string;
 };
 
-export const clientPreviews: ClientPreview[] = [
-  {
-    token: "yohan-kim-cpa-dxa5gz64xg",
-    clientName: "김요한공인회계사",
-    greet: "김요한 회계사님",
-    preparedOn: "2026-12-02",
-    mockup: "yohan-kim-cpa",
-  },
-];
+export const clientPreviews: ClientPreview[] = [];
 
 export function getClientPreview(token: string): ClientPreview | undefined {
   return clientPreviews.find((p) => p.token === token);
