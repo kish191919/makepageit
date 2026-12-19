@@ -234,6 +234,15 @@ const portfoliosEn: Portfolio[] = [
     url: "https://cloudmasterit.com/",
   },
 {
+    id: "hangyeol-cpa",
+    client: "Hangyeol CPA",
+    category: "Brand site",
+    description: "Bilingual site for a Koreatown CPA firm in Los Angeles — a full-screen video hero, practice areas, tax deadlines and resources by topic, and a free-consultation flow built to earn trust before the first call.",
+    image: "/images/portfolio/hangyeol-cpa.png",
+    tags: ["Accounting", "Professional services", "Bilingual"],
+    year: "2026",
+  },
+{
     id: "denver-hanin",
     client: "Denver Hanin Weekly",
     category: "Brand site",
@@ -456,6 +465,15 @@ const portfoliosKo: Portfolio[] = [
     tags: ["에듀테크", "SaaS", "자격증"],
     year: "2026",
     url: "https://cloudmasterit.com/ko/",
+  },
+{
+    id: "hangyeol-cpa",
+    client: "한결 회계법인",
+    category: "브랜딩 사이트",
+    description: "LA 코리아타운 공인회계사 사무실을 위한 한·영 이중언어 사이트 — 풀스크린 영상 히어로, 주요 업무 소개, 세금 마감일과 주제별 세무 자료, 무료 상담 신청까지 첫 전화 전에 신뢰를 쌓도록 설계했습니다.",
+    image: "/images/portfolio/hangyeol-cpa.png",
+    tags: ["회계 · 세무", "전문 서비스", "이중언어"],
+    year: "2026",
   },
 {
     id: "denver-hanin",

@@ -25,6 +25,7 @@ const TEMPLATE_IDS = [
   "solstice-interiors",
   "willowbrook-dental",
   "denver-hanin",
+  "hangyeol-cpa",
 ];
 
 const BASE_URL = process.env.BASE_URL || "http://localhost:3000";

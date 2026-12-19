@@ -18,6 +18,7 @@ import HarborRealty from "./HarborRealty";
 import MeridianWealth from "./MeridianWealth";
 import SolsticeInteriors from "./SolsticeInteriors";
 import WillowbrookDental from "./WillowbrookDental";
+import HangyeolCpa from "./HangyeolCpa";
 import DenverHanin from "./DenverHanin";
 
 export const templates: Record<string, ComponentType<{ lang: Lang }>> = {
@@ -39,5 +40,6 @@ export const templates: Record<string, ComponentType<{ lang: Lang }>> = {
   "meridian-wealth": MeridianWealth,
   "solstice-interiors": SolsticeInteriors,
   "willowbrook-dental": WillowbrookDental,
+  "hangyeol-cpa": HangyeolCpa,
   "denver-hanin": DenverHanin,
 };
