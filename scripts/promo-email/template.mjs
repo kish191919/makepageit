@@ -9,7 +9,7 @@ export const PROMO = {
   premium: 120,
   regularBasic: 149,
   regularPremium: 249,
-  endsKo: "2026년 12월 31일",
+  endsKo: "2027년 1월 31일",
   contractMonths: 12,
 };
 
@@ -566,7 +566,7 @@ function v2Subject(t, greet, p) {
     case "sns": return `${greet}, 업소록 홈페이지가 ${p.snsTo} 되어 있습니다`;
     case "no-site": return p.domain
       ? `${greet}, ${p.domain}에 홈페이지를 연결해 드릴까요?`
-      : `${greet}, 홈페이지를 제작비 $0에 만들어 드립니다 (12/31까지)`;
+      : `${greet}, 홈페이지를 제작비 $0에 만들어 드립니다 (1/31까지)`;
     // Long or path-style addresses (xxx.wixsite.com/yyy) push the ask off a phone screen.
     case "has-site": return t.site.length <= 24 && !t.site.includes("/")
       ? `${greet}, ${t.site} 관리를 저희가 대신 맡아 드릴까요?`
@@ -626,7 +626,7 @@ function composeV2(t) {
     // Each bullet is a list of [bold?, text] segments.
     bullets: [
       [[true, `베이직 월 $${PROMO.basic}`], [false, " (3페이지 · 문의 폼) · "], [true, `프리미엄 월 $${PROMO.premium}`], [false, " (5페이지 · 사진 갤러리 · 예약 일정 연동) — 제작·도메인·호스팅·유지보수 모두 포함"]],
-      [[true, "12월 31일까지 신청하시면 제작비(베이직 $499 · 프리미엄 $849)를 받지 않습니다."]],
+      [[true, "1월 31일까지 신청하시면 제작비(베이직 $499 · 프리미엄 $849)를 받지 않습니다."]],
     ],
     ask: v2Ask(t),
   };
@@ -683,7 +683,7 @@ function renderTextV2(c, { postalAddress } = {}) {
 // ---------- v3 (subjectStyle "v3", 2026-11-10) ----------
 // v2 merged with the user's rewrite: softer subjects ("…로 연락드립니다"),
 // only what we saw (no guesses about payment or expiry), "복구가 어렵거나
-// 새로 만드실 계획이 있으시면", a two-line offer with the 12/31 deadline, and
+// 새로 만드실 계획이 있으시면", a two-line offer with the 1/31 deadline, and
 // one "네" reply ask. No portfolio/pricing link line.
 const V3_WHO = { 고객: "고객분들", 의뢰인: "의뢰인분들", 환자: "환자분들", 학부모: "학부모님들", "학부모와 학생": "학부모님과 학생들", 분: "분들" };
 const v3Who = (ind) => V3_WHO[ind.who] ?? `${ind.who}분들`;
@@ -747,7 +747,7 @@ function composeV3(t) {
         hook = `${book}에서 ${nameObj} 보고 쓰고 계신 이메일 도메인(${p.domain})에 들어가 보니, 아직 홈페이지가 연결되어 있지 않은 것 같아 연락드립니다. ${lookup}`;
         bridge = `이미 갖고 계신 도메인(${p.domain})에 새 홈페이지를 그대로 연결해 드릴 수 있습니다.`;
       } else {
-        subject = `${greet}, 홈페이지를 제작비 $0에 만들어 드립니다 (12/31까지)`;
+        subject = `${greet}, 홈페이지를 제작비 $0에 만들어 드립니다 (1/31까지)`;
         hook = `${book}에서 ${nameObj} 보았는데, 홈페이지 주소가 따로 나와 있지 않아 연락드립니다. ${lookup}`;
         bridge = "홈페이지를 새로 만드실 계획이 있으시면 도와드리고 싶습니다.";
       }
@@ -777,7 +777,7 @@ function composeV3(t) {
     // The $120 line is there so nobody hears that price for the first time at the consultation.
     offer: [
       // One continuous paragraph — the user asked for no break between these two sentences.
-      [[true, `12월 31일까지 신청하시면 ${t.variant === "has-site" ? "새 홈페이지 " : ""}제작비 없이 월 $${PROMO.basic}부터`], [false, ` 이용하실 수 있고, 도메인·호스팅·유지보수까지 모두 포함입니다. 사진 갤러리, 회원 관리, 예약 일정 연동처럼 기능이 더 필요하시면 월 $${PROMO.premium} 플랜으로 만들어 드립니다.`]],
+      [[true, `1월 31일까지 신청하시면 ${t.variant === "has-site" ? "새 홈페이지 " : ""}제작비 없이 월 $${PROMO.basic}부터`], [false, ` 이용하실 수 있고, 도메인·호스팅·유지보수까지 모두 포함입니다. 사진 갤러리, 회원 관리, 예약 일정 연동처럼 기능이 더 필요하시면 월 $${PROMO.premium} 플랜으로 만들어 드립니다.`]],
     ],
     portfolio: church ? V3_PORTFOLIO_CHURCH : V3_PORTFOLIO,
     ask: v3Lines(`관심 있으시면 “네”라고만 답장 주세요. ${deliver} 보내드리겠습니다.`),
@@ -832,7 +832,7 @@ function composeFollowup(t) {
     greeting: `안녕하세요, ${greet}.`,
     hook: [`지난 ${t.firstSent}에 ${about} 연락드렸던 메이크페이지잇(makepageit.com)의 Danny Ki입니다. 연말이라 바쁘신 때에 메일을 드려 혹시 놓치셨을까 하여, 한 번만 더 인사드립니다.`],
     intro: [fuSituation(t, ind)],
-    offer: [[[true, `12월 31일까지 신청하시면 ${t.variant === "has-site" ? "새 홈페이지를 " : "홈페이지를 "}제작비 없이 월 $${PROMO.basic}부터`], [false, " 이용하실 수 있고, 도메인·호스팅·유지보수까지 모두 포함입니다."]]],
+    offer: [[[true, `1월 31일까지 신청하시면 ${t.variant === "has-site" ? "새 홈페이지를 " : "홈페이지를 "}제작비 없이 월 $${PROMO.basic}부터`], [false, " 이용하실 수 있고, 도메인·호스팅·유지보수까지 모두 포함입니다."]]],
     portfolio: [],
     ask: [`관심이 있으시면 부담 없이 회신 주세요. ${deliver} 보내 드리겠습니다. 지금은 필요하지 않으시다면 이 메일은 넘기셔도 괜찮습니다.`],
     // Warm year-end close; no "won't contact you again" (owner may write again later, 2026-12-10).

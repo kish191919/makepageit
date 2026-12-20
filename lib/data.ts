@@ -756,7 +756,7 @@ const plansKo: Plan[] = [
 const promoPricingLangs: Lang[] = ["en", "ko"];
 
 /** Promo end date (ISO, used for JSON-LD). Keep in sync with `promoPricing.promo.deadline` in lib/i18n.ts. */
-export const promoEndsAt = "2026-12-31";
+export const promoEndsAt = "2027-01-31";
 
 const promoPlansEn: PromoPlan[] = [
   {
@@ -947,7 +947,7 @@ const faqsEn: FAQ[] = [
   },
   {
     q: "Is there a contract? Will my price go up after the promotion?",
-    a: "All plans have a minimum 12-month commitment. In return, the build fee is $0 — and if you sign up by December 31, 2026, your rate (BASIC $70/mo, PREMIUM $120/mo) stays the same even after the promotion ends.",
+    a: "All plans have a minimum 12-month commitment. In return, the build fee is $0 — and if you sign up by January 31, 2027, your rate (BASIC $70/mo, PREMIUM $120/mo) stays the same even after the promotion ends.",
   },
   {
     q: "Can I edit the site myself afterward?",
@@ -990,7 +990,7 @@ const faqsKo: FAQ[] = [
   },
   {
     q: "약정 기간이 있나요? 프로모션이 끝나면 요금이 오르나요?",
-    a: "모든 요금제는 최소 12개월 약정으로 진행돼요. 대신 제작비는 $0이고, 2026년 12월 31일까지 가입하시면 프로모션이 끝난 뒤에도 가입 당시 요금(베이직 월 $70, 프리미엄 월 $120)이 그대로 유지됩니다.",
+    a: "모든 요금제는 최소 12개월 약정으로 진행돼요. 대신 제작비는 $0이고, 2027년 1월 31일까지 가입하시면 프로모션이 끝난 뒤에도 가입 당시 요금(베이직 월 $70, 프리미엄 월 $120)이 그대로 유지됩니다.",
   },
   {
     q: "직접 수정하고 관리할 수 있나요?",

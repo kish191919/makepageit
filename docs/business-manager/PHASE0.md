@@ -76,7 +76,7 @@ DB가 없습니다. 현재 "데이터"는 네 곳에 흩어져 있습니다.
 세 가지 경로가 공존합니다.
 
 1. **공개 요금제 Checkout** (`/api/checkout`): `portfolio-lite` / `portfolio-pro`. 환경변수의 Price ID 사용 (setup, monthly, monthly-no-db, domain 1년차, email $30/yr × 수량, 추가 페이지, 예약 기능). `checkout.session.completed` 웹훅이 1년 뒤 시작하는 도메인 갱신 구독을 별도로 생성.
-2. **프로모션 요금제** (BASIC $70/월, PREMIUM $120/월, 제작비 $0, 12개월 약정, 2026-12-31까지): 결제 버튼이 없고 `/contact`로 연결 → 관리자가 **견적(quote)** 을 발행.
+2. **프로모션 요금제** (BASIC $70/월, PREMIUM $120/월, 제작비 $0, 12개월 약정, 2027-01-31까지): 결제 버튼이 없고 `/contact`로 연결 → 관리자가 **견적(quote)** 을 발행.
 3. **관리자 견적/인보이스** (`/admin/invoices/new` → `/api/admin/invoices`):
    - 단건: Stripe 인보이스 즉시 발송, 또는 월/연 구독 Checkout 링크를 Resend로 발송
    - 견적: HMAC 토큰 URL을 메일로 발송 → 고객이 일회/월/연 중 선택 → 그 순간 Stripe 인보이스 또는 Checkout Session 생성
