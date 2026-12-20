@@ -15,6 +15,7 @@ const pages = [
   { t: "Cannabis 융자", d: "Dispensary 업계 전용 안내" },
   { t: "회사 소개", d: "인사말 · 시편 33:12 · 회사 정보" },
   { t: "상담 신청", d: "큰 전화번호 · 3단계 신청서" },
+  { t: "블로그", d: "융자 소식 · 상담 사례 글" },
 ];
 
 const homeSections = [
@@ -39,6 +40,7 @@ const questions = [
 
 const included = [
   "5개 페이지 (한국어 · English)",
+  "블로그 글 게시 기능 (글 저장용 데이터베이스 포함)",
   "30초 융자 찾기 · 상담 신청서 → 대표님 이메일로 수신",
   "휴대폰 최적화 · 하단 [전화 상담] 버튼",
   "구글 · AI 검색 기본 설정",
@@ -122,9 +124,9 @@ export default function VineyardConsultingProposal({ token, greet }: { token: st
 
         <section>
           <H2 n={2}>페이지 구성</H2>
-          <div className="mt-5 grid gap-3 sm:grid-cols-5">
-            {pages.map((p, i) => (
-              <div key={p.t} className="rounded-xl border bg-white p-4" style={{ borderColor: i === 4 ? GOLD : "#e2e8f0" }}>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {pages.map((p) => (
+              <div key={p.t} className="rounded-xl border bg-white p-4" style={{ borderColor: p.t === "상담 신청" ? GOLD : "#e2e8f0" }}>
                 <div className="font-semibold" style={{ color: INK }}>
                   {p.t}
                 </div>
@@ -168,7 +170,7 @@ export default function VineyardConsultingProposal({ token, greet }: { token: st
           <H2 n={4}>요금</H2>
           <div className="mt-5 rounded-xl border bg-white p-6" style={{ borderColor: GOLD }}>
             <div className="text-2xl font-bold" style={{ color: INK }}>
-              월 $120 <span className="text-base font-semibold text-slate-500">· 프리미엄 · 제작비 $0</span>
+              월 $85 <span className="text-base font-semibold text-slate-500">· 맞춤 견적 · 제작비 $0</span>
             </div>
             <ul className="mt-4 space-y-2.5">
               {included.map((x) => (
@@ -179,7 +181,7 @@ export default function VineyardConsultingProposal({ token, greet }: { token: st
               ))}
             </ul>
           </div>
-          <p className="mt-3 text-[15px] leading-relaxed text-slate-600">3개 페이지(홈·융자 프로그램·상담 신청)로 줄이시면 베이직 월 $70입니다.</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-slate-600">블로그 기능과 데이터베이스 사용 비용까지 모두 포함한 금액이며, 따로 드는 비용은 없습니다.</p>
           <p className="mt-1 text-sm text-slate-500">12개월 약정 · 2026년 12월 31일까지 신청하시면 같은 요금이 계속 유지됩니다.</p>
         </section>
 

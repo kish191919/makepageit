@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { Noto_Serif_KR } from "next/font/google";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import type { PrimeRate } from "@/lib/primeRate";
 import { useMobileNav } from "@/lib/useMobileNav";
 import { MenuIcon } from "@/components/MenuIcon";
 
@@ -15,16 +16,20 @@ import { MenuIcon } from "@/components/MenuIcon";
 // panel, numbered disclosures), lendio.com (eligibility finder in the hero, licence line in the footer),
 // unitedcapitalsource.com (multi-step request form, phone-first contact block) and nationalbusinesscapital.com
 // (stat row, bank-vs-us comparison table).
-// Photos are Unsplash stand-ins (the consultant photo deliberately shows no face). The greeting, client reviews and
-// the licence number are placeholders, marked (예시) / (기재 예정) on the page.
+// Photos are Unsplash stand-ins (the consultant photo deliberately shows no face). The greeting, client reviews, blog
+// posts and the licence number are placeholders, marked (예시) / (기재 예정) on the page.
+// Blog page added 2026-12-20 (quote: $85/mo incl. blog + database). Posts are samples; in the live site they come
+// from the database and the client can add them.
 
 const serifFont = Noto_Serif_KR({ weight: ["600", "700"], subsets: ["latin"], display: "swap" });
 const serif = serifFont.className;
 
 type Lang = "ko" | "en";
-type Page = "home" | "programs" | "cannabis" | "about" | "contact";
+type Page = "home" | "programs" | "cannabis" | "about" | "blog" | "contact";
+type BlogCat = "guide" | "story" | "cannabis" | "news";
 type ProgramKey = "credit" | "quick" | "term" | "equity" | "cannabis";
 type SectionProps = { lang: Lang; go: (p: Page, anchor?: string) => void };
+type QuizProps = { onQuiz: (answers: number[]) => void };
 
 const PHONE = "310.916.7061";
 const PHONE_HREF = "tel:+13109167061";
@@ -83,7 +88,9 @@ type IconName = keyof typeof ICONS;
 const copy = {
   ko: {
     brandSub: "CONSULTING SERVICE, INC.",
-    nav: { home: "홈", programs: "융자 프로그램", cannabis: "Cannabis 융자", about: "회사 소개", contact: "상담 신청" },
+    // Header line under VINEYARD: says "business loans" so the grape mark is not read as a winery.
+    brandTag: "한인 사업자 융자 컨설팅",
+    nav: { home: "홈", programs: "융자 프로그램", cannabis: "Cannabis 융자", about: "회사 소개", blog: "블로그", contact: "상담 신청" },
     call: "전화 상담",
     apply: "상담 신청",
     more: "자세히 보기",
@@ -92,7 +99,6 @@ const copy = {
       eyebrow: "SINCE 1997 · 한인 사업체 운영자금",
       title: ["세금보고·크레딧 문제로", "은행에서 거절당하셨나요?"],
       body: "부동산 에퀴티나 꾸준한 매상이 있다면 길이 있습니다.",
-      find: "내게 맞는 융자 찾기",
       chips: ["영주권 유무 무관", "미 전 지역", "사업체 방문 상담"],
     },
     finder: {
@@ -227,6 +233,9 @@ const copy = {
     cta: {
       title: "일차적으로 전화 주시면 자세한 내용을 알려 드립니다",
     },
+    // Live US prime rate (Federal Reserve H.15), shown next to the Term loan's "우대금리 + 2.25%".
+    prime: { label: "현재 Prime Rate", source: "미 연준 H.15", asOf: (d: string) => `${d} 기준` },
+    homeBlog: { eyebrow: "NEWS", title: "최근 소식", all: "블로그 전체 보기" },
     programsPage: {
       eyebrow: "LOAN PROGRAMS",
       title: "융자 프로그램",
@@ -301,6 +310,99 @@ const copy = {
         ["라이선스", "California Financing Law License No. (기재 예정)"],
       ],
     },
+    blogPage: {
+      eyebrow: "BLOG",
+      title: "블로그",
+      lead: "융자 소식과 상담 사례를 전해 드립니다",
+      sample: "글은 예시입니다",
+      all: "전체",
+      cats: { guide: "융자 가이드", story: "상담 사례", cannabis: "Cannabis", news: "회사 소식" },
+      read: "읽어 보기",
+      back: "목록으로",
+      more: "다른 글",
+      askTitle: "우리 사업체도 가능할까요?",
+      askBody: "일차적으로 전화 주시면 자세한 내용을 알려 드립니다.",
+      posts: [
+        {
+          id: "new-website",
+          cat: "news",
+          date: "2026-12-15",
+          photo: "handshake",
+          t: "Vineyard Consulting 홈페이지를 새로 열었습니다",
+          ex: "30초 융자 찾기와 상담 신청서로 더 빠르게 상담받으실 수 있습니다.",
+          body: [
+            "1997년부터 한인 사업체와 함께해 온 Vineyard Consulting이 홈페이지를 새로 열었습니다.",
+            "첫 화면의 ‘30초 융자 찾기’로 사업체에 맞는 프로그램을 먼저 확인해 보세요. 상담 신청서를 남기시면 대표가 직접 연락드립니다.",
+            "앞으로 이 블로그에 융자 소식과 상담 사례를 꾸준히 올리겠습니다.",
+          ],
+        },
+        {
+          id: "low-tax-income",
+          cat: "guide",
+          date: "2026-12-08",
+          photo: "owner",
+          t: "세금보고 소득이 적어도 운영자금을 받을 수 있을까요?",
+          ex: "은행에서 가장 흔한 거절 사유와, 매상·부동산 에퀴티로 길을 찾는 방법.",
+          body: [
+            "한인 사업체가 은행에서 거절당하는 가장 흔한 이유는 세금보고 소득이 실제 매상보다 적게 잡혀 있기 때문입니다.",
+            "이럴 때는 소득 대신 꾸준한 매상이나 부동산 에퀴티를 기준으로 보는 금융기관을 찾는 것이 방법입니다.",
+            "최근 은행 거래 내역과 사업체 기본 서류를 준비해 두시면 상담이 빨라집니다. 최종 조건은 심사(O.A.C) 후 확정됩니다.",
+          ],
+        },
+        {
+          id: "restaurant-story",
+          cat: "story",
+          date: "2026-12-01",
+          photo: "restaurant",
+          t: "은행에서 거절당한 LA 식당, 리모델링 자금을 마련하다 (예시)",
+          ex: "세금보고 소득 때문에 거절당한 식당이 매상 기준 프로그램으로 자금을 마련한 과정입니다.",
+          body: [
+            "LA에서 오래 식당을 운영해 오신 사장님은 주방 리모델링 자금이 필요했지만, 세금보고 소득 때문에 거래 은행에서 거절당하셨습니다.",
+            "첫 전화 상담에서 월 매상과 영업 기간을 확인하고, 매상을 기준으로 심사하는 금융기관을 연결해 드렸습니다.",
+            "서류를 정리해 제출한 뒤 가승인을 받으셨고, 리모델링을 예정대로 시작하셨습니다.",
+          ],
+        },
+        {
+          id: "cannabis-funding",
+          cat: "cannabis",
+          date: "2026-11-20",
+          photo: "cannabis",
+          t: "Cannabis Dispensary, 은행 대신 어디서 자금을 구하나요?",
+          ex: "은행이 거래를 꺼리는 업종도 이 업계를 취급하는 금융기관이 따로 있습니다.",
+          body: [
+            "Cannabis는 연방법 규제 때문에 많은 은행이 거래를 꺼립니다. 매상이 좋아도 운영자금을 구하기 어려운 이유입니다.",
+            "이 업계를 취급하는 금융기관은 따로 있습니다. 상담 때는 주 정부 라이선스, 영업 기간, 월 매출을 먼저 확인합니다.",
+            "재고 구매, 매장 확장, 보안 시설, 기존 고금리 자금 정리 등에 쓰실 수 있습니다.",
+          ],
+        },
+        {
+          id: "consolidation",
+          cat: "guide",
+          date: "2026-11-08",
+          photo: "signing",
+          t: "여러 곳의 대출, 하나로 합치면 무엇이 좋아지나요?",
+          ex: "상환일과 금리가 제각각인 대출을 Term Loan 하나로 정리하는 방법.",
+          body: [
+            "여러 곳에 나뉜 대출은 상환일과 금리가 제각각이라 관리가 어렵고, 매달 나가는 돈도 커지기 쉽습니다.",
+            "Term Loan으로 한 곳에 통합하면 상환이 한 번으로 줄고, 조건에 따라 월 부담도 낮아질 수 있습니다.",
+            "지금 갚고 계신 대출 목록과 잔액을 메모해 두시면 상담이 빨라집니다.",
+          ],
+        },
+        {
+          id: "documents",
+          cat: "guide",
+          date: "2026-10-25",
+          photo: "meeting",
+          t: "상담 전에 준비하면 좋은 서류",
+          ex: "미리 준비해 두시면 상담부터 가승인까지 시간이 줄어듭니다.",
+          body: [
+            "사업자 등록 서류(Business License, EIN), 최근 은행 거래 내역, 최근 세금보고서를 준비해 주세요.",
+            "부동산 에퀴티로 상담하실 경우에는 부동산 관련 서류도 함께 보시면 좋습니다.",
+            "서류가 다 갖춰지지 않아도 괜찮습니다. 일차적으로 전화 주시면 필요한 것부터 알려 드립니다.",
+          ],
+        },
+      ],
+    },
     contactPage: {
       eyebrow: "GET STARTED",
       title: "상담 신청",
@@ -334,7 +436,9 @@ const copy = {
       email: "이메일 (선택)",
       time: "통화 편한 시간",
       times: ["오전", "오후", "저녁"],
-      consent: "상담에만 사용하며, 신청만으로 크레딧 조회를 하지 않습니다.",
+      consent: "상담을 위해 Vineyard Consulting이 입력하신 번호로 전화·문자 연락하는 데 동의합니다. 문자는 언제든 STOP으로 수신 거부하실 수 있습니다.",
+      consentNote: "입력하신 정보는 상담에만 사용하며, 신청만으로 크레딧 조회를 하지 않습니다. 개인정보처리방침 (오픈 시 게시)",
+      prefilled: "30초 융자 찾기에서 고르신 내용을 미리 채워 두었습니다.",
       next: "다음",
       back: "이전",
       submit: "상담 신청하기",
@@ -352,11 +456,13 @@ const copy = {
         "California Financing Law License No. (기재 예정)",
       ],
       copy: "© 2026 Vineyard Consulting Service, Inc. All rights reserved.",
+      privacy: "개인정보처리방침 (오픈 시 게시)",
     },
   },
   en: {
     brandSub: "CONSULTING SERVICE, INC.",
-    nav: { home: "Home", programs: "Loan Programs", cannabis: "Cannabis Financing", about: "About", contact: "Get Started" },
+    brandTag: "BUSINESS LOAN CONSULTING",
+    nav: { home: "Home", programs: "Loan Programs", cannabis: "Cannabis Financing", about: "About", blog: "Blog", contact: "Get Started" },
     call: "Call Now",
     apply: "Get Started",
     more: "Learn more",
@@ -365,7 +471,6 @@ const copy = {
       eyebrow: "SINCE 1997 · BUSINESS WORKING CAPITAL",
       title: ["Turned down by the bank", "over taxes or credit?"],
       body: "Real estate equity or steady sales? There is a way.",
-      find: "Find my loan",
       chips: ["No green card required", "All 50 states", "On-site visits"],
     },
     finder: {
@@ -500,6 +605,8 @@ const copy = {
     cta: {
       title: "Call us first, and we'll explain everything in detail",
     },
+    prime: { label: "Prime Rate today", source: "Federal Reserve H.15", asOf: (d: string) => `as of ${d}` },
+    homeBlog: { eyebrow: "NEWS", title: "Latest news", all: "View all posts" },
     programsPage: {
       eyebrow: "LOAN PROGRAMS",
       title: "Loan Programs",
@@ -574,6 +681,99 @@ const copy = {
         ["License", "California Financing Law License No. (to be added)"],
       ],
     },
+    blogPage: {
+      eyebrow: "BLOG",
+      title: "Blog",
+      lead: "Financing news and client stories",
+      sample: "Sample posts",
+      all: "All",
+      cats: { guide: "Loan guides", story: "Client stories", cannabis: "Cannabis", news: "News" },
+      read: "Read more",
+      back: "All posts",
+      more: "More posts",
+      askTitle: "Could my business qualify?",
+      askBody: "Call us first, and we'll explain everything in detail.",
+      posts: [
+        {
+          id: "new-website",
+          cat: "news",
+          date: "2026-12-15",
+          photo: "handshake",
+          t: "Vineyard Consulting has a new website",
+          ex: "Use the 30-second loan finder and the request form to get help faster.",
+          body: [
+            "Vineyard Consulting, serving Korean-American businesses since 1997, has launched a new website.",
+            "Start with the 30-second loan finder on the home page to see which programs fit your business. Leave a request and Paul Lee will contact you personally.",
+            "We will keep posting financing news and client stories on this blog.",
+          ],
+        },
+        {
+          id: "low-tax-income",
+          cat: "guide",
+          date: "2026-12-08",
+          photo: "owner",
+          t: "Low reported income: can you still get working capital?",
+          ex: "The most common reason banks say no, and how sales or real estate equity can open a path.",
+          body: [
+            "The most common reason Korean-American businesses are turned down is that reported income on their tax returns is lower than their real sales.",
+            "In that case the answer is a lender that looks at steady sales or real estate equity instead of reported income.",
+            "Having recent bank statements and basic business documents ready speeds things up. Final terms are subject to approval (O.A.C).",
+          ],
+        },
+        {
+          id: "restaurant-story",
+          cat: "story",
+          date: "2026-12-01",
+          photo: "restaurant",
+          t: "An LA restaurant, turned down by its bank, funds its remodel (sample)",
+          ex: "How a restaurant declined over reported income got funding through a sales-based program.",
+          body: [
+            "The owner of a long-running LA restaurant needed funds to remodel the kitchen, but the bank said no because of reported income.",
+            "On the first call we reviewed monthly sales and time in business, then connected the owner with a lender that underwrites on sales.",
+            "After the documents were organized and submitted, the owner received a pre-approval and started the remodel on schedule.",
+          ],
+        },
+        {
+          id: "cannabis-funding",
+          cat: "cannabis",
+          date: "2026-11-20",
+          photo: "cannabis",
+          t: "Cannabis dispensaries: where to find funding when banks say no",
+          ex: "Even in an industry banks avoid, there are lenders that specialize in it.",
+          body: [
+            "Because of federal regulation, many banks avoid cannabis businesses. That is why good sales alone often don't bring working capital.",
+            "There are lenders that work with this industry. We start by reviewing your state license, time in business and monthly revenue.",
+            "Funds can go to inventory, store expansion, security equipment or paying off high-interest debt.",
+          ],
+        },
+        {
+          id: "consolidation",
+          cat: "guide",
+          date: "2026-11-08",
+          photo: "signing",
+          t: "What changes when you combine several loans into one?",
+          ex: "Turning loans with different due dates and rates into a single Term Loan.",
+          body: [
+            "Loans spread across several lenders come with different due dates and rates, which makes them hard to manage and raises the monthly outflow.",
+            "Consolidating into one Term Loan means one payment, and depending on terms, a lower monthly burden.",
+            "Write down your current loans and balances before you call; it speeds up the consultation.",
+          ],
+        },
+        {
+          id: "documents",
+          cat: "guide",
+          date: "2026-10-25",
+          photo: "meeting",
+          t: "Documents to have ready before you call",
+          ex: "Preparing these in advance shortens the time from consultation to pre-approval.",
+          body: [
+            "Business registration (business license, EIN), recent bank statements and your latest tax returns.",
+            "If you are applying with real estate equity, have the property documents at hand as well.",
+            "Missing some? That's fine. Call us first and we'll tell you what to start with.",
+          ],
+        },
+      ],
+    },
     contactPage: {
       eyebrow: "GET STARTED",
       title: "Get Started",
@@ -607,7 +807,9 @@ const copy = {
       email: "Email (optional)",
       time: "Best time to call",
       times: ["Morning", "Afternoon", "Evening"],
-      consent: "Used only for your consultation. Sending this form does not pull your credit.",
+      consent: "I agree that Vineyard Consulting may call or text me at this number about my request. Reply STOP to opt out of texts at any time.",
+      consentNote: "Your information is used only for your consultation, and submitting does not pull your credit. Privacy Policy (posted at launch)",
+      prefilled: "We filled in your answers from the 30-second loan finder.",
       next: "Next",
       back: "Back",
       submit: "Send request",
@@ -625,6 +827,7 @@ const copy = {
         "California Financing Law License No. (to be added)",
       ],
       copy: "© 2026 Vineyard Consulting Service, Inc. All rights reserved.",
+      privacy: "Privacy Policy (posted at launch)",
     },
   },
 };
@@ -632,11 +835,30 @@ const copy = {
 export default function VineyardConsulting() {
   const [lang, setLang] = useState<Lang>("ko");
   const [page, setPage] = useState<Page>("home");
+  // Open blog post (by id); any navigation, including the 블로그 menu itself, returns to the post list.
+  const [post, setPost] = useState<string | null>(null);
+  // Finder answers (option indexes), carried into the request form so nothing is asked twice.
+  const [quiz, setQuiz] = useState<number[] | null>(null);
+  // Phones: the header slides away while reading down and returns on any scroll up, so only the bottom
+  // call bar stays fixed. Desktop keeps it pinned.
+  const [hideHeader, setHideHeader] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setHideHeader(y > last && y > 160);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const nav = useMobileNav<HTMLElement>();
   const c = copy[lang];
 
   const go = (p: Page, anchor?: string) => {
     setPage(p);
+    setPost(null);
     nav.setOpen(false);
     if (anchor) {
       // Wait for the new page to render, then bring the section under the sticky headers.
@@ -646,21 +868,36 @@ export default function VineyardConsulting() {
     }
   };
 
-  const pages = ["home", "programs", "cannabis", "about", "contact"] as const;
+  const pages = ["home", "programs", "cannabis", "about", "blog", "contact"] as const;
+  const openPost = (id: string) => {
+    setPage("blog");
+    setPost(id);
+    nav.setOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div className="min-h-screen break-keep bg-white font-sans" style={{ color: INK }}>
       {/* Header */}
-      <header className="sticky top-[44px] z-40 border-b border-slate-200 bg-white/95 backdrop-blur" ref={nav.ref}>
+      <header
+        className={`sticky top-[44px] z-40 border-b border-slate-200 bg-white/95 backdrop-blur transition-transform duration-300 ${
+          hideHeader && !nav.open ? "max-lg:-translate-y-full" : ""
+        }`}
+        ref={nav.ref}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
           <button onClick={() => go("home")} className="flex items-center gap-2.5 text-left">
             <Logo />
             <span>
               <span className="block whitespace-nowrap text-[17px] font-extrabold leading-none tracking-[0.16em] sm:text-[19px]">VINEYARD</span>
-              <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold tracking-[0.2em] text-slate-500 sm:text-[10px]">{c.brandSub}</span>
+              <span
+                className={`mt-1 block whitespace-nowrap font-semibold text-slate-500 ${lang === "ko" ? "text-[11px] tracking-[0.04em] sm:text-[12px]" : "text-[9px] tracking-[0.2em] sm:text-[10px]"}`}
+              >
+                {c.brandTag}
+              </span>
             </span>
           </button>
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
             {pages.map((p) => (
               <button
                 key={p}
@@ -709,23 +946,28 @@ export default function VineyardConsulting() {
       {nav.open && (
         <div
           aria-hidden
-          className="fixed inset-0 z-30 bg-black/20 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/45 lg:hidden"
           onTouchStart={(e) => e.stopPropagation()}
           onMouseDown={(e) => e.stopPropagation()}
           onClick={() => nav.setOpen(false)}
         />
       )}
 
-      {page === "home" && <Home lang={lang} go={go} />}
+      {page === "home" && <Home lang={lang} go={go} onQuiz={setQuiz} openPost={openPost} />}
       {page === "programs" && <Programs lang={lang} go={go} />}
       {page === "cannabis" && <Cannabis lang={lang} go={go} />}
       {page === "about" && <About lang={lang} go={go} />}
-      {page === "contact" && <Contact lang={lang} go={go} />}
+      {page === "blog" && <Blog lang={lang} go={go} post={post} openPost={openPost} />}
+      {page === "contact" && <Contact lang={lang} go={go} quiz={quiz} />}
 
       <Footer lang={lang} go={go} />
 
       {/* Mobile sticky action bar: calling comes first for this client. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.4fr_1fr] border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.4fr_1fr] border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden ${
+          nav.open ? "hidden" : ""
+        }`}
+      >
         <a href={PHONE_HREF} className="flex items-center justify-center gap-2 py-3.5 text-[16px] font-extrabold" style={{ background: GOLD, color: INK }}>
           <Icon name="phone" size={17} /> {c.call}
         </a>
@@ -776,7 +1018,8 @@ function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void 
         <button
           key={l}
           onClick={() => setLang(l)}
-          className={`rounded-full px-2.5 py-1 ${lang === l ? "text-white" : "text-slate-500"}`}
+          // The pseudo-element stretches the tap area to 44px tall without changing the pill's look.
+          className={`relative rounded-full px-2.5 py-1 after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-[''] ${lang === l ? "text-white" : "text-slate-500"}`}
           style={lang === l ? { background: FOREST } : undefined}
         >
           {l === "ko" ? "한국어" : "EN"}
@@ -801,7 +1044,7 @@ function More({ label, lang, children }: { label?: string; lang: Lang; children:
   return (
     <details className="group/more">
       <summary
-        className="inline-flex cursor-pointer list-none items-center gap-2 rounded-lg py-1 text-[15px] font-bold [&::-webkit-details-marker]:hidden"
+        className="inline-flex cursor-pointer list-none items-center gap-2 rounded-lg py-2.5 text-[15px] font-bold [&::-webkit-details-marker]:hidden"
         style={{ color: FOREST }}
       >
         <span
@@ -890,7 +1133,7 @@ function matchPrograms([amount, credit, situation]: number[]): ProgramKey[] {
 }
 
 // lendio.com-style eligibility finder, sized to sit in the hero.
-function Finder({ lang, go }: SectionProps) {
+function Finder({ lang, go, onQuiz }: SectionProps & QuizProps) {
   const c = copy[lang];
   const f = c.finder;
   const [ans, setAns] = useState<number[]>([]);
@@ -917,7 +1160,11 @@ function Finder({ lang, go }: SectionProps) {
             {f.qs[step].opts.map((o, i) => (
               <button
                 key={o}
-                onClick={() => setAns([...ans, i])}
+                onClick={() => {
+                  const next = [...ans, i];
+                  setAns(next);
+                  if (next.length === f.qs.length) onQuiz(next);
+                }}
                 className="min-h-[58px] rounded-xl border-2 border-slate-200 px-3 py-3 text-[15px] font-semibold leading-snug transition hover:border-[#1d4a3a] hover:bg-[#e7efe9]"
               >
                 {o}
@@ -925,8 +1172,8 @@ function Finder({ lang, go }: SectionProps) {
             ))}
           </div>
           {step > 0 && (
-            <button onClick={() => setAns(ans.slice(0, -1))} className="mt-4 text-[14px] font-semibold text-slate-500 hover:text-slate-800">
-              ← {f.back}
+            <button onClick={() => setAns(ans.slice(0, -1))} className="-ml-2 mt-1 px-2 py-3 text-[14px] font-semibold text-slate-500 hover:text-slate-800">
+              {f.back}
             </button>
           )}
         </div>
@@ -950,9 +1197,6 @@ function Finder({ lang, go }: SectionProps) {
                       {p.terms[0][0]} {p.terms[0][1]} · {p.terms[1][1]}
                     </span>
                   </span>
-                  <span aria-hidden className="text-lg" style={{ color: FOREST }}>
-                    →
-                  </span>
                 </button>
               );
             })}
@@ -968,7 +1212,7 @@ function Finder({ lang, go }: SectionProps) {
           </div>
           <div className="mt-3 flex items-start justify-between gap-3 text-[12px] text-slate-500">
             <span>{f.note}</span>
-            <button onClick={() => setAns([])} className="shrink-0 font-semibold underline">
+            <button onClick={() => setAns([])} className="-my-3 -mr-2 shrink-0 px-2 py-3 font-semibold underline">
               {f.restart}
             </button>
           </div>
@@ -978,10 +1222,10 @@ function Finder({ lang, go }: SectionProps) {
   );
 }
 
-function Hero({ lang, go }: SectionProps) {
+function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
   const h = copy[lang].hero;
   return (
-    <section className="relative overflow-hidden" style={{ background: INK }}>
+    <section className="relative overflow-hidden lg:flex lg:flex-1 lg:items-center" style={{ background: INK }}>
       <div className="absolute inset-0 lg:left-[38%]">
         <Photo id={P.owner} className="absolute inset-0" priority sizes="(min-width:1024px) 62vw, 100vw" />
       </div>
@@ -990,27 +1234,21 @@ function Hero({ lang, go }: SectionProps) {
         className="absolute inset-0 hidden lg:block"
         style={{ background: `linear-gradient(90deg, ${INK} 0%, ${INK} 38%, rgba(14,42,34,.78) 55%, rgba(14,42,34,.35) 100%)` }}
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:py-20 lg:grid-cols-[1.12fr_.88fr] lg:gap-14 lg:py-24">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 pb-10 pt-8 sm:gap-10 sm:py-20 lg:w-full lg:grid-cols-[1.12fr_.88fr] lg:gap-14 lg:py-10">
         <div>
           <div className="text-[12px] font-bold tracking-[0.22em] sm:text-[13px]" style={{ color: GOLD }}>
             {h.eyebrow}
           </div>
-          <h1 className="mt-5 text-[33px] font-extrabold leading-[1.25] tracking-tight text-white sm:text-[48px]">
+          <h1 className="mt-4 text-[33px] font-extrabold leading-[1.25] tracking-tight text-white sm:text-[48px] 2xl:text-[58px]">
             {h.title[0]}
             <br />
             <span style={{ color: GOLD }}>{h.title[1]}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/85 sm:text-[19px]">{h.body}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/85 sm:text-[19px] 2xl:text-[21px]">{h.body}</p>
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
             <CallButton big full />
-            <button
-              onClick={() => document.getElementById("finder")?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              className="rounded-xl border border-white/40 px-6 py-4 text-[17px] font-bold text-white transition hover:bg-white/10 lg:hidden"
-            >
-              {h.find}
-            </button>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2.5 text-[15px] text-white/85">
+          <ul className="mt-5 flex sm:mt-8 flex-wrap gap-x-5 gap-y-2.5 text-[15px] text-white/85">
             {h.chips.map((x) => (
               <li key={x} className="flex items-center gap-1.5">
                 <span style={{ color: GOLD }}>
@@ -1022,7 +1260,7 @@ function Hero({ lang, go }: SectionProps) {
           </ul>
         </div>
         <div id="finder" className="scroll-mt-36">
-          <Finder lang={lang} go={go} />
+          <Finder lang={lang} go={go} onQuiz={onQuiz} />
         </div>
       </div>
     </section>
@@ -1067,9 +1305,6 @@ function Pains({ lang, go }: SectionProps) {
                 <span className="block text-[17px] font-extrabold">{x.t}</span>
                 <span className="mt-0.5 block text-[14px] text-slate-500">{x.d}</span>
               </span>
-              <span aria-hidden className="shrink-0 text-lg transition group-hover:translate-x-1" style={{ color: FOREST }}>
-                →
-              </span>
             </button>
           ))}
         </div>
@@ -1101,9 +1336,10 @@ function ProgramCard({ k, lang, go }: SectionProps & { k: ProgramKey }) {
             </div>
           ))}
         </dl>
+        {k === "term" && <PrimeNote lang={lang} />}
       </div>
       <button onClick={() => go("programs", `program-${k}`)} className="mt-auto pt-5 text-left text-[15px] font-bold" style={{ color: FOREST }}>
-        {c.more} →
+        {c.more}
       </button>
     </div>
   );
@@ -1127,7 +1363,7 @@ function CannabisBanner({ lang, go }: SectionProps) {
           <p className="mt-2 text-[16px] leading-relaxed text-white/80">{p.for}</p>
         </div>
         <button onClick={() => go("cannabis")} className="self-start rounded-xl px-6 py-3.5 text-[16px] font-bold" style={{ background: GOLD, color: INK }}>
-          {c.programsSec.cannabisCta} →
+          {c.programsSec.cannabisCta}
         </button>
       </div>
     </div>
@@ -1184,7 +1420,7 @@ function AboutTeaser({ lang, go }: SectionProps) {
     <section className="py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
         <div className="relative pb-6">
-          <Photo id={P.profile} className="aspect-[5/4] w-full rounded-2xl lg:aspect-[4/5]" sizes="(min-width:1024px) 50vw, 100vw" />
+          <Photo id={P.profile} className="aspect-[16/10] w-full rounded-2xl sm:aspect-[5/4] lg:aspect-[4/5]" sizes="(min-width:1024px) 50vw, 100vw" />
           <div className="absolute bottom-0 left-5 right-5 rounded-xl bg-white p-5 shadow-xl sm:left-auto sm:right-6 sm:w-72">
             <div className="text-[12px] font-bold tracking-[0.2em]" style={{ color: GOLD_DK }}>
               SINCE 1997
@@ -1241,13 +1477,8 @@ function Industries({ lang }: { lang: Lang }) {
             </div>
           ))}
         </div>
-        <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
-          {s.list.map((x) => (
-            <li key={x} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-[14px] font-semibold text-slate-700">
-              {x}
-            </li>
-          ))}
-        </ul>
+        {/* Plain text, not pills: these are not links, so they should not look tappable. */}
+        <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] leading-relaxed text-slate-600">{s.list.join(" · ")}</p>
       </div>
     </section>
   );
@@ -1261,12 +1492,12 @@ function Reviews({ lang }: { lang: Lang }) {
         <SectionHead center eyebrow={s.eyebrow} title={s.title} />
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {s.items.map((x) => (
-            <figure key={x.who} className="flex flex-col rounded-2xl border border-slate-200 p-6">
-              <div className={`${serif} text-[40px] leading-none`} style={{ color: GOLD }} aria-hidden>
+            <figure key={x.who} className="flex flex-col rounded-2xl border border-slate-200 p-5 sm:p-6">
+              <div className={`${serif} -mb-2 text-[32px] leading-none sm:mb-0 sm:text-[40px]`} style={{ color: GOLD }} aria-hidden>
                 &ldquo;
               </div>
               <blockquote className="mt-1 text-[16px] font-semibold leading-relaxed">{x.q}</blockquote>
-              <figcaption className="mt-auto pt-4 text-[13px] text-slate-500">{x.who}</figcaption>
+              <figcaption className="mt-auto pt-3 text-[13px] text-slate-500 sm:pt-4">{x.who}</figcaption>
             </figure>
           ))}
         </div>
@@ -1284,14 +1515,15 @@ function Faq({ lang, tone = "cream" }: { lang: Lang; tone?: "cream" | "white" })
         <SectionHead center eyebrow={s.eyebrow} title={s.title} />
         <div className="mt-10 space-y-3">
           {s.items.map((x) => (
-            <details key={x.q} className="group rounded-xl border border-slate-200 bg-white px-5 py-4 sm:px-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-bold sm:text-[17px] [&::-webkit-details-marker]:hidden">
+            <details key={x.q} className="group rounded-xl border border-slate-200 bg-white">
+              {/* Padding lives on the summary so the whole row, not just the text line, is the tap target. */}
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[16px] font-bold sm:px-6 sm:text-[17px] [&::-webkit-details-marker]:hidden">
                 {x.q}
                 <span className="shrink-0 text-2xl font-light leading-none transition group-open:rotate-45" style={{ color: FOREST }} aria-hidden>
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-[15px] leading-relaxed text-slate-600 sm:text-[16px]">{x.a}</p>
+              <p className="-mt-1 px-5 pb-4 text-[15px] leading-relaxed text-slate-600 sm:px-6 sm:text-[16px]">{x.a}</p>
             </details>
           ))}
         </div>
@@ -1326,18 +1558,22 @@ function ClosingCta({ lang, go }: SectionProps) {
   );
 }
 
-function Home({ lang, go }: SectionProps) {
+function Home({ lang, go, onQuiz, openPost }: SectionProps & QuizProps & { openPost: (id: string) => void }) {
   return (
     <>
-      <Hero lang={lang} go={go} />
-      <Stats lang={lang} />
+      {/* Desktop: hero + stats fill the first screen exactly. 112px = 44px preview banner + 68px sticky header. */}
+      <div className="lg:flex lg:min-h-[calc(100svh-112px)] lg:flex-col">
+        <Hero lang={lang} go={go} onQuiz={onQuiz} />
+        <Stats lang={lang} />
+      </div>
       <Pains lang={lang} go={go} />
       <ProgramsSection lang={lang} go={go} />
       <Process lang={lang} />
       <AboutTeaser lang={lang} go={go} />
       <Industries lang={lang} />
       <Reviews lang={lang} />
-      <Faq lang={lang} />
+      <RecentPosts lang={lang} go={go} openPost={openPost} />
+      <Faq lang={lang} tone="white" />
       <ClosingCta lang={lang} go={go} />
     </>
   );
@@ -1432,6 +1668,7 @@ function Programs({ lang, go }: SectionProps) {
                     </div>
                   ))}
                 </dl>
+                {k === "term" && <PrimeNote lang={lang} large />}
               </div>
             </div>
           </section>
@@ -1565,7 +1802,7 @@ function About({ lang, go }: SectionProps) {
 
       <section className="mx-auto grid max-w-7xl gap-14 px-6 py-16 sm:py-24 lg:grid-cols-[.85fr_1.15fr]">
         <div className="relative pb-6">
-          <Photo id={P.profile} className="aspect-[4/5] w-full rounded-2xl" sizes="(min-width:1024px) 40vw, 100vw" />
+          <Photo id={P.profile} className="aspect-[4/3] w-full rounded-2xl sm:aspect-[4/5]" sizes="(min-width:1024px) 40vw, 100vw" />
           <div className="absolute bottom-0 left-5 right-5 rounded-xl bg-white p-5 shadow-xl">
             <div className="text-[20px] font-extrabold">Paul Lee</div>
             <div className="text-[14px] text-slate-500">{c.aboutT.role}</div>
@@ -1644,11 +1881,246 @@ function About({ lang, go }: SectionProps) {
   );
 }
 
+/* ---------- live data ---------- */
+
+// One request per page view, shared by every PrimeNote; null (hidden) until it loads or if it fails.
+let primeRequest: Promise<PrimeRate | null> | null = null;
+function usePrimeRate() {
+  const [prime, setPrime] = useState<PrimeRate | null>(null);
+  useEffect(() => {
+    primeRequest ??= fetch("/api/prime-rate")
+      .then((r) => (r.ok ? (r.json() as Promise<PrimeRate | null>) : null))
+      .catch(() => null);
+    let alive = true;
+    primeRequest.then((x) => alive && setPrime(x));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return prime;
+}
+
+// "현재 Prime Rate 7.25%" under the Term loan's terms. A still green dot marks it as live, nothing moves.
+function PrimeNote({ lang, large }: { lang: Lang; large?: boolean }) {
+  const prime = usePrimeRate();
+  if (!prime) return null;
+  const s = copy[lang].prime;
+  return (
+    <div className={`border-t ${large ? "mt-1 pt-4" : "mt-3 pt-3"}`} style={{ borderColor: large ? "#e2e8f0" : "rgba(14,42,34,.12)" }}>
+      <div className={`flex items-baseline justify-between gap-3 ${large ? "text-[16px]" : "text-[14px]"}`}>
+        <span className="flex items-center gap-2 whitespace-nowrap text-slate-500">
+          <span className="h-2 w-2 shrink-0 self-center rounded-full bg-emerald-500" aria-hidden />
+          {s.label}
+        </span>
+        <span className={`font-extrabold ${large ? "text-[18px]" : "text-[15px]"}`} style={{ color: FOREST }}>
+          {prime.rate.toFixed(2)}%
+        </span>
+      </div>
+      <div className="mt-1 pl-4 text-[11px] text-slate-400">
+        {s.source} · {s.asOf(postDate(prime.asOf, lang))}
+      </div>
+    </div>
+  );
+}
+
+// Home: the three newest blog posts. Phones show two so the section stays short.
+function RecentPosts({ lang, go, openPost }: SectionProps & { openPost: (id: string) => void }) {
+  const c = copy[lang];
+  const s = c.homeBlog;
+  const posts = [...c.blogPage.posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  return (
+    <section className="py-16 sm:py-24" style={{ background: CREAM }}>
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <SectionHead eyebrow={s.eyebrow} title={s.title} />
+          <button
+            onClick={() => go("blog")}
+            className="rounded-xl border-2 px-5 py-3 text-[15px] font-bold transition hover:bg-white"
+            style={{ borderColor: FOREST, color: FOREST }}
+          >
+            {s.all}
+          </button>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((p, i) => (
+            <div key={p.id} className={i === 2 ? "hidden lg:block" : undefined}>
+              <PostCard p={p} lang={lang} onOpen={openPost} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- blog ---------- */
+
+type Post = (typeof copy)["ko"]["blogPage"]["posts"][number];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Fixed formatting (no toLocaleDateString) so the server render and the browser agree.
+function postDate(iso: string, lang: Lang) {
+  const [y, m, d] = iso.split("-");
+  return lang === "ko" ? `${y}.${m}.${d}` : `${MONTHS[Number(m) - 1]} ${Number(d)}, ${y}`;
+}
+
+function PostMeta({ p, lang }: { p: Post; lang: Lang }) {
+  const s = copy[lang].blogPage;
+  return (
+    <span className="flex flex-wrap items-center gap-3">
+      <Tag>{s.cats[p.cat as BlogCat]}</Tag>
+      <span className="text-[13px] font-semibold text-slate-400">{postDate(p.date, lang)}</span>
+    </span>
+  );
+}
+
+function PostCard({ p, lang, onOpen, featured }: { p: Post; lang: Lang; onOpen: (id: string) => void; featured?: boolean }) {
+  const s = copy[lang].blogPage;
+  return (
+    <button
+      onClick={() => onOpen(p.id)}
+      className={`group grid h-full w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-left transition hover:-translate-y-0.5 hover:shadow-lg ${
+        featured ? "lg:grid-cols-[1.15fr_1fr]" : ""
+      }`}
+    >
+      <Photo
+        id={P[p.photo as keyof typeof P]}
+        className={featured ? "aspect-[16/10] w-full lg:aspect-auto lg:h-full lg:min-h-[340px]" : "aspect-[16/10] w-full"}
+        sizes={featured ? "(min-width:1024px) 55vw, 100vw" : "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"}
+      />
+      <span className={`flex flex-col ${featured ? "p-7 sm:p-10 lg:justify-center" : "p-6"}`}>
+        <PostMeta p={p} lang={lang} />
+        <span className={`mt-4 block font-extrabold leading-snug ${featured ? "text-[24px] sm:text-[30px]" : "text-[19px]"}`}>{p.t}</span>
+        <span className={`mt-3 block leading-relaxed text-slate-600 ${featured ? "text-[16px] sm:text-[17px]" : "text-[15px]"}`}>{p.ex}</span>
+        <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-bold" style={{ color: FOREST }}>
+          {s.read}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function Blog({ lang, go, post, openPost }: SectionProps & { post: string | null; openPost: (id: string) => void }) {
+  const s = copy[lang].blogPage;
+  const [cat, setCat] = useState<BlogCat | "all">("all");
+  const open = post ? s.posts.find((p) => p.id === post) : undefined;
+  if (open) return <BlogPost p={open} lang={lang} go={go} openPost={openPost} />;
+
+  const list = s.posts.filter((p) => cat === "all" || p.cat === cat);
+  const [first, ...rest] = list;
+  const cats = ["all", ...(Object.keys(s.cats) as BlogCat[])] as const;
+
+  return (
+    <>
+      <PageHero eyebrow={s.eyebrow} title={s.title} lead={s.lead} photo={P.field} />
+      <section className="py-14 sm:py-20" style={{ background: CREAM }}>
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2">
+              {cats.map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setCat(k)}
+                  className={`rounded-full border px-4 py-2 text-[14px] font-semibold transition ${cat === k ? "text-white" : "bg-white hover:border-[#1d4a3a]"}`}
+                  style={cat === k ? { background: FOREST, borderColor: FOREST } : { borderColor: "#cbd5e1" }}
+                >
+                  {k === "all" ? s.all : s.cats[k]}
+                </button>
+              ))}
+            </div>
+            <span className="text-[13px] font-semibold text-slate-400">({s.sample})</span>
+          </div>
+
+          {first && (
+            <div className="mt-8">
+              <PostCard p={first} lang={lang} onOpen={openPost} featured />
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((p) => (
+                <PostCard key={p.id} p={p} lang={lang} onOpen={openPost} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+      <ClosingCta lang={lang} go={go} />
+    </>
+  );
+}
+
+function BlogPost({ p, lang, go, openPost }: SectionProps & { p: Post; openPost: (id: string) => void }) {
+  const c = copy[lang];
+  const s = c.blogPage;
+  // Two other posts: same category first, then the newest.
+  const others = [...s.posts.filter((x) => x.id !== p.id && x.cat === p.cat), ...s.posts.filter((x) => x.id !== p.id && x.cat !== p.cat)].slice(0, 2);
+  return (
+    <>
+      <article className="mx-auto max-w-3xl px-6 pb-16 pt-10 sm:pb-24 sm:pt-14">
+        <button onClick={() => go("blog")} className="inline-flex items-center gap-2 text-[15px] font-bold" style={{ color: FOREST }}>
+          {s.back}
+        </button>
+        <div className="mt-8">
+          <PostMeta p={p} lang={lang} />
+        </div>
+        <h1 className="mt-4 text-[28px] font-extrabold leading-snug tracking-tight sm:text-[40px]">{p.t}</h1>
+        <p className="mt-4 text-[17px] leading-relaxed text-slate-500 sm:text-[19px]">{p.ex}</p>
+        <Photo id={P[p.photo as keyof typeof P]} className="mt-8 aspect-[16/9] w-full rounded-2xl" sizes="(min-width:768px) 720px, 100vw" priority />
+        <div className="mt-10 space-y-6">
+          {p.body.map((x) => (
+            <p key={x} className="text-[17px] leading-[1.9] text-slate-700 sm:text-[18px]">
+              {x}
+            </p>
+          ))}
+        </div>
+
+        {/* Author box: every post ends with the phone number, the client's main goal. */}
+        <div className="mt-12 rounded-2xl p-7 sm:p-8" style={{ background: INK }}>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="text-[20px] font-extrabold text-white">{s.askTitle}</div>
+              <p className="mt-1.5 text-[15px] text-white/70">{s.askBody}</p>
+              <div className="mt-3 text-[14px] text-white/55">Paul Lee · {c.aboutT.role}</div>
+            </div>
+            <CallButton full />
+          </div>
+        </div>
+      </article>
+
+      <section className="py-14 sm:py-20" style={{ background: CREAM }}>
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="text-[24px] font-extrabold sm:text-[28px]">{s.more}</h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {others.map((x) => (
+              <PostCard key={x.id} p={x} lang={lang} onOpen={openPost} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 // unitedcapitalsource.com-style multi-step request form.
-function RequestForm({ lang }: { lang: Lang }) {
+// Finder answers → form fields. Finder and form list amounts and credit bands in the same order; the finder's
+// "situation" answer maps to equity, purpose or industry.
+function prefill(quiz: number[] | null, lang: Lang): Record<string, string> {
+  if (!quiz) return {};
+  const k = copy[lang].contactPage;
+  const [amount, credit, situation] = quiz;
+  const v: Record<string, string> = { amount: k.amounts[amount], credit: k.creditOpts[credit] };
+  if (situation === 0) v.equity = k.equityOpts[0];
+  if (situation === 1) v.purpose = k.purposes[1];
+  if (situation === 2) v.purpose = k.purposes[0];
+  if (situation === 3) v.industry = "Cannabis Dispensary";
+  return v;
+}
+
+function RequestForm({ lang, quiz }: { lang: Lang; quiz: number[] | null }) {
   const k = copy[lang].contactPage;
   const [step, setStep] = useState(0);
-  const [v, setV] = useState<Record<string, string>>({});
+  const [v, setV] = useState<Record<string, string>>(() => prefill(quiz, lang));
   const set = (key: string, val: string) => setV((prev) => ({ ...prev, [key]: val }));
 
   const onSubmit = (e: FormEvent) => {
@@ -1719,6 +2191,11 @@ function RequestForm({ lang }: { lang: Lang }) {
       <div className="mt-7 space-y-6">
         {step === 0 && (
           <>
+            {quiz && (
+              <p className="flex items-center gap-2 rounded-lg px-4 py-3 text-[14px] font-semibold" style={{ background: LEAF, color: FOREST }}>
+                <Icon name="check" size={16} /> {k.prefilled}
+              </p>
+            )}
             <div>
               <span className={label}>{k.amountQ}</span>
               {choice("amount", k.amounts, "grid-cols-2")}
@@ -1782,9 +2259,13 @@ function RequestForm({ lang }: { lang: Lang }) {
               <span className={label}>{k.time}</span>
               {choice("time", k.times, "grid-cols-3")}
             </div>
-            <p className="rounded-lg px-4 py-3 text-[13px] leading-relaxed text-slate-600" style={{ background: CREAM }}>
-              {k.consent}
-            </p>
+            <div className="rounded-lg px-4 py-3.5" style={{ background: CREAM }}>
+              <label className="flex cursor-pointer items-start gap-3 text-[14px] leading-relaxed text-slate-700">
+                <input required type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#1d4a3a]" />
+                <span>{k.consent}</span>
+              </label>
+              <p className="mt-2 pl-7 text-[12px] leading-relaxed text-slate-500">{k.consentNote}</p>
+            </div>
           </>
         )}
       </div>
@@ -1796,14 +2277,14 @@ function RequestForm({ lang }: { lang: Lang }) {
           </button>
         )}
         <button type="submit" className="flex-1 rounded-xl py-3.5 text-[17px] font-extrabold" style={step === 2 ? { background: GOLD, color: INK } : { background: FOREST, color: "#fff" }}>
-          {step === 2 ? k.submit : `${k.next} →`}
+          {step === 2 ? k.submit : k.next}
         </button>
       </div>
     </form>
   );
 }
 
-function Contact({ lang }: SectionProps) {
+function Contact({ lang, quiz }: SectionProps & { quiz: number[] | null }) {
   const k = copy[lang].contactPage;
   return (
     <>
@@ -1845,7 +2326,9 @@ function Contact({ lang }: SectionProps) {
             ))}
           </ul>
         </div>
-        <RequestForm lang={lang} />
+        <div className="order-first lg:order-none">
+          <RequestForm lang={lang} quiz={quiz} />
+        </div>
       </section>
       <Faq lang={lang} />
     </>
@@ -1891,7 +2374,7 @@ function Footer({ lang, go }: SectionProps) {
         <div>
           <div className={head}>{f.cols.info}</div>
           <ul className={list}>
-            {(["about", "contact"] as const).map((p) => (
+            {(["about", "blog", "contact"] as const).map((p) => (
               <li key={p}>
                 <button onClick={() => go(p)} className="text-left hover:text-white">
                   {c.nav[p]}
@@ -1925,7 +2408,9 @@ function Footer({ lang, go }: SectionProps) {
               <li key={x}>{x}</li>
             ))}
           </ol>
-          <p className="mt-3">{f.copy}</p>
+          <p className="mt-3">
+            {f.copy} · {f.privacy}
+          </p>
         </div>
       </div>
     </footer>
