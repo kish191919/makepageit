@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { Noto_Serif_KR } from "next/font/google";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import type { PrimeRate } from "@/lib/primeRate";
 import { useMobileNav } from "@/lib/useMobileNav";
 import { MenuIcon } from "@/components/MenuIcon";
 
@@ -233,9 +232,10 @@ const copy = {
     cta: {
       title: "일차적으로 전화 주시면 자세한 내용을 알려 드립니다",
     },
-    // Live US prime rate (Federal Reserve H.15), shown next to the Term loan's "우대금리 + 2.25%".
-    prime: { label: "현재 Prime Rate", source: "미 연준 H.15", asOf: (d: string) => `${d} 기준` },
     homeBlog: { eyebrow: "NEWS", title: "최근 소식", all: "블로그 전체 보기" },
+    close: "닫기",
+    showAll: "모두 보기",
+    otherIndustries: "그 밖의 업종",
     programsPage: {
       eyebrow: "LOAN PROGRAMS",
       title: "융자 프로그램",
@@ -474,7 +474,7 @@ const copy = {
       chips: ["No green card required", "All 50 states", "On-site visits"],
     },
     finder: {
-      title: "Find your loan in 30 seconds",
+      title: "30-second loan finder",
       qs: [
         { q: "How much do you need?", opts: ["Under $50K", "$50K – $500K", "$500K – $2M", "$2M or more"] },
         { q: "Your credit score?", opts: ["680 or higher", "540 – 679", "Below 540", "Not sure"] },
@@ -605,8 +605,10 @@ const copy = {
     cta: {
       title: "Call us first, and we'll explain everything in detail",
     },
-    prime: { label: "Prime Rate today", source: "Federal Reserve H.15", asOf: (d: string) => `as of ${d}` },
     homeBlog: { eyebrow: "NEWS", title: "Latest news", all: "View all posts" },
+    close: "Close",
+    showAll: "Show all",
+    otherIndustries: "Other industries",
     programsPage: {
       eyebrow: "LOAN PROGRAMS",
       title: "Loan Programs",
@@ -877,7 +879,11 @@ export default function VineyardConsulting() {
   };
 
   return (
-    <div className="min-h-screen break-keep bg-white font-sans" style={{ color: INK }}>
+    // Line breaks: headings and short labels are balanced; body text avoids a lone word on its last line.
+    <div
+      className="min-h-screen break-keep bg-white font-sans [&_:is(h1,h2,h3,blockquote,summary,dt,dd,figcaption)]:[text-wrap:balance] [&_:is(p,li)]:[text-wrap:pretty]"
+      style={{ color: INK }}
+    >
       {/* Header */}
       <header
         className={`sticky top-[44px] z-40 border-b border-slate-200 bg-white/95 backdrop-blur transition-transform duration-300 ${
@@ -886,12 +892,12 @@ export default function VineyardConsulting() {
         ref={nav.ref}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
-          <button onClick={() => go("home")} className="flex items-center gap-2.5 text-left">
+          <button onClick={() => go("home")} className="flex min-w-0 items-center gap-2.5 text-left">
             <Logo />
-            <span>
+            <span className="min-w-0">
               <span className="block whitespace-nowrap text-[17px] font-extrabold leading-none tracking-[0.16em] sm:text-[19px]">VINEYARD</span>
               <span
-                className={`mt-1 block whitespace-nowrap font-semibold text-slate-500 ${lang === "ko" ? "text-[11px] tracking-[0.04em] sm:text-[12px]" : "text-[9px] tracking-[0.2em] sm:text-[10px]"}`}
+                className={`mt-1 block whitespace-nowrap font-semibold text-slate-500 ${lang === "ko" ? "text-[11px] tracking-[0.04em] sm:text-[12px]" : "text-[8.5px] tracking-[0.1em] sm:text-[10px] sm:tracking-[0.2em]"}`}
               >
                 {c.brandTag}
               </span>
@@ -909,7 +915,7 @@ export default function VineyardConsulting() {
               </button>
             ))}
           </nav>
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2.5">
             <LangToggle lang={lang} setLang={setLang} />
             <a
               href={PHONE_HREF}
@@ -1064,7 +1070,7 @@ function More({ label, lang, children }: { label?: string; lang: Lang; children:
           </>
         )}
       </summary>
-      <div className="mt-3 text-[15px] leading-relaxed text-slate-600">{children}</div>
+      <div className="mt-3 text-[15px] leading-relaxed text-slate-600 [text-wrap:pretty]">{children}</div>
     </details>
   );
 }
@@ -1076,22 +1082,39 @@ function SectionHead({ eyebrow, title, lead, center, light }: { eyebrow: string;
         {eyebrow}
       </div>
       <h2 className={`mt-3 text-[28px] font-extrabold leading-snug tracking-tight sm:text-[36px] ${light ? "text-white" : ""}`}>{title}</h2>
-      {lead && <p className={`mt-4 text-[16px] leading-relaxed sm:text-[17px] ${light ? "text-white/75" : "text-slate-600"}`}>{lead}</p>}
+      {/* Supporting line: tablet and up only, phones get the headline alone. */}
+      {lead && <p className={`mt-4 text-[16px] leading-relaxed max-sm:hidden sm:text-[17px] ${light ? "text-white/75" : "text-slate-600"}`}>{lead}</p>}
     </div>
   );
 }
 
-function CallButton({ big, full }: { big?: boolean; full?: boolean }) {
+// `desktopOnly`: phones already have the fixed call bar, so repeating the number mid-page only adds length.
+function CallButton({ big, full, desktopOnly }: { big?: boolean; full?: boolean; desktopOnly?: boolean }) {
   return (
     <a
       href={PHONE_HREF}
       className={`inline-flex items-center justify-center gap-2 rounded-xl font-extrabold transition hover:brightness-105 ${
         big ? "px-7 py-4 text-[19px] sm:text-[20px]" : "px-6 py-3.5 text-[17px]"
-      } ${full ? "w-full sm:w-auto" : ""}`}
+      } ${full ? "w-full sm:w-auto" : ""} ${desktopOnly ? "max-sm:hidden" : ""}`}
       style={{ background: GOLD, color: INK }}
     >
       <Icon name="phone" size={big ? 20 : 18} /> {PHONE}
     </a>
+  );
+}
+
+// Lists of cards: on phones one row that swipes sideways (the next card peeks in); from `sm` the grid in `grid`.
+function Rail({ grid, item = "w-[84%]", children }: { grid: string; item?: string; children: ReactNode[] }) {
+  return (
+    <div
+      className={`-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden ${grid}`}
+    >
+      {children.map((child, i) => (
+        <div key={i} className={`${item} shrink-0 snap-start sm:w-auto [&>*]:h-full`}>
+          {child}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -1108,12 +1131,12 @@ function PageHero({ eyebrow, title, lead, photo }: { eyebrow: string; title: str
     <section className="relative overflow-hidden" style={{ background: INK }}>
       <Photo id={photo} className="absolute inset-0 opacity-45" priority />
       <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${INK} 15%, rgba(14,42,34,.55))` }} />
-      <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-24">
+      <div className="relative mx-auto max-w-7xl px-6 py-12 sm:py-24">
         <div className="text-[12px] font-bold tracking-[0.22em]" style={{ color: GOLD }}>
           {eyebrow}
         </div>
         <h1 className="mt-3 text-[34px] font-extrabold tracking-tight text-white sm:text-[48px]">{title}</h1>
-        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/80 sm:text-[19px]">{lead}</p>
+        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/80 ![text-wrap:balance] sm:text-[19px]">{lead}</p>
       </div>
     </section>
   );
@@ -1143,7 +1166,7 @@ function Finder({ lang, go, onQuiz }: SectionProps & QuizProps) {
 
   return (
     <div className="rounded-2xl bg-white p-6 shadow-[0_30px_70px_-25px_rgba(0,0,0,.55)] sm:p-7" style={{ color: INK }}>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-start justify-between gap-3">
         <div className="text-[19px] font-extrabold">{f.title}</div>
         {!done && <div className="shrink-0 text-[13px] font-semibold text-slate-400">{step + 1} / {f.qs.length}</div>}
       </div>
@@ -1223,7 +1246,21 @@ function Finder({ lang, go, onQuiz }: SectionProps & QuizProps) {
 }
 
 function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
-  const h = copy[lang].hero;
+  const c = copy[lang];
+  const h = c.hero;
+  // Below lg the finder opens as a bottom sheet, so it is always seen whole instead of cut by the fold.
+  const [sheet, setSheet] = useState(false);
+  useEffect(() => {
+    if (!sheet) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSheet(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [sheet]);
   return (
     <section className="relative overflow-hidden lg:flex lg:flex-1 lg:items-center" style={{ background: INK }}>
       <div className="absolute inset-0 lg:left-[38%]">
@@ -1244,9 +1281,15 @@ function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
             <br />
             <span style={{ color: GOLD }}>{h.title[1]}</span>
           </h1>
-          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/85 sm:text-[19px] 2xl:text-[21px]">{h.body}</p>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/85 ![text-wrap:balance] sm:text-[19px] 2xl:text-[21px]">{h.body}</p>
           <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
             <CallButton big full />
+            <button
+              onClick={() => setSheet(true)}
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/40 px-6 py-4 text-[17px] font-bold text-white transition hover:bg-white/10 lg:hidden"
+            >
+              <Icon name="gauge" size={19} /> {c.finder.title}
+            </button>
           </div>
           <ul className="mt-5 flex sm:mt-8 flex-wrap gap-x-5 gap-y-2.5 text-[15px] text-white/85">
             {h.chips.map((x) => (
@@ -1259,10 +1302,28 @@ function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
             ))}
           </ul>
         </div>
-        <div id="finder" className="scroll-mt-36">
+        <div id="finder" className="hidden scroll-mt-36 lg:block">
           <Finder lang={lang} go={go} onQuiz={onQuiz} />
         </div>
       </div>
+
+      {sheet && (
+        <div className="fixed inset-0 z-[60] flex items-end lg:hidden" role="dialog" aria-modal="true" aria-label={c.finder.title}>
+          <button aria-label={c.close} className="absolute inset-0 cursor-default bg-black/55" onClick={() => setSheet(false)} />
+          <div className="relative w-full px-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+            <div className="mb-2 flex justify-end">
+              <button
+                onClick={() => setSheet(false)}
+                aria-label={c.close}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[26px] font-light leading-none shadow"
+              >
+                ×
+              </button>
+            </div>
+            <Finder lang={lang} go={go} onQuiz={onQuiz} />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -1291,19 +1352,19 @@ function Pains({ lang, go }: SectionProps) {
     <section className="py-16 sm:py-24" style={{ background: CREAM }}>
       <div className="mx-auto max-w-7xl px-6">
         <SectionHead center eyebrow={s.eyebrow} title={s.title} />
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-2.5 sm:mt-10 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
           {s.items.map((x) => (
             <button
               key={x.t}
               onClick={() => goTo(x.to)}
-              className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-5 text-left transition hover:-translate-y-0.5 hover:shadow-lg"
+              className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left transition hover:-translate-y-0.5 hover:shadow-lg sm:px-5 sm:py-5"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: LEAF, color: FOREST }}>
-                <Icon name={x.icon as IconName} size={24} />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12" style={{ background: LEAF, color: FOREST }}>
+                <Icon name={x.icon as IconName} size={22} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[17px] font-extrabold">{x.t}</span>
-                <span className="mt-0.5 block text-[14px] text-slate-500">{x.d}</span>
+                <span className="mt-0.5 block text-[14px] text-slate-500 max-sm:hidden">{x.d}</span>
               </span>
             </button>
           ))}
@@ -1336,7 +1397,6 @@ function ProgramCard({ k, lang, go }: SectionProps & { k: ProgramKey }) {
             </div>
           ))}
         </dl>
-        {k === "term" && <PrimeNote lang={lang} />}
       </div>
       <button onClick={() => go("programs", `program-${k}`)} className="mt-auto pt-5 text-left text-[15px] font-bold" style={{ color: FOREST }}>
         {c.more}
@@ -1360,7 +1420,7 @@ function CannabisBanner({ lang, go }: SectionProps) {
             CANNABIS DISPENSARY INDUSTRY
           </div>
           <h3 className="mt-3 text-[24px] font-extrabold text-white sm:text-[30px]">{p.name}</h3>
-          <p className="mt-2 text-[16px] leading-relaxed text-white/80">{p.for}</p>
+          <p className="mt-2 text-[16px] leading-relaxed text-white/80 max-sm:hidden">{p.for}</p>
         </div>
         <button onClick={() => go("cannabis")} className="self-start rounded-xl px-6 py-3.5 text-[16px] font-bold" style={{ background: GOLD, color: INK }}>
           {c.programsSec.cannabisCta}
@@ -1376,10 +1436,12 @@ function ProgramsSection({ lang, go }: SectionProps) {
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHead eyebrow={s.eyebrow} title={s.title} />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {HOME_PROGRAMS.map((k) => (
-            <ProgramCard key={k} k={k} lang={lang} go={go} />
-          ))}
+        <div className="mt-8 sm:mt-10">
+          <Rail grid="sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
+            {HOME_PROGRAMS.map((k) => (
+              <ProgramCard key={k} k={k} lang={lang} go={go} />
+            ))}
+          </Rail>
         </div>
         <div className="mt-5">
           <CannabisBanner lang={lang} go={go} />
@@ -1395,18 +1457,18 @@ function Process({ lang }: { lang: Lang }) {
     <section className="py-16 sm:py-24" style={{ background: INK }}>
       <div className="mx-auto max-w-7xl px-6">
         <SectionHead light center eyebrow={s.eyebrow} title={s.title} />
-        <ol className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <ol className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
           {s.steps.map((x, i) => (
             <li key={x.t} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
               <div className="text-[28px] font-extrabold leading-none sm:text-[32px]" style={{ color: GOLD }}>
                 0{i + 1}
               </div>
               <div className="mt-3 text-[17px] font-bold text-white sm:text-[19px]">{x.t}</div>
-              <p className="mt-1 text-[14px] text-white/65 sm:text-[15px]">{x.d}</p>
+              <p className="mt-1 text-[14px] text-white/65 max-sm:hidden sm:text-[15px]">{x.d}</p>
             </li>
           ))}
         </ol>
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex justify-center max-sm:hidden">
           <CallButton big full />
         </div>
       </div>
@@ -1418,7 +1480,7 @@ function AboutTeaser({ lang, go }: SectionProps) {
   const s = copy[lang].aboutT;
   return (
     <section className="py-16 sm:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 sm:gap-14 lg:grid-cols-2">
         <div className="relative pb-6">
           <Photo id={P.profile} className="aspect-[16/10] w-full rounded-2xl sm:aspect-[5/4] lg:aspect-[4/5]" sizes="(min-width:1024px) 50vw, 100vw" />
           <div className="absolute bottom-0 left-5 right-5 rounded-xl bg-white p-5 shadow-xl sm:left-auto sm:right-6 sm:w-72">
@@ -1440,7 +1502,7 @@ function AboutTeaser({ lang, go }: SectionProps) {
               </>
             }
           />
-          <ul className="mt-7 space-y-3">
+          <ul className="mt-7 space-y-3 max-sm:hidden">
             {s.points.map((x) => (
               <li key={x} className="flex items-center gap-3 text-[16px] font-semibold">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full" style={{ background: LEAF, color: FOREST }}>
@@ -1450,8 +1512,8 @@ function AboutTeaser({ lang, go }: SectionProps) {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <CallButton full />
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+            <CallButton full desktopOnly />
             <button onClick={() => go("about")} className="rounded-xl border-2 px-6 py-3.5 text-[16px] font-bold" style={{ borderColor: FOREST, color: FOREST }}>
               {s.more}
             </button>
@@ -1468,17 +1530,24 @@ function Industries({ lang }: { lang: Lang }) {
     <section className="py-16 sm:py-24" style={{ background: CREAM }}>
       <div className="mx-auto max-w-7xl px-6">
         <SectionHead center eyebrow={s.eyebrow} title={s.title} />
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {s.photos.map((x) => (
-            <div key={x.t} className="relative aspect-[4/3] overflow-hidden rounded-xl">
-              <Photo id={x.id} className="absolute inset-0" sizes="(min-width:1024px) 25vw, 50vw" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-              <div className="absolute bottom-3 left-4 right-3 text-[15px] font-bold text-white sm:text-[17px]">{x.t}</div>
-            </div>
-          ))}
+        <div className="mt-8 sm:mt-10">
+          <Rail grid="sm:grid-cols-2 sm:gap-4 lg:grid-cols-4" item="w-[62%]">
+            {s.photos.map((x) => (
+              <div key={x.t} className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                <Photo id={x.id} className="absolute inset-0" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 62vw" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <div className="absolute bottom-3 left-4 right-3 text-[15px] font-bold text-white sm:text-[17px]">{x.t}</div>
+              </div>
+            ))}
+          </Rail>
         </div>
-        {/* Plain text, not pills: these are not links, so they should not look tappable. */}
-        <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] leading-relaxed text-slate-600">{s.list.join(" · ")}</p>
+        {/* Plain text, not pills: these are not links, so they should not look tappable. Folded on phones. */}
+        <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] leading-relaxed text-slate-600 max-sm:hidden">{s.list.join(" · ")}</p>
+        <div className="mt-4 sm:hidden">
+          <More lang={lang} label={copy[lang].otherIndustries}>
+            {s.list.join(" · ")}
+          </More>
+        </div>
       </div>
     </section>
   );
@@ -1490,9 +1559,10 @@ function Reviews({ lang }: { lang: Lang }) {
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHead center eyebrow={s.eyebrow} title={s.title} />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 sm:mt-10">
+          <Rail grid="sm:gap-4 md:grid-cols-3">
           {s.items.map((x) => (
-            <figure key={x.who} className="flex flex-col rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <figure key={x.who} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
               <div className={`${serif} -mb-2 text-[32px] leading-none sm:mb-0 sm:text-[40px]`} style={{ color: GOLD }} aria-hidden>
                 &ldquo;
               </div>
@@ -1500,6 +1570,7 @@ function Reviews({ lang }: { lang: Lang }) {
               <figcaption className="mt-auto pt-3 text-[13px] text-slate-500 sm:pt-4">{x.who}</figcaption>
             </figure>
           ))}
+          </Rail>
         </div>
         <p className="mt-5 text-center text-[13px] text-slate-400">{s.note}</p>
       </div>
@@ -1550,7 +1621,7 @@ function ClosingCta({ lang, go }: SectionProps) {
             {c.apply}
           </button>
         </div>
-        <a href={`mailto:${EMAIL}`} className="mt-5 inline-block text-[14px] text-white/60 hover:text-white">
+        <a href={`mailto:${EMAIL}`} className="mt-5 inline-block text-[14px] text-white/60 hover:text-white max-sm:hidden">
           {EMAIL}
         </a>
       </div>
@@ -1600,6 +1671,8 @@ function Programs({ lang, go }: SectionProps) {
   const c = copy[lang];
   const pp = c.programsPage;
   const cmp = pp.compare;
+  // Phones show the first three comparison rows; the rest open on request.
+  const [allRows, setAllRows] = useState(false);
   return (
     <>
       <PageHero eyebrow={pp.eyebrow} title={pp.title} lead={pp.lead} photo={P.signing} />
@@ -1626,15 +1699,16 @@ function Programs({ lang, go }: SectionProps) {
       {HOME_PROGRAMS.map((k, i) => {
         const p = c.programs[k];
         return (
-          <section key={k} id={`program-${k}`} className="scroll-mt-32 border-b border-slate-200 py-14 sm:py-20" style={i % 2 ? { background: CREAM } : undefined}>
-            <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <section key={k} id={`program-${k}`} className="scroll-mt-32 border-b border-slate-200 py-10 sm:py-20" style={i % 2 ? { background: CREAM } : undefined}>
+            <div className="mx-auto grid max-w-7xl items-start gap-5 px-6 sm:gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
               <div>
                 <Tag>{p.tag}</Tag>
                 <h2 className="mt-4 text-[28px] font-extrabold tracking-tight sm:text-[36px]">{p.name}</h2>
-                <p className="mt-3 text-[17px] text-slate-600">{p.for}</p>
+                <p className="mt-3 text-[17px] text-slate-600 max-sm:hidden">{p.for}</p>
                 {p.detail.length > 0 && (
-                  <div className="mt-4">
+                  <div className="mt-2 sm:mt-4">
                     <More lang={lang}>
+                      <p className="mb-2 sm:hidden">{p.for}</p>
                       <ul className="space-y-2">
                         {p.detail.map((x) => (
                           <li key={x} className="flex gap-2.5">
@@ -1648,14 +1722,14 @@ function Programs({ lang, go }: SectionProps) {
                     </More>
                   </div>
                 )}
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-7 flex flex-col gap-3 max-sm:hidden sm:flex-row">
                   <CallButton full />
                   <button onClick={() => go("contact")} className="rounded-xl px-6 py-3.5 text-[16px] font-bold text-white" style={{ background: FOREST }}>
                     {c.apply}
                   </button>
                 </div>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_20px_50px_-30px_rgba(14,42,34,.35)] sm:p-8">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_20px_50px_-30px_rgba(14,42,34,.35)] sm:p-8">
                 <div className="flex items-center justify-between text-[12px] font-bold tracking-[0.16em]" style={{ color: GOLD_DK }}>
                   <span>{c.programsSec.termsLabel}</span>
                   <span>O.A.C</span>
@@ -1668,7 +1742,6 @@ function Programs({ lang, go }: SectionProps) {
                     </div>
                   ))}
                 </dl>
-                {k === "term" && <PrimeNote lang={lang} large />}
               </div>
             </div>
           </section>
@@ -1691,8 +1764,11 @@ function Programs({ lang, go }: SectionProps) {
                 {cmp.cols[2]}
               </div>
             </div>
-            {cmp.rows.map(([sit, bank, us]) => (
-              <div key={sit} className="grid border-t border-slate-200 first:border-t-0 sm:grid-cols-[1.1fr_1fr_1.15fr] sm:first:border-t">
+            {cmp.rows.map(([sit, bank, us], i) => (
+              <div
+                key={sit}
+                className={`grid border-t border-slate-200 first:border-t-0 sm:grid-cols-[1.1fr_1fr_1.15fr] sm:first:border-t ${i >= 3 && !allRows ? "max-sm:hidden" : ""}`}
+              >
                 <div className="px-5 pt-4 text-[16px] font-bold sm:px-6 sm:py-4">{sit}</div>
                 <div className="px-5 py-1.5 text-[14px] text-slate-500 sm:bg-slate-50 sm:px-6 sm:py-4 sm:text-[15px]">
                   <span className="font-semibold sm:hidden">{cmp.cols[1]} · </span>
@@ -1706,6 +1782,11 @@ function Programs({ lang, go }: SectionProps) {
                 </div>
               </div>
             ))}
+            {!allRows && (
+              <button onClick={() => setAllRows(true)} className="w-full border-t border-slate-200 py-3.5 text-[15px] font-bold sm:hidden" style={{ color: FOREST }}>
+                {c.showAll} (+{cmp.rows.length - 3})
+              </button>
+            )}
           </div>
           <div className="mt-8">
             <Notices lang={lang} />
@@ -1727,7 +1808,7 @@ function Cannabis({ lang, go }: SectionProps) {
       <PageHero eyebrow={s.eyebrow} title={s.title} lead={s.lead} photo={P.cannabis} />
 
       <section className="py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-[1.2fr_1fr]">
+        <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 sm:gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <SectionHead eyebrow={s.whyEyebrow} title={s.whyTitle} lead={s.whyBody} />
             <div className="mt-5 space-y-1">
@@ -1748,7 +1829,7 @@ function Cannabis({ lang, go }: SectionProps) {
                 <p className="mt-3 text-[13px] text-slate-500">{s.checkNote}</p>
               </More>
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 max-sm:hidden sm:flex-row">
               <CallButton full />
               <button onClick={() => go("contact")} className="rounded-xl px-6 py-3.5 text-[16px] font-bold text-white" style={{ background: FOREST }}>
                 {c.apply}
@@ -1775,15 +1856,20 @@ function Cannabis({ lang, go }: SectionProps) {
       <section className="py-16 sm:py-24" style={{ background: CREAM }}>
         <div className="mx-auto max-w-7xl px-6">
           <SectionHead center eyebrow="USE OF FUNDS" title={s.usesTitle} />
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
-            {s.uses.map((x) => (
-              <div key={x.t} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 lg:flex-col lg:gap-0 lg:px-4 lg:py-7 lg:text-center">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: LEAF, color: FOREST }}>
-                  <Icon name={x.icon as IconName} size={24} />
-                </span>
-                <span className="text-[16px] font-bold lg:mt-4">{x.t}</span>
-              </div>
-            ))}
+          <div className="mt-8 sm:mt-10">
+            <Rail grid="sm:grid-cols-2 sm:gap-4 lg:grid-cols-5" item="w-[42%]">
+              {s.uses.map((x) => (
+                <div
+                  key={x.t}
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-6 text-center sm:flex-row sm:gap-4 sm:px-5 sm:py-4 sm:text-left lg:flex-col lg:gap-4 lg:px-4 lg:py-7 lg:text-center"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: LEAF, color: FOREST }}>
+                    <Icon name={x.icon as IconName} size={24} />
+                  </span>
+                  <span className="text-[15px] font-bold [text-wrap:balance] sm:text-[16px]">{x.t.replace(" · ", "\u00a0· ")}</span>
+                </div>
+              ))}
+            </Rail>
           </div>
         </div>
       </section>
@@ -1800,7 +1886,7 @@ function About({ lang, go }: SectionProps) {
     <>
       <PageHero eyebrow={s.eyebrow} title={s.title} lead={s.lead} photo={P.meeting} />
 
-      <section className="mx-auto grid max-w-7xl gap-14 px-6 py-16 sm:py-24 lg:grid-cols-[.85fr_1.15fr]">
+      <section className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:gap-14 sm:py-24 lg:grid-cols-[.85fr_1.15fr]">
         <div className="relative pb-6">
           <Photo id={P.profile} className="aspect-[4/3] w-full rounded-2xl sm:aspect-[4/5]" sizes="(min-width:1024px) 40vw, 100vw" />
           <div className="absolute bottom-0 left-5 right-5 rounded-xl bg-white p-5 shadow-xl">
@@ -1835,14 +1921,14 @@ function About({ lang, go }: SectionProps) {
       <section className="py-16 sm:py-24" style={{ background: CREAM }}>
         <div className="mx-auto max-w-7xl px-6">
           <SectionHead center eyebrow={s.valuesEyebrow} title={s.valuesTitle} />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
             {s.values.map((x) => (
-              <div key={x.t} className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+              <div key={x.t} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: LEAF, color: FOREST }}>
                   <Icon name={x.icon as IconName} size={24} />
                 </span>
-                <div className="mt-5 text-[19px] font-extrabold">{x.t}</div>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{x.d}</p>
+                <div className="mt-4 text-[17px] font-extrabold sm:mt-5 sm:text-[19px]">{x.t}</div>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-600 max-sm:hidden">{x.d}</p>
               </div>
             ))}
           </div>
@@ -1881,47 +1967,7 @@ function About({ lang, go }: SectionProps) {
   );
 }
 
-/* ---------- live data ---------- */
-
-// One request per page view, shared by every PrimeNote; null (hidden) until it loads or if it fails.
-let primeRequest: Promise<PrimeRate | null> | null = null;
-function usePrimeRate() {
-  const [prime, setPrime] = useState<PrimeRate | null>(null);
-  useEffect(() => {
-    primeRequest ??= fetch("/api/prime-rate")
-      .then((r) => (r.ok ? (r.json() as Promise<PrimeRate | null>) : null))
-      .catch(() => null);
-    let alive = true;
-    primeRequest.then((x) => alive && setPrime(x));
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return prime;
-}
-
-// "현재 Prime Rate 7.25%" under the Term loan's terms. A still green dot marks it as live, nothing moves.
-function PrimeNote({ lang, large }: { lang: Lang; large?: boolean }) {
-  const prime = usePrimeRate();
-  if (!prime) return null;
-  const s = copy[lang].prime;
-  return (
-    <div className={`border-t ${large ? "mt-1 pt-4" : "mt-3 pt-3"}`} style={{ borderColor: large ? "#e2e8f0" : "rgba(14,42,34,.12)" }}>
-      <div className={`flex items-baseline justify-between gap-3 ${large ? "text-[16px]" : "text-[14px]"}`}>
-        <span className="flex items-center gap-2 whitespace-nowrap text-slate-500">
-          <span className="h-2 w-2 shrink-0 self-center rounded-full bg-emerald-500" aria-hidden />
-          {s.label}
-        </span>
-        <span className={`font-extrabold ${large ? "text-[18px]" : "text-[15px]"}`} style={{ color: FOREST }}>
-          {prime.rate.toFixed(2)}%
-        </span>
-      </div>
-      <div className="mt-1 pl-4 text-[11px] text-slate-400">
-        {s.source} · {s.asOf(postDate(prime.asOf, lang))}
-      </div>
-    </div>
-  );
-}
+/* ---------- home: recent posts ---------- */
 
 // Home: the three newest blog posts. Phones show two so the section stays short.
 function RecentPosts({ lang, go, openPost }: SectionProps & { openPost: (id: string) => void }) {
@@ -1941,12 +1987,12 @@ function RecentPosts({ lang, go, openPost }: SectionProps & { openPost: (id: str
             {s.all}
           </button>
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((p, i) => (
-            <div key={p.id} className={i === 2 ? "hidden lg:block" : undefined}>
-              <PostCard p={p} lang={lang} onOpen={openPost} />
-            </div>
-          ))}
+        <div className="mt-8 sm:mt-10">
+          <Rail grid="sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            {posts.map((p) => (
+              <PostCard key={p.id} p={p} lang={lang} onOpen={openPost} />
+            ))}
+          </Rail>
         </div>
       </div>
     </section>
@@ -1990,8 +2036,8 @@ function PostCard({ p, lang, onOpen, featured }: { p: Post; lang: Lang; onOpen: 
       />
       <span className={`flex flex-col ${featured ? "p-7 sm:p-10 lg:justify-center" : "p-6"}`}>
         <PostMeta p={p} lang={lang} />
-        <span className={`mt-4 block font-extrabold leading-snug ${featured ? "text-[24px] sm:text-[30px]" : "text-[19px]"}`}>{p.t}</span>
-        <span className={`mt-3 block leading-relaxed text-slate-600 ${featured ? "text-[16px] sm:text-[17px]" : "text-[15px]"}`}>{p.ex}</span>
+        <span className={`mt-4 block font-extrabold leading-snug [text-wrap:balance] ${featured ? "text-[22px] sm:text-[30px]" : "text-[18px] sm:text-[19px]"}`}>{p.t}</span>
+        <span className={`mt-3 block leading-relaxed text-slate-600 max-sm:hidden ${featured ? "text-[16px] sm:text-[17px]" : "text-[15px]"}`}>{p.ex}</span>
         <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-bold" style={{ color: FOREST }}>
           {s.read}
         </span>
@@ -2016,19 +2062,19 @@ function Blog({ lang, go, post, openPost }: SectionProps & { post: string | null
       <section className="py-14 sm:py-20" style={{ background: CREAM }}>
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
+            <div className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
               {cats.map((k) => (
                 <button
                   key={k}
                   onClick={() => setCat(k)}
-                  className={`rounded-full border px-4 py-2 text-[14px] font-semibold transition ${cat === k ? "text-white" : "bg-white hover:border-[#1d4a3a]"}`}
+                  className={`shrink-0 rounded-full border px-4 py-2 text-[14px] font-semibold transition ${cat === k ? "text-white" : "bg-white hover:border-[#1d4a3a]"}`}
                   style={cat === k ? { background: FOREST, borderColor: FOREST } : { borderColor: "#cbd5e1" }}
                 >
                   {k === "all" ? s.all : s.cats[k]}
                 </button>
               ))}
             </div>
-            <span className="text-[13px] font-semibold text-slate-400">({s.sample})</span>
+            <span className="text-[13px] font-semibold text-slate-400 max-sm:hidden">({s.sample})</span>
           </div>
 
           {first && (
@@ -2091,10 +2137,12 @@ function BlogPost({ p, lang, go, openPost }: SectionProps & { p: Post; openPost:
       <section className="py-14 sm:py-20" style={{ background: CREAM }}>
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="text-[24px] font-extrabold sm:text-[28px]">{s.more}</h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {others.map((x) => (
-              <PostCard key={x.id} p={x} lang={lang} onOpen={openPost} />
-            ))}
+          <div className="mt-8">
+            <Rail grid="sm:grid-cols-2 sm:gap-5">
+              {others.map((x) => (
+                <PostCard key={x.id} p={x} lang={lang} onOpen={openPost} />
+              ))}
+            </Rail>
           </div>
         </div>
       </section>
@@ -2306,7 +2354,7 @@ function Contact({ lang, quiz }: SectionProps & { quiz: number[] | null }) {
             </a>
             <div className="mt-3 text-center text-[14px] text-white/60">Paul Lee</div>
           </div>
-          <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200">
+          <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200 max-sm:hidden">
             {k.info.map((x) => (
               <li key={x.t} className="flex items-center gap-4 px-6 py-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: LEAF, color: FOREST }}>
@@ -2354,7 +2402,32 @@ function Footer({ lang, go }: SectionProps) {
           </div>
           <p className="mt-6 hidden text-sm leading-relaxed sm:block">{f.about}</p>
         </div>
-        <div>
+        {/* Phones: the two link lists fold away; contact stays open below. */}
+        <div className="col-span-2 divide-y divide-white/10 border-y border-white/10 sm:hidden">
+          {[
+            { t: f.cols.programs, links: [...HOME_PROGRAMS.map((k) => ({ l: c.programs[k].name, on: () => go("programs", `program-${k}`) })), { l: c.nav.cannabis, on: () => go("cannabis") }] },
+            { t: f.cols.info, links: (["about", "blog", "contact"] as const).map((p) => ({ l: c.nav[p], on: () => go(p) })) },
+          ].map((g) => (
+            <details key={g.t} className="group/f">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[15px] font-bold text-white [&::-webkit-details-marker]:hidden">
+                {g.t}
+                <span className="text-xl font-light leading-none transition group-open/f:rotate-45" aria-hidden>
+                  +
+                </span>
+              </summary>
+              <ul className="space-y-1 pb-3 text-[14px]">
+                {g.links.map((x) => (
+                  <li key={x.l}>
+                    <button onClick={x.on} className="w-full py-1.5 text-left hover:text-white">
+                      {x.l}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+        <div className="max-sm:hidden">
           <div className={head}>{f.cols.programs}</div>
           <ul className={list}>
             {HOME_PROGRAMS.map((k) => (
@@ -2371,7 +2444,7 @@ function Footer({ lang, go }: SectionProps) {
             </li>
           </ul>
         </div>
-        <div>
+        <div className="max-sm:hidden">
           <div className={head}>{f.cols.info}</div>
           <ul className={list}>
             {(["about", "blog", "contact"] as const).map((p) => (
@@ -2383,7 +2456,7 @@ function Footer({ lang, go }: SectionProps) {
             ))}
           </ul>
         </div>
-        <div className="col-span-2 border-t border-white/10 pt-6 md:col-span-1 md:border-0 md:pt-0">
+        <div className="col-span-2 sm:border-t sm:border-white/10 sm:pt-6 md:col-span-1 md:border-0 md:pt-0">
           <div className={head}>{f.cols.contact}</div>
           <ul className={list}>
             <li>
