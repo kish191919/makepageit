@@ -182,7 +182,7 @@ export default function VineyardConsultingProposal({ token, greet }: { token: st
             </ul>
           </div>
           <p className="mt-3 text-[15px] leading-relaxed text-slate-600">블로그 기능과 데이터베이스 사용 비용까지 모두 포함한 금액이며, 따로 드는 비용은 없습니다.</p>
-          <p className="mt-1 text-sm text-slate-500">12개월 약정 · 2026년 12월 31일까지 신청하시면 같은 요금이 계속 유지됩니다.</p>
+          <p className="mt-1 text-sm text-slate-500">12개월 약정 · 2027년 1월 31일까지 신청하시면 같은 요금이 계속 유지됩니다.</p>
         </section>
 
         <section>
