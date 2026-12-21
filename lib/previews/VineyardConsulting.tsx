@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Noto_Serif_KR } from "next/font/google";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useMobileNav } from "@/lib/useMobileNav";
 import { MenuIcon } from "@/components/MenuIcon";
 
@@ -234,6 +234,8 @@ const copy = {
     },
     homeBlog: { eyebrow: "NEWS", title: "최근 소식", all: "블로그 전체 보기" },
     close: "닫기",
+    pauseVideo: "영상 멈춤",
+    playVideo: "영상 재생",
     showAll: "모두 보기",
     otherIndustries: "그 밖의 업종",
     programsPage: {
@@ -607,6 +609,8 @@ const copy = {
     },
     homeBlog: { eyebrow: "NEWS", title: "Latest news", all: "View all posts" },
     close: "Close",
+    pauseVideo: "Pause video",
+    playVideo: "Play video",
     showAll: "Show all",
     otherIndustries: "Other industries",
     programsPage: {
@@ -1035,6 +1039,65 @@ function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void 
   );
 }
 
+// Hero background video, desktop only. Phones never load it: the hero there is covered by an 87% overlay
+// anyway, and "reduce motion" keeps the photo. Pexels License clip 8293500 (free commercial use).
+function useHeroVideo(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setOn(wide.matches && !calm.matches);
+    update();
+    wide.addEventListener("change", update);
+    calm.addEventListener("change", update);
+    return () => {
+      wide.removeEventListener("change", update);
+      calm.removeEventListener("change", update);
+    };
+  }, []);
+  return on;
+}
+
+function HeroVideo({ lang }: { lang: Lang }) {
+  const c = copy[lang];
+  const ref = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) void v.play();
+    else v.pause();
+  };
+  return (
+    <>
+      <video
+        ref={ref}
+        className="absolute inset-0 h-full w-full object-cover"
+        src="/videos/vineyard/loan.mp4"
+        poster="/videos/vineyard/loan.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden
+        onPlay={() => setPaused(false)}
+        onPause={() => setPaused(true)}
+      />
+      <button
+        onClick={toggle}
+        aria-label={paused ? c.playVideo : c.pauseVideo}
+        className="absolute bottom-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white/90 backdrop-blur transition hover:bg-black/55"
+      >
+        {paused ? (
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M3 1.5v11l9.5-5.5z" fill="currentColor" /></svg>
+        ) : (
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor" /></svg>
+        )}
+      </button>
+    </>
+  );
+}
+
 function Photo({ id, alt = "", className = "", sizes = "100vw", priority }: { id: string; alt?: string; className?: string; sizes?: string; priority?: boolean }) {
   return (
     <div className={`${className.includes("absolute") ? "" : "relative "}overflow-hidden ${className}`}>
@@ -1250,6 +1313,7 @@ function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
   const h = c.hero;
   // Below lg the finder opens as a bottom sheet, so it is always seen whole instead of cut by the fold.
   const [sheet, setSheet] = useState(false);
+  const video = useHeroVideo();
   useEffect(() => {
     if (!sheet) return;
     const prev = document.body.style.overflow;
@@ -1265,6 +1329,7 @@ function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
     <section className="relative overflow-hidden lg:flex lg:flex-1 lg:items-center" style={{ background: INK }}>
       <div className="absolute inset-0 lg:left-[38%]">
         <Photo id={P.owner} className="absolute inset-0" priority sizes="(min-width:1024px) 62vw, 100vw" />
+        {video && <HeroVideo lang={lang} />}
       </div>
       <div className="absolute inset-0 lg:hidden" style={{ background: "rgba(14,42,34,.87)" }} />
       <div
