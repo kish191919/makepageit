@@ -1311,7 +1311,8 @@ function Finder({ lang, go, onQuiz }: SectionProps & QuizProps) {
 function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
   const c = copy[lang];
   const h = c.hero;
-  // Below lg the finder opens as a bottom sheet, so it is always seen whole instead of cut by the fold.
+  // The finder opens from a button: a bottom sheet on phones, a centred dialog on desktop, so the hero video
+  // on the right is not covered and the finder is always seen whole.
   const [sheet, setSheet] = useState(false);
   const video = useHeroVideo();
   useEffect(() => {
@@ -1334,10 +1335,10 @@ function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
       <div className="absolute inset-0 lg:hidden" style={{ background: "rgba(14,42,34,.87)" }} />
       <div
         className="absolute inset-0 hidden lg:block"
-        style={{ background: `linear-gradient(90deg, ${INK} 0%, ${INK} 38%, rgba(14,42,34,.78) 55%, rgba(14,42,34,.35) 100%)` }}
+        style={{ background: `linear-gradient(90deg, ${INK} 0%, ${INK} 38%, rgba(14,42,34,.72) 55%, rgba(14,42,34,.25) 100%)` }}
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 pb-10 pt-8 sm:gap-10 sm:py-20 lg:w-full lg:grid-cols-[1.12fr_.88fr] lg:gap-14 lg:py-10">
-        <div>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 pb-10 pt-8 sm:gap-10 sm:py-20 lg:w-full lg:py-10">
+        <div className="lg:max-w-[640px] 2xl:max-w-[720px]">
           <div className="text-[12px] font-bold tracking-[0.22em] sm:text-[13px]" style={{ color: GOLD }}>
             {h.eyebrow}
           </div>
@@ -1351,7 +1352,7 @@ function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
             <CallButton big full />
             <button
               onClick={() => setSheet(true)}
-              className="flex items-center justify-center gap-2 rounded-xl border border-white/40 px-6 py-4 text-[17px] font-bold text-white transition hover:bg-white/10 lg:hidden"
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/40 px-6 py-4 text-[17px] font-bold text-white transition hover:bg-white/10"
             >
               <Icon name="gauge" size={19} /> {c.finder.title}
             </button>
@@ -1367,15 +1368,12 @@ function Hero({ lang, go, onQuiz }: SectionProps & QuizProps) {
             ))}
           </ul>
         </div>
-        <div id="finder" className="hidden scroll-mt-36 lg:block">
-          <Finder lang={lang} go={go} onQuiz={onQuiz} />
-        </div>
       </div>
 
       {sheet && (
-        <div className="fixed inset-0 z-[60] flex items-end lg:hidden" role="dialog" aria-modal="true" aria-label={c.finder.title}>
+        <div className="fixed inset-0 z-[60] flex items-end lg:items-center lg:justify-center lg:p-6" role="dialog" aria-modal="true" aria-label={c.finder.title}>
           <button aria-label={c.close} className="absolute inset-0 cursor-default bg-black/55" onClick={() => setSheet(false)} />
-          <div className="relative w-full px-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+          <div className="relative w-full px-3 pb-[calc(12px+env(safe-area-inset-bottom))] lg:max-w-[520px] lg:p-0">
             <div className="mb-2 flex justify-end">
               <button
                 onClick={() => setSheet(false)}
