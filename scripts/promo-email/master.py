@@ -14,6 +14,8 @@ OUTDIR = f"{ROOT}/scripts/output"
 ap = argparse.ArgumentParser()
 ap.add_argument("--zoho", default=f"{OUTDIR}/zoho-export.json")
 ap.add_argument("--out", default=f"{OUTDIR}/promo-master-{datetime.date.today().isoformat()}.xlsx")
+# The feeder's plan (follow-up mail and later): which mail it sent, still holds, or missed.
+ap.add_argument("--plan", default=os.path.expanduser("~/.makepageit-promo/plan.json"))
 A = ap.parse_args()
 
 def load(p, default=None):
@@ -106,6 +108,16 @@ followup = set()
 for f in glob.glob(f"{OUTDIR}/promo-followup-*/targets.json"):
     followup |= {low(t["email"]) for t in load(f)["targets"]}
 
+# Feeder plan: per address, what happened to the mail it holds (follow-ups from 12/11 on).
+PLAN = load(A.plan)
+FEED = {"sent": "발송됨", "scheduled": "예약됨 (Zoho 보낼편지함)", "pending": "발송 대기", "missed": "놓침 (컴퓨터 꺼짐, 미발송)",
+        "skipped": "건너뜀", "failed": "예약 실패", "drafted": "임시보관함으로 빠짐", "vanished": "보낼편지함에서 사라짐"}
+feed = {}
+if PLAN:
+    for e in PLAN["entries"]:
+        when = (e.get("sentAt") or "")[:10] if e["status"] == "sent" else (e.get("scheduledFor") or e.get("slot") or "")
+        feed[low(e["to"])] = f"{FEED.get(e['status'], e['status'])} {when}".strip() + (f" · {e['note']}" if e["status"] == "skipped" and e.get("note") else "")
+
 # ---- Zoho ----
 Z = load(A.zoho)
 zinfo = defaultdict(lambda: {"sent": [], "bounce": [], "reply": [], "draft": [], "outbox": []})
@@ -165,7 +177,7 @@ def decide(r):
 COLS = [("최종 상태", 26), ("이메일", 30), ("업체명", 22), ("받는 분", 26), ("업종", 12), ("유형", 13), ("지역", 10), ("도시", 14),
         ("전화", 15), ("캠페인", 22), ("로컬 기록", 48), ("예정 시각(현지)", 18), ("시간대", 18), ("메일 제목", 50),
         ("Zoho 발송 횟수", 10), ("Zoho 처음 발송(UTC)", 20), ("Zoho 마지막 발송(UTC)", 20), ("반송 사유", 48), ("회신 (요약)", 48),
-        ("홈페이지", 28), ("근거", 48), ("이전 이력", 28), ("업체 ID", 9), ("후속 메일 대상", 12)]
+        ("홈페이지", 28), ("근거", 48), ("이전 이력", 28), ("업체 ID", 9), ("후속 메일 대상", 12), ("후속 메일 (12월~)", 30)]
 ORDER = {"0차": 0, "1차": 1, "2차 남": 2, "3차 (": 3, "3차 신": 4, "4차": 5, "5차": 6, "2차 취": 7}
 def ckey(r): return (next((v for k, v in ORDER.items() if r.get("campaign", "").startswith(k)), 9), r.get("planned", ""), r["email"])
 
@@ -180,7 +192,96 @@ for r in sorted(rows.values(), key=ckey):
                    " / ".join(f"{(m['receivedAt'] or '')[:10]} {m['reason']}" for m in z["bounce"])[:500] if z else "",
                    " / ".join(f"{(m['receivedAt'] or '')[:10]} {m['subject']}: {m['summary']}" for m in z["reply"])[:500] if z else "",
                    r.get("site", ""), r.get("evidence", ""), ", ".join(r["history"]), r.get("id", ""),
-                   "예" if r["email"] in followup else ""])
+                   "예" if r["email"] in followup else "", feed.get(r["email"], "")])
+
+# ---- every business ever collected, one row per business ----
+# Sources: the 11/9 directory CSVs, the 8/30 Google Maps leads, the Korea Daily
+# pages (12/11~), plus any mailed address none of them holds (e.g. the Sept batch).
+# Same email = same business; without email, same phone (last 10 digits) = same business.
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+KD = {"NY": "뉴욕/뉴저지", "DC": "워싱턴DC", "AT": "애틀랜타", "SF": "북가주", "CH": "시카고", "SE": "시애틀", "DA": "텍사스",
+      "HI": "하와이", "DE": "덴버", "VE": "라스베이거스", "SD": "샌디에이고"}
+biz, by_email, by_phone, by_name = [], {}, {}, {}
+digits = lambda s: re.sub(r"\D", "", s or "")[-10:]
+def add_biz(src, name="", ename="", cat="", region="", addr="", phone="", email_raw="", site="", extra=""):
+    raw = (email_raw or "").strip()
+    m = EMAIL_RE.search(raw.replace(" @ ", "@").replace(",com", ".com"))
+    email = low(m.group(0)) if m else ""
+    bad = raw if raw and (not m or m.group(0) != raw) else ""
+    ph = digits(phone); nk = (re.sub(r"\W", "", (name or ename).lower()), re.sub(r"\W", "", addr.lower())[:20])
+    i = by_email.get(email) if email else None
+    if i is None and ph and len(ph) == 10:
+        j = by_phone.get(ph)
+        if j is not None and not (email and biz[j]["email"] and biz[j]["email"] != email): i = j
+    if i is None and not email and not ph and nk[0]: i = by_name.get(nk)
+    if i is None:
+        i = len(biz); biz.append({"email": "", "bad": "", "src": [], "name": "", "ename": "", "cat": "", "region": "", "addr": "",
+                                  "phone": "", "site": "", "extra": ""})
+    b = biz[i]
+    for k, v in [("email", email), ("bad", bad), ("name", name), ("ename", ename), ("cat", cat), ("region", region),
+                 ("addr", addr), ("phone", phone), ("site", site), ("extra", extra)]:
+        if v and not b[k]: b[k] = v.strip()
+    if src not in b["src"]: b["src"].append(src)
+    if email: by_email.setdefault(email, i)
+    if ph and len(ph) == 10: by_phone.setdefault(ph, i)
+    if nk[0] and not email and not ph: by_name.setdefault(nk, i)
+
+def rd(p): return list(csv.DictReader(open(p, encoding="utf-8-sig"))) if os.path.exists(p) else []
+for x in rd(f"{OUTDIR}/korean-biz-us-with-email-2026-11-09.csv"):
+    add_biz(f"{x['업소록 출처']} (11/9 수집)", x["업체명"], x["영문명"], x["업종"], f"{x['주']} {x['도시']}".strip(), x["주소"],
+            x["전화번호"], x["이메일"], x["홈페이지 주소"], x.get("비고", ""))
+for x in rd(f"{OUTDIR}/korean-biz-atlanta-ny-nj-2026-11-09.csv"):
+    add_biz(f"{x['업소록 출처']} (11/9 수집)", x["업체명"], x["영문명"], x["업종"], x["지역"], x["주소"], x["전화번호"], x["이메일"],
+            x["홈페이지 주소"])
+KD_PAGES = f"{OUTDIR}/koreadaily/pages.jsonl"
+kd_regions = Counter()
+if os.path.exists(KD_PAGES):
+    for l in open(KD_PAGES):
+        d = json.loads(l)
+        if d.get("status") != 200: continue
+        kd_regions[d["br"]] += 1
+        add_biz(f"미주중앙일보 {KD.get(d['br'], d['br'])} 업소록 (12/11~ 수집)", d.get("kname", ""), d.get("ename", ""), d.get("cat", ""),
+                KD.get(d["br"], d["br"]), d.get("addr", ""), d.get("phone", ""), d.get("email", ""), d.get("homepage", ""))
+for x in rd(f"{OUTDIR}/leads-2026-08-30.csv"):
+    add_biz("구글 지도 (8/30 수집, 이메일 없음)", x["name"], "", x["category"], "", x["address"], x["phone"], "", "",
+            f"평점 {x['rating']} ({x['reviewCount']}건)" if x.get("rating") else "")
+for r in rows.values():  # mailed / candidate addresses no directory file holds
+    if r["email"] not in by_email:
+        add_biz("캠페인 기록 (업소록 파일에 없음)", r.get("name", ""), "", INDUSTRY.get(r.get("industry"), r.get("industry", "")),
+                r.get("region", ""), "", r.get("phone", ""), r["email"], r.get("site", ""))
+
+# Korea Daily address check (verify-emails.py): newest file wins.
+verdict = {}
+for f in sorted(glob.glob(f"{OUTDIR}/koreadaily/verified-*.csv")):
+    for x in rd(f):
+        v = {"ok": "검사 통과", "risky": "위험 (반송 가능성 높음)", "invalid": "주소 오류", "skip": "제외"}.get(x["verdict"], x["verdict"])
+        for a in {low(x["email"]), low(x.get("raw", "")), low(x.get("fixed", ""))} - {""}:
+            verdict[a] = f"{v}{' — ' + x['reason'] if x.get('reason') else ''}"
+mrow = {m[1]: m for m in master}
+def biz_status(b):
+    e = b["email"]
+    if not e: return "주소 형식 오류" if b["bad"] else "이메일 없음"
+    if e in mrow:
+        s = mrow[e][0]
+        return "후보 (아직 안 보냄)" if s.startswith("후보") else s
+    if e in suppress: return "수신거부"
+    if Z and zinfo[e]["bounce"]: return "반송 (도달 못 함)"
+    if Z and zinfo[e]["sent"]: return "발송됨"
+    if verdict.get(e, "").startswith("주소 오류"): return "주소 오류 (검사)"
+    return "아직 안 보냄"
+BCOLS = [("메일 상태", 24), ("업체명", 26), ("영문명", 24), ("업종", 16), ("지역", 14), ("주소", 36), ("전화", 15), ("이메일", 30),
+         ("이메일 원문 (형식 오류)", 26), ("홈페이지", 28), ("주소 검사 (중앙일보분)", 30), ("캠페인", 22), ("Zoho 발송 횟수", 10),
+         ("마지막 발송(UTC)", 18), ("반송 사유", 40), ("회신", 40), ("후속 메일 (12월~)", 28), ("출처", 40), ("비고", 24)]
+allbiz = []
+for b in biz:
+    e = b["email"]; m = mrow.get(e)
+    zs = sorted(x["sentAt"] or "" for x in zinfo[e]["sent"]) if Z and e else []
+    allbiz.append([biz_status(b), b["name"], b["ename"], b["cat"], b["region"], b["addr"], b["phone"], e, b["bad"], b["site"],
+                   verdict.get(e, ""), m[9] if m else "", len(zs) if zs else "", zs[-1][:16].replace("T", " ") if zs else "",
+                   m[17] if m else "", m[18] if m else "", feed.get(e, ""), " · ".join(b["src"]), b["extra"]])
+BORDER = ["발송됨 · 회신 있음", "발송됨", "보낼편지함 대기 중", "반송 (도달 못 함)", "수신거부", "후보 (아직 안 보냄)", "아직 안 보냄",
+          "주소 오류 (검사)", "주소 형식 오류", "이메일 없음"]
+allbiz.sort(key=lambda r: (BORDER.index(r[0]) if r[0] in BORDER else len(BORDER), r[4], r[1]))
 
 # ---- workbook ----
 F = "Arial"
@@ -196,7 +297,7 @@ def sheet(ws, cols, data, color_col=None):
         for c in rr: c.font = Font(name=F, size=10); c.alignment = Alignment(vertical="top")
         if color_col is not None:
             s = str(rr[color_col].value or "")
-            fill = BAD if re.search(r"반송|수신거부|보내지 않음|기록 없음", s) else WARN if re.search(r"예정|대기|후보|임시", s) else GOOD if "발송됨" in s else None
+            fill = BAD if re.search(r"반송|수신거부|보내지 않음|기록 없음|오류", s) else WARN if re.search(r"예정|대기|후보|임시", s) else GOOD if "발송됨" in s else None
             if fill: rr[color_col].fill = fill
     ws.freeze_panes = "C2" if color_col is not None else "A2"
     ws.auto_filter.ref = ws.dimensions
@@ -236,6 +337,36 @@ notes = [
 for k, t in enumerate(notes, tr + 2):
     ws.cell(k, 1, t).font = Font(name=F, bold=(k == tr + 2), size=10)
 
+# every collected business: sheet + summary block
+wa = wb.create_sheet("전체 업체", 1)
+sheet(wa, BCOLS, allbiz, color_col=0)
+na = len(allbiz) + 1
+k = tr + 2 + len(notes) + 1
+ws.cell(k, 1, "수집한 한인 업체 전체 ('전체 업체' 시트, 한 줄 = 한 업체)").font = Font(name=F, bold=True, size=12)
+k += 1
+ws.cell(k, 1, "메일 상태").font = Font(name=F, bold=True); ws.cell(k, 2, "업체 수").font = Font(name=F, bold=True)
+bstat = [s for s in BORDER if any(r[0] == s for r in allbiz)] + sorted({r[0] for r in allbiz} - set(BORDER))
+for s in bstat:
+    k += 1; ws.cell(k, 1, s).font = Font(name=F)
+    ws.cell(k, 2, f'=COUNTIF(\'전체 업체\'!$A$2:$A${na},A{k})').font = Font(name=F)
+k += 1; ws.cell(k, 1, "합계").font = Font(name=F, bold=True)
+ws.cell(k, 2, f"=SUM(B{k - len(bstat)}:B{k - 1})").font = Font(name=F, bold=True)
+k += 2
+ws.cell(k, 1, "출처 (한 업체가 여러 출처에 있으면 각각 셉니다)").font = Font(name=F, bold=True)
+ws.cell(k, 2, "업체 수").font = Font(name=F, bold=True); ws.cell(k, 3, "이메일 있음").font = Font(name=F, bold=True)
+for src in sorted({s for b in biz for s in b["src"]}):
+    k += 1; ws.cell(k, 1, src).font = Font(name=F)
+    ws.cell(k, 2, f'=COUNTIF(\'전체 업체\'!$R$2:$R${na},"*"&A{k}&"*")').font = Font(name=F)
+    ws.cell(k, 3, f'=COUNTIFS(\'전체 업체\'!$R$2:$R${na},"*"&A{k}&"*",\'전체 업체\'!$H$2:$H${na},"?*")').font = Font(name=F)
+k += 2
+kd_note = ", ".join(f"{KD.get(r, r)} {n:,}곳" for r, n in kd_regions.most_common())
+for t in ["· 같은 이메일, 또는 이메일이 없으면 같은 전화번호(끝 10자리)는 한 업체로 합쳤습니다. 출처 칸에 모든 출처가 나옵니다.",
+          "· 메일 상태는 Zoho 기록(발송·반송·회신), 수신거부 목록, 피더 계획(후속 메일), 주소 검사 결과를 합친 것입니다.",
+          "· '주소 형식 오류' = 업소록의 이메일 칸에 홈페이지 주소나 깨진 주소가 들어 있던 곳입니다 (원문은 '이메일 원문' 칸).",
+          "· '주소 오류 (검사)' = verify-emails.py가 없는 도메인·메일 안 받는 도메인으로 판정한 주소입니다. 메일함이 실제 있는지는 알 수 없습니다.",
+          f"· 미주중앙일보 업소록(LA 외 11개 지역판)은 12/13에 수집이 멈춘 상태입니다. 받은 곳: {kd_note}. 아직 안 받은 지역판: {', '.join(v for c, v in KD.items() if c not in kd_regions)}." if kd_regions else ""]:
+    if t: ws.cell(k, 1, t).font = Font(name=F, size=10); k += 1
+
 # not reached / not sent
 bad = [m for m in master if re.search(r"반송|수신거부|보내지 않음|기록 없음|임시보관함에만", m[0]) and not m[9].startswith("2차 취소")]
 wb2 = wb.create_sheet("도달 못 함"); sheet(wb2, COLS, bad, color_col=0)
@@ -268,4 +399,5 @@ wb.save(A.out)
 print("saved", A.out)
 print("rows", len(master), "| by status", Counter(m[0] for m in master).most_common())
 print("by campaign", Counter(m[9] for m in master).most_common())
+print("all businesses", len(allbiz), "| by status", Counter(r[0] for r in allbiz).most_common())
 print("not reached/not sent sheet", len(bad), "| candidates", len(cand), "| call list", len(calls))
